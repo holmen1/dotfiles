@@ -1,8 +1,10 @@
 # Decrease brightness
 "sudo backlight decr 10"
-    XF86MonBrightnessDown
+    F5
+#   XF86MonBrightnessDown
 
 # Increase brightness
 "sudo backlight incr 10"
-    XF86MonBrightnessUp
+    F6
+#   XF86MonBrightnessUp
 
