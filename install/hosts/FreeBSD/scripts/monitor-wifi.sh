@@ -80,12 +80,9 @@ help() {
     cat <<'EOF'
 Find interfaces: sysctl net.wlan.devices; ifconfig -a
 Scan: sudo ifconfig wlan0 up list scan
-Save networks: sudo ee /etc/wpa_supplicant.conf
-Add a network={...} block per SSID; see docs/networking.md.
-For wpa_cli, set ctrl_interface=/var/run/wpa_supplicant in that file.
-Reload: sudo wpa_cli -i wlan0 reconfigure
-Status: sudo wpa_cli -i wlan0 status (replace wlan0 with your interface)
-No control socket? sudo service netif restart (interrupts networking)
+Add networks: sudo vi /etc/wpa_supplicant.conf
+For wpa_cli, set ctrl_interface=/var/run/wpa_supplicant in that file
+sudo service netif restart
 EOF
 }
 

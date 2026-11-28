@@ -95,8 +95,7 @@ service netif restart
 ```
 
 Check connectivity with `ping -c 3 1.1.1.1` and
-`ping -c 3 freebsd.org`. For Wi-Fi setup, interface discovery, DHCP/DNS
-behavior, and troubleshooting, see the [networking guide](networking.md)
+`ping -c 3 freebsd.org`
 
 
 ### Prepare the account and hostname

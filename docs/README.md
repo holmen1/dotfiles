@@ -6,7 +6,6 @@ these pages for deeper explanations.
 ## Core guides
 
 - [X11 guide](x11.md) — startup, TTY recovery, display manager notes, debugging.
-- [Networking](networking.md) — Artix/OpenRC networking: `iwd`, `dhcpcd`, `openresolv`, service commands.
 - [Service management](service-management.md) — OpenRC on Artix and the distinct FreeBSD rc system.
 - [Artix installation guide](artix-install.md) — encrypted LUKS/LVM base installation.
 - [Artix checklist](artix-checklist.md) — printable base and post-install checklist.
@@ -24,7 +23,6 @@ these pages for deeper explanations.
 - Move durable, repeatable rules into `docs/` guides (then link back to lessons).
 - Current extracted rules:
   - XMonad runtime/recompile/deploy invariants → [docs/build.md](build.md)
-  - Artix/OpenRC networking → [docs/networking.md](networking.md)
   - Artix post-install and package management → [docs/artix-post-install.md](artix-post-install.md)
   - Framework `besk` hardware notes → [docs/hardware.md](hardware.md)
 

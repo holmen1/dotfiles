@@ -47,5 +47,4 @@ and `sudo service sshd start` starts it now.
 Some tasks use a different service and configuration on each OS. For wired
 DHCP, Artix commonly runs `dhcpcd`; FreeBSD configures the interface in
 `/etc/rc.conf` (for example with `sysrc ifconfig_re0="DHCP"`) and applies it
-with `service netif restart`. See the [networking guide](networking.md) for
-network-specific setup.
+with `service netif restart`.

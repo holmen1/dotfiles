@@ -557,7 +557,6 @@ artix-chroot /mnt bash
 
 - Artix vs Arch tooling, ISO rescue path, package strategy:
   [docs/artix-install.md](../../../docs/artix-install.md)
-- Networking (iwd/dhcpcd/OpenRC): [docs/networking.md](../../../docs/networking.md)
 - Machine-specific quirks: [docs/hardware.md](../../../docs/hardware.md)
 - Archived incident history:
   [docs/archive/artixinstall-LESSONS_LEARNED.md](../../../docs/archive/artixinstall-LESSONS_LEARNED.md)

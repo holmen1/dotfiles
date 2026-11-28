@@ -43,18 +43,3 @@ setfont -R          # reset
 ```
 
 List installed terminfo: `toe [-a]`
-
-## Base install
-
-- **Artix (base install):** [docs/artix-install.md](../artix-install.md)
-- **FreeBSD:** [docs/bsd-install.md](../bsd-install.md)
-- **macOS config:** [install/hosts/macOS/README.md](macos.md)
-
-## Post-install (quick links)
-
-- Connectivity, users/sudo, git/ssh, docker, VPN, remote SSH server, and admin tips:
-  [Artix post-install](../artix-post-install.md) and [FreeBSD post-install](../bsd-install.md#post-install)
-- X11 session startup/display manager/debugging:
-  [docs/x11.md](../x11.md)
-- Component builds:
-  [install/build/README.md](../../install/build/README.md) and [docs/build.md](../build.md)

@@ -408,7 +408,6 @@ substitute those shown by `lsblk -f`, `pvs`, `vgs`, and `lvs`.
   [simple installation guide](artix-install-simple.md)
 - Post-installation and Artix-specific notes:
   [docs/artix-post-install.md](artix-post-install.md)
-- Networking (iwd/dhcpcd/OpenRC): [docs/networking.md](networking.md)
 - Machine-specific quirks: [docs/hardware.md](hardware.md)
 - Archived incident history:
   [docs/archive/artixinstall-LESSONS_LEARNED.md](archive/artixinstall-LESSONS_LEARNED.md)

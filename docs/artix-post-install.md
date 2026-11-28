@@ -43,8 +43,7 @@ nameserver 1.1.1.1
 ```
 
 The original setup used `chmod 444 /etc/resolv.conf` to prevent overwrites
-(`chmod 644` to edit again). This can interfere with automatic DNS updates;
-see [networking](networking.md) for the `iwd`/`openresolv` configuration.
+(`chmod 644` to edit again).
 
 ### User and privilege setup
 
@@ -224,9 +223,7 @@ Per-host package lists are stored in the
   `artix-chroot` instead of `arch-chroot`.
 - Set hostname in **both** `/etc/hostname` and `/etc/conf.d/hostname`
   (OpenRC needs the latter).
-- Init is OpenRC — replace systemd service packages with `-openrc` variants;
-  see [networking.md](networking.md#openrc-service-commands-vs-systemd) for
-  the command mapping.
+- Init is OpenRC — replace systemd service packages with `-openrc` variants
 
 ### ISO rescue path (if the boot path fails)
 

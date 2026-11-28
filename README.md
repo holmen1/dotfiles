@@ -33,6 +33,11 @@ are handled by swapping stow packages in
 All things X11 — session startup, TTY recovery, debugging, component links:
 [docs/x11.md](docs/x11.md)
 
+## Configuration
+
+Edit a trusted shell profile at `install/hosts/<OS>/<hostname>.conf`  
+to chose stow packages, system packages, terminal, window manager and XKB layout
+
 ---
 
 ## TL;DR

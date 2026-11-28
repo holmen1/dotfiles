@@ -112,9 +112,18 @@ cmd compress ${{
 }}
 
 # Open terminal in current working directory (user)
-cmd terminal_here ${{
-    dir="$PWD"; [ -d "$f" ] && dir="$f"
-    setsid -f "$TERMINAL" -e bash -lc 'cd "$1"; exec bash -l' _ "$dir" >/dev/null 2>&1
+cmd terminal_here &{{
+    dir="$PWD"; [ -d "${f-}" ] && dir="$f"
+    if [ -z "${TERMINAL-}" ]; then
+        lf -remote "send $id echoerr TERMINAL is not set"
+        exit 1
+    fi
+    if "$TERMINAL" -e bash -lc 'cd "$1"; exec bash -l' _ "$dir"; then
+        :
+    else
+        status=$?
+        lf -remote "send $id echoerr Terminal failed with exit status $status"
+    fi
 }}
 
 # define a custom backup command

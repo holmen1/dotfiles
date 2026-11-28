@@ -29,9 +29,7 @@ Connect to the internet; wired Ethernet is simplest. Verify both connectivity an
 ```sh
 ping -c 3 artixlinux.org
 ```
-
-If that fails, configure the live connection before proceeding. See the
-[networking guide](networking.md#live-iso-note).
+If that fails, configure the live connection before proceeding
 
 ## 2. Identify and partition the disk
 
@@ -184,8 +182,6 @@ interfere with iwd's WiFi configuration:
 ```sh
 echo 'denyinterfaces wlan*' >> /etc/dhcpcd.conf
 ```
-
-See [Artix networking](networking.md) for details and troubleshooting.
 
 ### Create a user
 

@@ -81,7 +81,7 @@ The general installer handles Artix and FreeBSD; the former standalone FreeBSD i
 ### Documentation
 
 - `docs/README.md` is the documentation index — register any new doc there.
-- Durable, repeatable knowledge belongs in `docs/` topic guides: `x11.md` (session/TTY/debugging/input), `networking.md`, `artix-install.md`, `artix-post-install.md`, `bsd-install.md`, `hardware.md`, `build.md`, `shell.md` (reusable one-liners and the `.bashrc` shortcut index), `vim-quickref.md`, and `docs/guides/` for component and setup guides.
+- Durable, repeatable knowledge belongs in `docs/` topic guides: `x11.md` (session/TTY/debugging/input), `artix-install.md`, `artix-post-install.md`, `bsd-install.md`, `hardware.md`, `build.md`, `shell.md` (reusable one-liners and the `.bashrc` shortcut index), `vim-quickref.md`, and `docs/guides/` for component and setup guides.
 - `LESSONS_LEARNED.md` files keep incident history and forensics; extract durable rules into `docs/` and cross-link.
 - Keep general installation READMEs concise and link into `docs/`; retain the main README and component documentation in `config/` and `install/build/`.
 - Superseded documents go to `docs/archive/` with a header explaining why (never delete silently).
