@@ -45,18 +45,10 @@ case "$ans" in
 esac
 
 echo "$HOST_CONFIG"
-if [ "$OS" = FreeBSD ]; then
-    prompt "Install pre-pkglist? [y/N] "
-else
-    prompt "Install pkglist? [y/N] "
-fi
+prompt "Install pre-pkglist? [y/N] "
 case "$ans" in
     [Yy]*)
-        if [ "$OS" = FreeBSD ]; then
-            "$COMMON_DIR/import-packages.sh" --pre
-        else
-            "$COMMON_DIR/import-packages.sh" --packages
-        fi
+        "$COMMON_DIR/import-packages.sh" --pre
         ;;
 esac
 
@@ -71,23 +63,10 @@ case "$ans" in
         ;;
 esac
 
-if [ "$OS" = FreeBSD ]; then
-    prompt "Install GHC using pkg? [y/N] "
-else
-    prompt "Install GHC $ghc_version? [y/N] "
-fi
+prompt "Install GHC $ghc_version? [y/N] "
 case "$ans" in
     [Yy]*)
-        if [ "$OS" = FreeBSD ]; then
-            if pkg query '%n' lang/ghc >/dev/null 2>&1; then
-                echo "lang/ghc is already installed, skipping."
-            else
-                sudo pkg install -y lang/ghc
-                sudo -k
-            fi
-        else
-            "$BUILD_DIR/ghc/build-ghc.sh" "$ghc_version"
-        fi
+        "$BUILD_DIR/ghc/build-ghc.sh" "$ghc_version"
         ;;
 esac
 

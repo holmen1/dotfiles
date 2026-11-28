@@ -186,7 +186,7 @@ basestrap /mnt linux-hardened linux-hardened-headers linux-firmware
 
 and, nice to have during install
 ```bash
-basestrap /mnt vi git openssh
+basestrap /mnt vim git openssh
 ```
 
 ### Generate fstab
