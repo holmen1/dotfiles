@@ -209,12 +209,32 @@ Set up a root password
 ```bash
 passwd
 ```
+
 Initializing the keyring:
 ```bash
 pacman -Sy
 pacman-key --init
 pacman-key --populate artix
 ```
+
+### Netework
+```
+echo <name> > /etc/hostname
+echo 'hostname="name"' > /etc/conf.d/hostname
+```
+
+Configure `/etc/hosts`:
+```
+127.0.0.1   localhost
+::1 localhost
+127.0.1.1   <name>.localdomain <name>
+```
+
+```
+pacman -S dhcpcd dhcpcd-openrc
+rc-update add dhcpcd default
+```
+`dhcpcd` handles wired ethernet
 
 ### Configure the system clock
 Set the time zone:
@@ -233,9 +253,6 @@ Edit `/etc/locale.gen` and uncomment `en_US.UTF-8 UTF-8`, then:
 locale-gen
 echo "LANG=en_US.UTF-8" > /etc/locale.conf
 ```
-
-### Console keymap
-
 ```
 echo 'keymap="sv-latin1"' > /etc/conf.d/keymaps
 ```
@@ -282,70 +299,6 @@ amdgpu quirk, see: [docs/hardware.md](hardware.md)
 ```bash
 grub-mkconfig -o /boot/grub/grub.cfg
 ```
-
-### Add user
-
-```
-useradd -m -G wheel,video <username>
-#passwd <username>
-```
-video [maybe] needed to run `xbacklight` [TODO]
-
-Allow wheel group to use [sudo without password](artix-post-install.md#sudo-without-password)
-
-### Network configuration
-
-```
-echo gadsden > /etc/hostname
-echo 'hostname="gadsden"' > /etc/conf.d/hostname
-```
-
-Configure `/etc/hosts`:
-```
-127.0.0.1   localhost
-::1 localhost
-127.0.1.1   gadsden.localdomain gadsden
-```
-
-Install `iwd`, D-Bus, and network support packages, then enable them at boot:
-```
-pacman -S iwd iwd-openrc dbus-openrc dhcpcd dhcpcd-openrc openresolv
-rc-update add dbus default
-rc-update add iwd default
-rc-update add dhcpcd default
-```
-`iwd` handles WiFi association and IP assignment (DHCP). `dhcpcd` handles wired ethernet. `openresolv` provides `resolvconf` for automatic DNS updates.
-
-Create `/etc/iwd/main.conf` to enable IP assignment and DNS integration:
-```
-mkdir -p /etc/iwd
-```
-```ini
-# /etc/iwd/main.conf
-[General]
-EnableNetworkConfiguration=true
-
-[Network]
-NameResolvingService=resolvconf
-```
-Without `EnableNetworkConfiguration=true`, `iwd` associates to WiFi but never assigns an IP address — the most common post-install networking failure.
-
-#### Resolve nameserver
-
-If `/etc/resolv.conf` empty, add:
-```
-nameserver 8.8.8.8 # Primary DNS
-nameserver 1.1.1.1
-```
-`chmod 444` so not overwritten, `chmod 644` if need edit 
-
-
-#### Prevent `dhcpcd` from interfering with `wlan0`
-
-```
-echo "denyinterfaces wlan*" >> /etc/dhcpcd.conf
-```
-(iwd manages WiFi DHCP itself)
 
 ### Exit chroot and reboot
 

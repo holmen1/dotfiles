@@ -119,12 +119,32 @@ pacman-key --init
 pacman-key --populate artix
 ```
 
-Choose your timezone; this example uses Stockholm:
+### Netework
+```
+echo <name> > /etc/hostname
+echo 'hostname="name"' > /etc/conf.d/hostname
+```
 
+Configure `/etc/hosts`:
+```
+127.0.0.1   localhost
+::1 localhost
+127.0.1.1   <name>.localdomain <name>
+```
+
+```
+pacman -S dhcpcd dhcpcd-openrc
+rc-update add dhcpcd default
+```
+`dhcpcd` handles wired ethernet
+
+### Configure the system clock
 ```sh
 ln -sf /usr/share/zoneinfo/Europe/Stockholm /etc/localtime
 hwclock --systohc
 ```
+
+### Locale
 
 Edit `/etc/locale.gen` with `vi`, uncomment `en_US.UTF-8 UTF-8`, then run:
 
@@ -134,67 +154,9 @@ echo 'LANG=en_US.UTF-8' > /etc/locale.conf
 ```
 
 For a Swedish console keyboard, also set:
-
 ```sh
 echo 'keymap="sv-latin1"' > /etc/conf.d/keymaps
 ```
-
-Choose a hostname. Replace `artix` consistently in the following examples:
-
-```sh
-echo artix > /etc/hostname
-echo 'hostname="artix"' > /etc/conf.d/hostname
-```
-
-Edit `/etc/hosts` to include:
-
-```text
-127.0.0.1 localhost
-::1       localhost
-127.0.1.1 artix.localdomain artix
-```
-
-### Networking
-
-Enable the services installed above. `iwd` handles WiFi; `dhcpcd` handles
-wired Ethernet.
-
-```sh
-rc-update add dbus default
-rc-update add iwd default
-rc-update add dhcpcd default
-mkdir -p /etc/iwd
-```
-
-Create `/etc/iwd/main.conf` with:
-
-```ini
-[General]
-EnableNetworkConfiguration=true
-
-[Network]
-NameResolvingService=resolvconf
-```
-
-Add `denyinterfaces wlan*` to `/etc/dhcpcd.conf` so wired DHCP does not
-interfere with iwd's WiFi configuration:
-
-```sh
-echo 'denyinterfaces wlan*' >> /etc/dhcpcd.conf
-```
-
-### Create a user
-
-Replace `youruser` in both commands with the username you want:
-
-```sh
-useradd -m -G wheel,video youruser
-passwd youruser
-```
-
-Use `visudo` to enable sudo for the `wheel` group. Uncomment a suitable
-`%wheel` rule; use the password-required rule unless you intentionally want
-passwordless sudo.
 
 ### Install the bootloader
 

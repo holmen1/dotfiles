@@ -5,6 +5,65 @@ the [base installation guide](artix-install.md).
 
 ## Post-installation
 
+### Sudo without password
+
+Edit sudoers using `EDITOR=vim visudo` and enable:
+```conf
+%wheel ALL=(ALL:ALL) NOPASSWD: ALL
+```
+If `/etc/sudoers.d/00_user` contains `user ALL=(ALL) ALL`, it can override
+the group policy. Remove that file if wheel-based NOPASSWD is intended
+
+### Add user
+
+```
+useradd -m -G wheel,video <username>
+#passwd <username>
+```
+video [maybe] needed to run `xbacklight` [TODO]
+
+Verify membership with `groups`
+
+### Wireless Network Configuration
+
+Install `iwd`, D-Bus, and network support packages, then enable them at boot:
+```
+pacman -S iwd iwd-openrc dbus-openrc openresolv
+rc-update add dbus default
+rc-update add iwd default
+```
+`iwd` handles WiFi association and IP assignment (DHCP). `openresolv` provides `resolvconf` for automatic DNS updates.
+
+Create `/etc/iwd/main.conf` to enable IP assignment and DNS integration:
+```
+mkdir -p /etc/iwd
+```
+```ini
+# /etc/iwd/main.conf
+[General]
+EnableNetworkConfiguration=true
+
+[Network]
+NameResolvingService=resolvconf
+```
+Without `EnableNetworkConfiguration=true`, `iwd` associates to WiFi but never assigns an IP address — the most common post-install networking failure.
+
+#### Resolve nameserver
+
+If `/etc/resolv.conf` empty, add:
+```
+nameserver 8.8.8.8 # Primary DNS
+nameserver 1.1.1.1
+```
+`chmod 444` so not overwritten, `chmod 644` if need edit 
+
+#### Prevent `dhcpcd` from interfering with `wlan0`
+
+```
+echo "denyinterfaces wlan*" >> /etc/dhcpcd.conf
+```
+(iwd manages WiFi DHCP itself)
+
 > You need a working network connection before running the post-install script.
 > Keep ethernet connected until WiFi is configured and verified.
 
@@ -12,8 +71,7 @@ Log in as `$USER`.
 
 ### Connect to WiFi
 
-`iwd` and `dbus` should be running (enabled in chroot)
-
+`iwd` and `dbus` should be running
 ```
 iwctl device list
 iwctl station wlan0 scan
@@ -35,27 +93,18 @@ ping -c 3 artixlinux.org  # tests DNS
 ```
 Recheck if `/etc/resolv.conf` empty
 
-If DNS is not configured, temporarily add nameservers to `/etc/resolv.conf`:
-
-```conf
-nameserver 8.8.8.8
-nameserver 1.1.1.1
-```
-
 The original setup used `chmod 444 /etc/resolv.conf` to prevent overwrites
 (`chmod 644` to edit again).
 
 ### User and privilege setup
 
-The base guide creates the user. To add supplementary groups later:
-
+To add supplementary groups:
 ```sh
 sudo usermod -aG input "$USER"
-# Or: sudo usermod -aG audio "$USER"
 ```
 
-Deleting a user's password with `passwd -d username` permits passwordless
-login and is risky.
+Deleting user's password with `passwd -d username` permits passwordless
+login
 
 #### Autologin
 
@@ -70,18 +119,7 @@ For an Arch systemd installation, the equivalent getty override is:
 ```conf
 ExecStart=-/usr/bin/agetty --noreset --autologin yourusername --noclear - ${TERM}
 ```
-
-### Sudo without password
-
-Edit sudoers using `EDITOR=vim visudo` and enable:
-
-```conf
-%wheel ALL=(ALL:ALL) NOPASSWD: ALL
-```
-
-If `/etc/sudoers.d/00_user` contains `user ALL=(ALL) ALL`, it can override
-the group policy. Remove that file if wheel-based NOPASSWD is intended.
-Verify membership with `groups`.
+---
 
 ### Clone dotfiles
 
