@@ -7,8 +7,15 @@ if ! select_host; then
     exit 1
 fi
 load_host_profile || exit 1
-if [ -z "${terminal-}" ] || [ -z "${window_manager-}" ] || [ "${packages+x}" != x ]; then
+if [ -z "${terminal-}" ] || [ -z "${window_manager-}" ] || [ -z "${xkb_layout-}" ] ||
+   [ -z "${packages-}" ]; then
     echo "Error: invalid host configuration '$HOST_CONFIG'" >&2
+    exit 1
+fi
+if [ "$OS" = Linux ] && [ "$window_manager" = xmonad ] &&
+   { [ -z "${ghc_version-}" ] || [ -z "${xmonad_version-}" ] ||
+     [ -z "${xmonad_contrib_version-}" ]; }; then
+    echo "Error: XMonad versions missing from '$HOST_CONFIG'" >&2
     exit 1
 fi
 

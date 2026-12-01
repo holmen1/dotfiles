@@ -5,7 +5,9 @@ set -e
 DOTFILES_DIR=$HOME/repos/dotfiles
 CONFIG_DIR=$DOTFILES_DIR/config
 COMMON_DIR=$CONFIG_DIR/common/.scripts
-HOST_SCRIPTS_DIR=$DOTFILES_DIR/install/hosts/scripts
+HOST_DIR=$DOTFILES_DIR/install/hosts
+HOST_SCRIPTS_DIR=$HOST_DIR/scripts
+HOST_PKG_DIR=$HOST_DIR/packages
 BUILD_DIR=$DOTFILES_DIR/install/build
 
 . "$HOST_SCRIPTS_DIR/host-profile.sh"
@@ -14,17 +16,6 @@ if ! select_host; then
     exit 1
 fi
 load_host_profile
-if [ -z "${terminal-}" ] || [ -z "${window_manager-}" ] || [ -z "${xkb_layout-}" ] ||
-   [ -z "${packages-}" ] || [ "${pkg_packages+x}" != x ]; then
-    echo "Error: invalid host configuration '$HOST_CONFIG'" >&2
-    exit 1
-fi
-if [ "$OS" = Linux ] && [ "$window_manager" = xmonad ] &&
-   { [ -z "${ghc_version-}" ] || [ -z "${xmonad_version-}" ] ||
-     [ -z "${xmonad_contrib_version-}" ]; }; then
-    echo "Error: XMonad versions missing from '$HOST_CONFIG'" >&2
-    exit 1
-fi
 
 prompt() {
     printf '%s' "$1"
@@ -34,7 +25,7 @@ prompt() {
 echo "$HOST_CONFIG"
 prompt "Install package list? [y/N] "
 case "$ans" in
-    [Yy]*) "$COMMON_DIR/import-packages.sh" --packages ;;
+    [Yy]*) "$COMMON_DIR/import-packages.sh" --post ;;
 esac
 
 prompt "Install foreign packages? [y/N] "

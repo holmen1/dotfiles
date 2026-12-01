@@ -3,13 +3,13 @@
 set -e
 
 usage() {
-    echo "Usage: $0 [--pre|--packages|--foreign]" >&2
+    echo "Usage: $0 [--pre|--post|--foreign]" >&2
     exit 1
 }
 
 [ "$#" -le 1 ] || usage
 case "${1---packages}" in
-    --pre|--packages|--foreign) ;;
+    --pre|--post|--foreign) ;;
     *) usage ;;
 esac
 
@@ -21,49 +21,25 @@ if ! select_host; then
 fi
 
 load_host_profile
+INSTALL_MANAGER="$OS_SCRIPTS_DIR/install-${package_manager}.sh"
 
-case "$OS" in
-    FreeBSD)
-        exec "$OS_SCRIPTS_DIR/install-pkg.sh" \
-            --profile "$HOST_CONFIG" "${1---packages}"
-        ;;
-    Linux)
-        case "$1" in
-            --pre)
-                [ "${pkg_pre+x}" = x ] || {
-                    echo "Error: pkg_pre missing from '$HOST_CONFIG'" >&2
-                    exit 1
-                }
-                package_list=$pkg_pre
-                ;;
-            --packages)
-                [ "${pkg_packages+x}" = x ] || {
-                    echo "Error: pkg_packages missing from '$HOST_CONFIG'" >&2
-                    exit 1
-                }
-                package_list=$pkg_packages
-                ;;
-            --foreign)
-                [ "${foreign_packages+x}" = x ] || {
-                    echo "Error: foreign_packages missing from '$HOST_CONFIG'" >&2
-                    exit 1
-                }
-                package_list=$foreign_packages
-                ;;
-            *) package_list=$pkg_packages ;;
-        esac
-        case "$package_list" in
-            *[![:space:]]*) ;;
-            *)
-                echo "No packages in selected group; skipping."
-                exit 0
-                ;;
-        esac
-        printf '%s\n' "$package_list" |
-            "$OS_SCRIPTS_DIR/install-pacman.sh"
-        ;;
-    *)
-        echo "Error: package import is not supported on '$OS'" >&2
-        exit 1
-        ;;
+case "${1---post}" in
+    --pre)
+	package_list="${OS_PKG_DIR}/${profile_hostname}-pre.pkg"
+	;;
+    --post)
+	package_list="${OS_PKG_DIR}/${profile_hostname}-post.pkg"
+	;;
+    --foreign)
+	package_list="${OS_PKG_DIR}/${profile_hostname}-foreign.pkg"
+	;;
 esac
+case "$package_list" in
+    *[![:space:]]*) ;;
+    *)
+	echo "No packages in selected group; skipping."
+	exit 0
+	;;
+esac
+"$INSTALL_MANAGER" "$package_list"
+

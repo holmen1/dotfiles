@@ -9,35 +9,7 @@ if ! select_host; then
     exit 1
 fi
 
-case "$OS" in
-    Linux)
-        EXPORTER=$OS_SCRIPTS_DIR/export-pacman.sh
-        ;;
-    FreeBSD)
-        EXPORTER=$OS_SCRIPTS_DIR/export-pkg.sh
-        ;;
-esac
-
-PROFILE=$HOST_CONFIG
-[ -f "$PROFILE" ] && [ ! -L "$PROFILE" ] || {
-    echo "Error: '$PROFILE' must be a regular host configuration file" >&2
-    exit 1
-}
 load_host_profile
+EXPORT_MANAGER="$OS_SCRIPTS_DIR/export-${package_manager}.sh"
+"$EXPORT_MANAGER" "$OS_PKG_DIR" "$profile_hostname"
 
-. "$DOTFILES_DIR/install/hosts/scripts/update-config.sh"
-
-workdir=$(mktemp -d "${PROFILE}.export.XXXXXX")
-cleanup() {
-    rm -f "$workdir/pkglist.txt" "$workdir/foreignpkglist.txt" "$workdir/profile" "$workdir/pacman.err"
-    rmdir "$workdir"
-}
-trap cleanup 0
-trap 'exit 1' HUP INT TERM
-
-"$EXPORTER" "$workdir"
-cp -p "$PROFILE" "$workdir/profile"
-update_config_section "$workdir/profile" pkg_packages "$workdir/pkglist.txt"
-update_config_section "$workdir/profile" foreign_packages "$workdir/foreignpkglist.txt"
-mv -f "$workdir/profile" "$PROFILE"
-echo "Updated package lists in $PROFILE"
