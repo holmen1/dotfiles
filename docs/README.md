@@ -15,7 +15,6 @@ these pages for deeper explanations.
 - [Hardware notes](hardware.md) — machine-specific quirks (Framework AMD display, RDSEED, touchpad).
 - [Build guide](build.md) — shared build conventions and links to component build docs.
 - [Project overview](../README.md) and [installation overview](guides/install-overview.md).
-- [General setup](guides/general-setup.md) — profiles and interactive setup.
 
 ## Lessons-learned handling
 
@@ -65,7 +64,7 @@ Superseded or out-of-scope documents, kept for history:
 - [bsdinstall-packages-README.md](archive/bsdinstall-packages-README.md) — original FreeBSD packages README, preserved as-is
 - [legacy-bsdinstall-host-config.md](archive/legacy-bsdinstall-host-config.md) — legacy host profile instructions, superseded by the general setup
 - [bsdinstall_log.txt](archive/bsdinstall_log.txt) — historical FreeBSD installation transcript
-- [legacy-bsdinstall-post-install-packages.txt](archive/legacy-bsdinstall-post-install-packages.txt) — old bootstrap package list, now represented in current host profiles
+- [legacy-bsdinstall-post-install-packages.txt](archive/legacy-bsdinstall-post-install-packages.txt) — old bootstrap package list, now represented in host package lists
 - [postinstall.md](archive/postinstall.md) — former shared post-install guide, merged into OS-specific guides
 - [artixinstall-LESSONS_LEARNED.md](archive/artixinstall-LESSONS_LEARNED.md) — extracted into networking, Artix post-install, and hardware docs
 - [vscode-README.md](archive/vscode-README.md) — outside the stow/dotfiles system

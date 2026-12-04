@@ -69,5 +69,20 @@ if [ "$failed" -ne 0 ]; then
     echo "Error: one or more packages could not be linked." >&2
     exit 1
 fi
+case " $packages " in
+    *" common "*)
+        common_dir=$(CDPATH= cd "$STOW_DIR/common/.scripts" && pwd -P) || exit 1
+        for name in import-packages.sh install-packages.sh configure-build-install-link.sh; do
+            old_script="$TARGET/.scripts/$name"
+            [ -L "$old_script" ] || continue
+            old_link=$(readlink "$old_script") || exit 1
+            case "$old_link" in /*) ;; *) old_link=$TARGET/.scripts/$old_link ;; esac
+            old_dir=$(CDPATH= cd "$(dirname "$old_link")" 2>/dev/null && pwd -P) || old_dir=
+            if [ "$old_dir/$(basename "$old_link")" = "$common_dir/$name" ]; then
+                rm "$old_script" || exit 1
+            fi
+        done
+        ;;
+esac
 echo "Done."
 

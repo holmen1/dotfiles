@@ -3,8 +3,6 @@
 set -e
 
 DOTFILES_DIR=$HOME/repos/dotfiles
-CONFIG_DIR=$DOTFILES_DIR/config
-COMMON_DIR=$CONFIG_DIR/common/.scripts
 HOST_SCRIPTS_DIR=$DOTFILES_DIR/install/hosts/scripts
 BUILD_DIR=$DOTFILES_DIR/install/build
 
@@ -15,7 +13,7 @@ if ! select_host; then
 fi
 load_host_profile
 if [ -z "${terminal-}" ] || [ -z "${window_manager-}" ] || [ -z "${xkb_layout-}" ] ||
-   [ -z "${packages-}" ] || [ "${pkg_packages+x}" != x ]; then
+   [ -z "${packages-}" ]; then
     echo "Error: invalid host configuration '$HOST_CONFIG'" >&2
     exit 1
 fi
@@ -48,7 +46,7 @@ echo "$HOST_CONFIG"
 prompt "Install pre-pkglist? [y/N] "
 case "$ans" in
     [Yy]*)
-        "$COMMON_DIR/import-packages.sh" --pre
+        "$HOST_SCRIPTS_DIR/install-packages.sh" --pre
         ;;
 esac
 
@@ -63,10 +61,23 @@ case "$ans" in
         ;;
 esac
 
-prompt "Install GHC $ghc_version? [y/N] "
+if [ "$OS" = FreeBSD ]; then
+    prompt "Install GHC using pkg? [y/N] "
+else
+    prompt "Install GHC $ghc_version? [y/N] "
+fi
 case "$ans" in
     [Yy]*)
-        "$BUILD_DIR/ghc/build-ghc.sh" "$ghc_version"
+        if [ "$OS" = FreeBSD ]; then
+            if pkg query '%n' lang/ghc >/dev/null 2>&1; then
+                echo "lang/ghc is already installed, skipping."
+            else
+                sudo pkg install -y lang/ghc
+                sudo -k
+            fi
+        else
+            "$BUILD_DIR/ghc/build-ghc.sh" "$ghc_version"
+        fi
         ;;
 esac
 

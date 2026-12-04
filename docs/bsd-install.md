@@ -157,14 +157,15 @@ hostname -s
 cat "install/hosts/FreeBSD/$(hostname -s).conf"
 ```
 If it does not exist, copy an existing profile and update `profile_hostname`
-and the package and hardware settings for this machine. Check `pkg_pre` before
-running pre-setup: it must exist to answer **Yes** to the pre-package prompt.
+and the hardware settings for this machine. Create the corresponding
+`install/hosts/FreeBSD/packages/<hostname>-pre.list`, `-post.list`, and
+`-foreign.list` files. Check the pre-list before running pre-setup.
 Include the selected X server, graphics driver, `x11/xinit`, `x11/xterm`, and
 the `st` build dependencies (`devel/pkgconf`, `print/freetype2`, `x11/libX11`,
 `x11-fonts/libXft`, and `x11-fonts/fontconfig`) if they are not already installed.
 The default `x11/xorg` metapackage brings in `xinit`, `xterm`, and the X
 libraries; ensure `pkg-config` is also available for building `st`.
-Review both `pkg_pre` and `pkg_packages` for the intended X server and driver;
+Review both the pre- and post-lists for the intended X server and driver;
 do not install conflicting servers.
 
 The pre-setup's final check requires an Ed25519 SSH key that GitHub recognizes,
@@ -226,7 +227,7 @@ Then run full setup:
 ```sh
 cd ~/repos/dotfiles
 mkdir -p ~/.cache
-./config/common/.scripts/configure-build-install-link.sh
+./install/hosts/scripts/configure-build-install-link.sh
 ```
 Install the package list and, if the profile has one, the foreign-package
 list. Link dotfiles, build and install dwm, and link the system commands when
@@ -461,7 +462,8 @@ When a previously ports-only package becomes available via `pkg`:
    ```bash
    sudo pkg install <name>
    ```
-4. **Update tracking files:** Move the entry from `foreignpkglist.txt` to `pkglist.txt`.
+4. **Update tracking files:** Move the entry from `<hostname>-foreign.list` to
+   `<hostname>-post.list` under `install/hosts/FreeBSD/packages/`.
 
 ## SSH server (remote login)
 

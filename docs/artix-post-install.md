@@ -215,11 +215,11 @@ less ~/.local/share/xorg/Xorg.0.log
 
 The setup offers package installation, dotfile linking, GHC and XMonad
 library builds, component builds, OpenRC service enablement, and a sanity
-check. See the [general setup guide](../install/GENERAL-SETUP.md) for the
+check. See the [installation overview](guides/install-overview.md) for the
 profile and build requirements.
 
 ```sh
-~/repos/dotfiles/config/common/.scripts/configure-build-install-link.sh
+~/repos/dotfiles/install/hosts/scripts/configure-build-install-link.sh
 ```
 
 ## Package management
@@ -243,13 +243,15 @@ Include = /etc/pacman.d/mirrorlist-arch
 
 ### Package lists
 
-Per-host package lists are stored in the
-[Linux host profiles](../install/hosts/Linux/).
+Per-host package lists are stored in
+[`install/hosts/Linux/packages/`](../install/hosts/Linux/packages/), separate
+from the [host profiles](../install/hosts/Linux/). Foreign packages require
+manual installation; see the [installation overview](guides/install-overview.md#host-profiles-and-package-lists).
 
 ### Export installed packages
 
 ```sh
-~/repos/dotfiles/config/common/.scripts/export-packages.sh
+~/.scripts/export-packages.sh
 ```
 
 ## Artix-specific notes
@@ -290,7 +292,7 @@ versions).
 - Start with just enough to get an X server running (`xorg-server`,
   `xorg-xinit`, and `xterm` for `besk`).
 - Verify `startx` launches xterm before installing the full per-host
-  package list (e.g. `packages/gadsden/`).
+  post-package list (e.g. `install/hosts/Linux/packages/gadsden-post.list`).
 - XLibre-specific issues:
   [install/build/xlibre/README.md](../install/build/xlibre/README.md).
 

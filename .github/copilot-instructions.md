@@ -18,7 +18,7 @@ The general installer handles Artix and FreeBSD; the former standalone FreeBSD i
 
 - **Artix (OpenRC) and FreeBSD:** Run
   `./install/hosts/scripts/pre-configure-build-install-link.sh`, then
-  `./config/common/.scripts/configure-build-install-link.sh`
+  `./install/hosts/scripts/configure-build-install-link.sh`
 - **macOS (manual):** Use `install/hosts/macOS/Brewfile` and the `install/hosts/macOS/scripts/*.sh` helpers; there is no unified installer.
 
 ### Component builds
@@ -68,7 +68,7 @@ The general installer handles Artix and FreeBSD; the former standalone FreeBSD i
 ### Adding a new distro or computer profile
 
 1. Copy an existing `install/hosts/<OS>/<hostname>.conf` and set the host identity, components, stow packages, and package lists.
-2. Run `config/common/.scripts/configure-build-install-link.sh` and `config/common/.scripts/sanity-check.sh` on the host. A new OS or Linux distribution also requires explicit support in the general scripts.
+2. Run `install/hosts/scripts/configure-build-install-link.sh` and `config/common/.scripts/sanity-check.sh` on the host. A new OS or Linux distribution also requires explicit support in the general scripts.
 
 ### Modifying or adding a dotfile
 
