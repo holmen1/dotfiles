@@ -10,7 +10,7 @@
 
 ### Reference implementations
 
-The full setup handles Artix and FreeBSD; macOS uses the shared package install/export dispatch with Homebrew but keeps the remaining setup manual. (Old archinstall/debianinstall guides and extras like Hyprland/xmobar live on the `stale` branch.)
+The full setup handles Artix and FreeBSD; macOS uses the shared package install/export dispatch with Homebrew but keeps the remaining setup manual. OpenBSD `potato` is a scaffold only, not a supported setup target. (Old archinstall/debianinstall guides and extras like Hyprland/xmobar live on the `stale` branch.)
 
 ## Build and install commands
 

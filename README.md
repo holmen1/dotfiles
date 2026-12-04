@@ -132,6 +132,7 @@ dotfiles/
 │   └── hosts/
 │       ├── FreeBSD/         # FreeBSD profiles, lists and scripts
 │       ├── Linux/           # Artix profiles, lists and scripts
+│       ├── OpenBSD/         # potato scaffold only; not supported yet
 │       ├── macOS/           # Manual Homebrew setup
 │       └── scripts/         # Shared host setup
 ├── README.md
@@ -163,7 +164,8 @@ install/hosts/
         └── monitor-wifi.sh
 ```
 
-The host profile selects `pacman`, `pkg`, or `brew`. The shared installer in
+The host profile selects `pacman`, `pkg`, or `brew`; the OpenBSD potato
+scaffold declares `pkg_add` but is not operational. The shared installer in
 `install/hosts/scripts/` and exporter in `config/common/.scripts/` dispatch to
 the OS-specific helpers. Linux and FreeBSD use staged package lists; macOS
 uses the native `Brewfile`.
@@ -176,4 +178,5 @@ Minimal "desktop" across multiple operating systems. Designed for low-spec hardw
 - Linux: Artix (old install guides for Arch and Debian in
 [stale](https://github.com/holmen1/dotfiles/tree/stale) branch, with older extras like Hyprland and xmobar kept there for reference)
 - BSD: FreeBSD
+- OpenBSD: `potato` scaffold only; not supported yet
 - macOS: Some config (zsh, nvim, kitty)

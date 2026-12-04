@@ -15,6 +15,7 @@ select_host() {
             # `uname` reports Darwin; the profile directory is named macOS.
             HOST_OS_DIR=macOS
             ;;
+        OpenBSD:packages) HOST_OS_DIR=OpenBSD ;;
         *) return 1 ;;
     esac
     set_host_paths
