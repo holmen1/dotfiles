@@ -1,0 +1,15 @@
+cabal-install
+fastfetch
+less
+man-db
+man-pages
+stow
+xbindkeys
+xcape
+xclip
+xcompmgr
+xf86-video-amdgpu
+xorg-server
+xorg-xinit
+xterm
+

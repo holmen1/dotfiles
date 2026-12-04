@@ -112,9 +112,9 @@ cmd compress ${{
 }}
 
 # Open terminal in current working directory (user)
-cmd terminal_here ${{
-    dir="$PWD"; [ -d "$f" ] && dir="$f"
-    setsid -f "$TERMINAL" -e bash -lc 'cd "$1"; exec bash -l' _ "$dir" >/dev/null 2>&1
+cmd terminal_here &{{
+    dir="$PWD"; [ -d "${f-}" ] && dir="$f"
+    "$TERMINAL" -e bash -lc 'cd "$1"; exec bash -l' _ "$dir"
 }}
 
 # define a custom backup command

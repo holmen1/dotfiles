@@ -1,0 +1,12 @@
+shells/bash
+sysutils/fastfetch
+devel/git
+devel/gmake
+sysutils/lsblk
+ports-mgmt/pkg
+devel/pkgconf
+graphics/drm-kmod
+security/sudo
+sysutils/tree
+editors/vim
+x11/xorg

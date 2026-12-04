@@ -12,16 +12,16 @@ Structured docs index: [docs/README.md](docs/README.md)
 - [Build](install/build) scripts included for source-built components:
 `dwm`, `ghc`, `neovim`, `st`, `xkb`, `xmonad`, `xlibre`
 - Uniform [structure](#structure) across distros — every install follows the same pattern:
-profile-based package list, stow-managed dotfiles, per-distro scripts
+profile-based package list, stow-managed dotfiles, and shared setup
 - Distro-specific via `stow` packages — differences (init system, network backend)
 are handled by swapping stow packages in
-[links.config](install/profiles/artixinstall/links/x1/links.config)
+[host profiles](install/hosts/)
 
 ## Stack
 
 |                   | Artix         | FreeBSD   |                       
 |-------------------|---------------|-----------
-| Display server    | XLibre (X11)  | XLibre (X11)|
+| Display server    | Xorg / XLibre (X11) | Xorg / XLibre (X11) |
 | Window manager    | Xmonad        | dwm       |
 | Menus             | dmenu         | dmenu     |
 | Editor / IDE      | Neovim        | Neovim    |
@@ -33,6 +33,12 @@ are handled by swapping stow packages in
 All things X11 — session startup, TTY recovery, debugging, component links:
 [docs/x11.md](docs/x11.md)
 
+## Configuration
+
+Edit a trusted shell profile at `install/hosts/<OS>/<hostname>.conf` to choose
+stow packages, terminal, window manager and XKB layout. System package lists
+are under `install/hosts/<OS>/packages/`.
+
 ---
 
 ## TL;DR
@@ -42,146 +48,122 @@ All things X11 — session startup, TTY recovery, debugging, component links:
 |        | Artix         | FreeBSD   |                       
 |--------|---------------|-----------
 | .iso   | [artix-base-openrc](https://artixlinux.org/download.php)|[FreeBSD](https://freebsd.org/where)|
-|My guide| [artixinstall](install/profiles/artixinstall/README.md)|[bsdinstall](install/profiles/bsdinstall/README.md)|
+|My guide| [artixinstall](docs/artix-install.md)|[bsdinstall](docs/bsd-install.md)|
 
-1. **Install X server**
-from your distribution's provided packages or build and install
-[Xlibre](https://github.com/X11Libre/xserver/wiki/Building-XLibre) from source
-
-2. **Run install script** that will install, link and test your system
-
-- Clone this repository:
-```sh
-git clone --depth 1 --branch v0.0.4 https://github.com/holmen1/dotfiles.git ~/repos/dotfiles
-```
-
-- Chose distro:
-```sh
-cd ~/repos/dotfiles/install/profiles/artixinstall
-```
-Run and follow the prompts
-(current artixinstall requires manual build and install of ghc and xmonad **NB**;
-xlibre is installed from the Artix repos):
+1. **Clone the repository over HTTPS and run pre-setup from the TTY.** Add
+   the generated SSH key to GitHub before the pre-setup's final check.
 
 ```sh
-./configure-build-install-link.sh
+mkdir -p ~/repos
+git clone https://github.com/holmen1/dotfiles.git ~/repos/dotfiles
+~/repos/dotfiles/install/hosts/scripts/pre-configure-build-install-link.sh
 ```
 
-Prompts per step:
+2. **Switch the remote to SSH, then continue setup.** Pre-setup offers a
+   temporary xterm session for an optional X test. Full setup links the session
+   configuration and builds the window manager.
+
+```sh
+git -C ~/repos/dotfiles remote set-url origin git@github.com:holmen1/dotfiles.git
+git -C ~/repos/dotfiles ls-remote origin HEAD
+~/repos/dotfiles/install/hosts/scripts/configure-build-install-link.sh
 ```
-Configure git? [y/N]
-Generate SSH key? [y/N]
-Install yay? [y/N]
-/home/holmen1/repos/dotfiles/install/profiles/artixinstall/packages/gadsden/pkglist.txt
-Install pkglist? [y/N]
-/home/holmen1/repos/dotfiles/install/profiles/artixinstall/packages/gadsden/foreignpkglist.txt
-Install foreignpkglist? [y/N]
-Rebuild xmonad? [y/N]
-Install xmonad? [y/N]
-Build st? [y/N]
-Install st? [y/N]
-Build xkb keymap? [y/N]
-Link dotfiles? [y/N]
-Enable services? [y/N]
-Run tests? [Y/n]
-Sanity check — x1 (artix)
 
---- Core commands
-  [ok] git
-  [ok] ssh
-  [ok] xmonad
-  [ok] st
-  [ok] stow
-  [ok] dmenu
-  [ok] nvim
-  [ok] dmenu-menu
-  [ok] xkb-toggle
-
---- X session
-  [ok] startx
-  [ok] /home/holmen1/.xinitrc
-  [ok] /usr/local/bin/xmonad
-  [ok] xbindkeys
-  [ok] scrot
-  [ok] xterm
-
---- Notifications
-  [ok] dunst
-  [ok] notify-send
-
---- OpenRC services
-  [ok] dbus running
-  [ok] dhcpcd running
-  [ok] elogind running
-  [ok] iwd running
-
---- Dotfile symlinks
-  [ok] /home/holmen1/.xinitrc -> repos/dotfiles/config/artixinstall/.xinitrc
-  [ok] /home/holmen1/.config/xmonad -> ../repos/dotfiles/config/xmonad/.config/xmonad
-  [ok] /home/holmen1/.config/nvim -> ../repos/dotfiles/config/nvim/.config/nvim
-  [ok] /home/holmen1/.bashrc -> repos/dotfiles/config/bash/.bashrc
-
---- Git
-  [ok] user.name: user
-  [ok] user.email: user@gmail.com
-
---- SSH
-  [ok] id_ed25519 exists
-  [ok] id_ed25519 perms 600
-
---- groups
-  [ok] user in wheel group
-  [ok] passwordless sudo enabled
-  [ok] user in video group
-
-Passed: 32  Failed: 0
-```
+See the [installation overview](docs/guides/install-overview.md) for host profiles,
+build requirements, and package export. The
+[FreeBSD guide](docs/bsd-install.md) covers the optional early X test.
 ---
 
 ## Structure
 
-```bash
-dotfiles/  
-├── config              # All user dotfiles to stow (one per editor/tool)
-│   ├── artixinstall    # Distro-specifc scripts
-│   ├── bsdinstall      # Distro-specifc scripts
+```text
+dotfiles/
+├── .github/
+│   └── copilot-instructions.md
+├── .gitignore
+├── config/                  # Stow packages
+│   ├── artixinstall
+│   ├── artixinstall-besk
 │   ├── bash
-│   ├── chromium
-│   ├── common          # Shared scripts
+│   ├── brave
+│   ├── bsdinstall
+│   ├── colors
+│   ├── common/              # Shared configuration and commands
+│   │   └── .scripts/
+│   ├── dunst
+│   ├── gdb
+│   ├── kitty
 │   ├── lf
+│   ├── librewolf
 │   ├── nvim
+│   ├── vscode
+│   ├── wallpapers
+│   ├── xkb
 │   ├── xmonad
-│   └── ...
-└── install
-    ├── build           # Source-built components
-    │   ├── dwm
-    │   ├── ghc
-    │   ├── neovim
-    │   ├── st
-    │   ├── xkb
-    │   ├── xlibre
-    │   └── xmonad
-    └── profiles        # Distro-specific installers
-        ├── artixinstall
-        ├── bsdinstall
-        └── ...
+│   └── zsh
+├── docs/
+│   ├── README.md            # Documentation index
+│   ├── archive/
+│   ├── artix-checklist.md
+│   ├── artix-install-simple.md
+│   ├── artix-install.md
+│   ├── artix-post-install.md
+│   ├── bsd-install.md
+│   ├── build.md
+│   ├── guides/
+│   ├── hardware.md
+│   ├── service-management.md
+│   ├── shell.md
+│   ├── vim-quickref.md
+│   └── x11.md
+├── install/
+│   ├── build/               # Source-built components
+│   │   ├── README.md
+│   │   ├── dwm
+│   │   ├── ghc
+│   │   ├── neovim
+│   │   ├── st
+│   │   ├── xkb
+│   │   ├── xlibre
+│   │   └── xmonad
+│   └── hosts/
+│       ├── FreeBSD/         # FreeBSD profiles, lists and scripts
+│       ├── Linux/           # Artix profiles, lists and scripts
+│       ├── macOS/           # Manual Homebrew setup
+│       └── scripts/         # Shared host setup
+├── README.md
+└── TODO.md
 ```
 
-where every distro structured uniformly
-```bash
-artixinstall/
-├── configure-build-install-link.sh
-├── links
-|   └── machine01
-│       └── links.config
-├── packages
-|   └── machine01
-│       ├── foreignpkglist.txt
-│       └── pkglist.txt
-└── tests
-    └── machine01
-        └── sanity_check.sh
+Each Artix or FreeBSD host follows this layout:
+
+```text
+install/hosts/
+├── scripts/                              # Shared by supported hosts
+│   ├── host-profile.sh                   # Select and load the profile
+│   ├── pre-configure-build-install-link.sh
+│   ├── configure-build-install-link.sh
+│   ├── install-packages.sh               # Shared package installer
+│   ├── link_config.sh                    # Stow the selected packages
+│   └── ...
+└── <OS>/                                 # Linux or FreeBSD
+    ├── <hostname>.conf                   # Host settings and Stow packages
+    ├── packages/
+    │   ├── <hostname>-pre.list           # Pre-setup packages
+    │   ├── <hostname>-post.list          # Full setup packages
+    │   └── <hostname>-foreign.list       # Foreign packages
+    └── scripts/                          # Shared by hosts on this OS
+        ├── install-<package_manager>.sh
+        ├── export-<package_manager>.sh
+        ├── enable-service.sh
+        ├── monitor-battery.sh
+        └── monitor-wifi.sh
 ```
+
+The host profile selects `pacman` on Artix or `pkg` on FreeBSD. The shared
+installer in `install/hosts/scripts/` and exporter in `config/common/.scripts/`
+dispatch to the corresponding OS-specific helpers. macOS uses its own
+`Brewfile` and helpers.
 
 ## Project Scope
 
