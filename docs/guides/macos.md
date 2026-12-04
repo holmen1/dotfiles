@@ -1,8 +1,8 @@
 # macOS setup
 
-The `mac02.conf` file selects this host's Stow packages. macOS remains a
-manual setup: pass the profile to the shared linker and use the Homebrew
-helpers below as needed.
+The `mac02.conf` file selects this host's Stow packages and `brew` manager.
+Package install/export uses the shared dispatch; the rest of macOS setup
+remains manual.
 
 ## Basic Homebrew Commands
 
@@ -48,20 +48,24 @@ helpers below as needed.
 
 ## Exporting and Installing Packages
 
-This command saves all your installed formulae and casks to the specified `Brewfile` in your dotfiles.
+Link the Mac profile to install `~/.scripts/export-packages.sh`:
 
-```bash
-brew bundle dump --file=~/repos/dotfiles/install/hosts/macOS/Brewfile --force
+```sh
+./install/hosts/scripts/link_config.sh install/hosts/macOS/mac02.conf
 ```
 
-To install all packages and apps from your `Brewfile` on a new system:
+The Mac host profile selects `brew`, so the shared exporter dispatches to the
+Homebrew helper. Export installed packages with:
 
-```bash
-brew bundle --file=~/repos/dotfiles/install/hosts/macOS/Brewfile
+```sh
+~/.scripts/export-packages.sh
 ```
 
+Export replaces the tracked `Brewfile`; review its diff before committing.
+Install the Brewfile through the shared package installer:
 
-## Link dotfiles
+```sh
+./install/hosts/scripts/install-packages.sh --post
 ```
-bash install/hosts/scripts/link_config.sh install/hosts/macOS/mac02.conf
-```
+
+Homebrew uses one Brewfile, so `--pre` and `--foreign` do not apply.

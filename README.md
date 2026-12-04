@@ -11,8 +11,9 @@ Structured docs index: [docs/README.md](docs/README.md)
 - Menus and monitoring handled by dmenu and simple shell scripts
 - [Build](install/build) scripts included for source-built components:
 `dwm`, `ghc`, `neovim`, `st`, `xkb`, `xmonad`, `xlibre`
-- Uniform [structure](#structure) across distros — every install follows the same pattern:
-profile-based package list, stow-managed dotfiles, and shared setup
+- Shared host-profile package dispatch; Linux and FreeBSD use per-phase lists,
+while macOS selects `brew` and uses Homebrew's native `Brewfile`. Full setup is
+automated for Artix and FreeBSD; macOS configuration remains manual.
 - Distro-specific via `stow` packages — differences (init system, network backend)
 are handled by swapping stow packages in
 [host profiles](install/hosts/)
@@ -35,9 +36,10 @@ All things X11 — session startup, TTY recovery, debugging, component links:
 
 ## Configuration
 
-Edit a trusted shell profile at `install/hosts/<OS>/<hostname>.conf` to choose
-stow packages, terminal, window manager and XKB layout. System package lists
-are under `install/hosts/<OS>/packages/`.
+Edit a trusted host profile at `install/hosts/<OS>/<hostname>.conf` to choose
+Stow packages and a package manager. Linux and FreeBSD profiles use system
+package lists in `install/hosts/<OS>/packages/`; macOS selects `brew` and uses
+its [Homebrew `Brewfile`](install/hosts/macOS/Brewfile).
 
 ---
 
@@ -95,6 +97,7 @@ dotfiles/
 │   ├── kitty
 │   ├── lf
 │   ├── librewolf
+│   ├── macinstall
 │   ├── nvim
 │   ├── vscode
 │   ├── wallpapers
@@ -160,10 +163,10 @@ install/hosts/
         └── monitor-wifi.sh
 ```
 
-The host profile selects `pacman` on Artix or `pkg` on FreeBSD. The shared
-installer in `install/hosts/scripts/` and exporter in `config/common/.scripts/`
-dispatch to the corresponding OS-specific helpers. macOS uses its own
-`Brewfile` and helpers.
+The host profile selects `pacman`, `pkg`, or `brew`. The shared installer in
+`install/hosts/scripts/` and exporter in `config/common/.scripts/` dispatch to
+the OS-specific helpers. Linux and FreeBSD use staged package lists; macOS
+uses the native `Brewfile`.
 
 ## Project Scope
 

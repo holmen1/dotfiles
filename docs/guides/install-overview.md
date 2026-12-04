@@ -14,12 +14,14 @@ Guides for setting up environments quickly and consistently — Linux, BSD, macO
 
 The short hostname and OS select `install/hosts/<OS>/<hostname>.conf`.
 Its `package_manager` selects the OS-specific installer and exporter.
-Package lists live under `install/hosts/<OS>/packages/` as
+Linux and FreeBSD package lists live under `install/hosts/<OS>/packages/` as
 `<hostname>-pre.list`, `<hostname>-post.list`, and `<hostname>-foreign.list`.
 An empty list is skipped; a missing list is an error.
 
 Pre-setup installs the pre-list; the full setup offers the post and foreign
-lists. To install a list directly or export installed packages:
+lists. macOS selects `brew` and uses its single `install/hosts/macOS/Brewfile`
+through the same package dispatch; the pre and foreign stages do not apply.
+To install packages or export installed packages:
 
 ```sh
 ~/repos/dotfiles/install/hosts/scripts/install-packages.sh --pre
@@ -28,13 +30,15 @@ lists. To install a list directly or export installed packages:
 ~/.scripts/export-packages.sh
 ```
 
-With no option, installation uses the post-list. Export replaces the post and
-foreign lists with explicitly installed packages, not the pre-list; review the
-resulting Git diff. The export shortcut is available after stowing `common`;
-before that, run `config/common/.scripts/export-packages.sh` from the repo.
-On Artix, foreign packages must be installed manually; the installer reports
-their list rather than running `pacman -S`. On FreeBSD the foreign list is
-passed to `pkg`.
+With no option, installation uses the post-list on Linux and FreeBSD; on macOS
+it installs the Brewfile. Linux and FreeBSD exports replace the post and
+foreign lists with explicitly installed packages, not the pre-list. The Mac
+export writes the Homebrew state to its Brewfile. Review the resulting Git
+diff before committing. The export shortcut is available after stowing the
+host profile; otherwise, run `config/common/.scripts/export-packages.sh` from
+the repo. On Artix, foreign packages must be installed manually; the installer
+reports their list rather than running `pacman -S`. On FreeBSD the foreign
+list is passed to `pkg`.
 
 ## Pre-install
 

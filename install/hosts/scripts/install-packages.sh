@@ -16,7 +16,7 @@ esac
 DOTFILES_DIR=$HOME/repos/dotfiles
 HOST_SCRIPTS_DIR=$DOTFILES_DIR/install/hosts/scripts
 . "$HOST_SCRIPTS_DIR/host-profile.sh"
-if ! select_host; then
+if ! select_host packages; then
     echo "Error: package installation is not supported on this OS or distribution" >&2
     exit 1
 fi
@@ -28,6 +28,16 @@ INSTALL_MANAGER="$OS_SCRIPTS_DIR/install-${package_manager}.sh"
     echo "Error: package installer '$INSTALL_MANAGER' is not executable" >&2
     exit 1
 }
+
+if [ "$package_manager" = brew ]; then
+    case "${1---post}" in
+        --post) exec "$INSTALL_MANAGER" ;;
+        *)
+            echo "Error: Homebrew uses a single Brewfile; only --post is supported." >&2
+            exit 1
+            ;;
+    esac
+fi
 
 case "${1---post}" in
     --pre)

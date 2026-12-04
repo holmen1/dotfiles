@@ -3,14 +3,14 @@
 ## Repository map
 
 - `config/` holds the actual user configuration (dotfiles) organized by tool/component; these are symlinked into `$HOME` via stow.
-- `install/hosts/` holds OS- and hostname-specific configuration plus shared and per-OS scripts; `install/hosts/macOS/mac02.conf` records the manual macOS Stow package selection and Homebrew setup.
+- `install/hosts/` holds OS- and hostname-specific configuration plus shared and per-OS scripts; `install/hosts/macOS/mac02.conf` selects the Mac Stow packages and `brew` package manager.
 - `install/build/` holds build scripts for source-compiled components (xmonad, dwm, st, xkb, neovim, ghc, xlibre).
 - `docs/` holds structured long-form documentation (`docs/README.md` is the index); `docs/archive/` holds superseded documents kept for history.
 - The stack is X11-centric. Artix uses **xmonad**; FreeBSD uses **dwm**. Both use `st` and `xkb`; X server choice is host-specific.
 
 ### Reference implementations
 
-The general installer handles Artix and FreeBSD; the former standalone FreeBSD installer has been retired. (Old archinstall/debianinstall guides and extras like Hyprland/xmobar live on the `stale` branch; macOS remains config-only.)
+The full setup handles Artix and FreeBSD; macOS uses the shared package install/export dispatch with Homebrew but keeps the remaining setup manual. (Old archinstall/debianinstall guides and extras like Hyprland/xmobar live on the `stale` branch.)
 
 ## Build and install commands
 
@@ -19,7 +19,7 @@ The general installer handles Artix and FreeBSD; the former standalone FreeBSD i
 - **Artix (OpenRC) and FreeBSD:** Run
   `./install/hosts/scripts/pre-configure-build-install-link.sh`, then
   `./install/hosts/scripts/configure-build-install-link.sh`
-- **macOS (manual):** Use `install/hosts/macOS/Brewfile` and the `install/hosts/macOS/scripts/*.sh` helpers; there is no unified installer.
+- **macOS packages:** Use `./install/hosts/scripts/install-packages.sh --post`; it dispatches to Homebrew's `Brewfile`. After linking the Mac profile, export with `~/.scripts/export-packages.sh`. The rest of Mac setup remains manual.
 
 ### Component builds
 
@@ -44,7 +44,7 @@ The general installer handles Artix and FreeBSD; the former standalone FreeBSD i
 ## Architecture
 
 - **Reproducible multi-OS setup:** The general installer supports Artix and FreeBSD; macOS is handled separately.
-- **Hostname-based profiles:** `install/hosts/<OS>/<hostname>.conf` defines host settings, stow packages and components. Linux profiles additionally identify the distribution. System package lists are separate files at `install/hosts/<OS>/packages/<hostname>-*.list`.
+- **Hostname-based profiles:** `install/hosts/<OS>/<hostname>.conf` defines host settings, package manager, Stow packages and components. Linux profiles additionally identify the distribution. Linux and FreeBSD package lists are separate `.list` files; macOS uses a Homebrew `Brewfile`.
 - **Central link configuration:** The host profile's `packages` variable selects stow packages from `config/`. The linker (`install/hosts/scripts/link_config.sh`) backs up conflicting real files as `*.bak`.
 - **Standalone build factories:** Source-built components in `install/build/` are self-contained. XMonad binaries are staged to `install/build/xmonad/bin/`, then installed to `/opt/xmonad/` and symlinked at `/usr/local/bin/xmonad`. GHC is installed directly to `/usr/local`.
 - **XMonad build chain:** `build-xmonad-libs.sh` uses Cabal only to install pinned `xmonad`/`xmonad-contrib` libraries into the shared Cabal store (rerun only when bumping versions). `build-custom-xmonad.sh` then compiles/links `xmonad.hs` directly with plain GHC — no per-project cabal file. Details: `install/build/xmonad/README.md`; history: `install/build/xmonad/LESSONS_LEARNED.md`.

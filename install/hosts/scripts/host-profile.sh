@@ -3,15 +3,27 @@
 select_host() {
     HOSTNAME=$(hostname -s) || return 1
     OS=$(uname -s) || return 1
+    HOST_SELECTION=${1-setup}
 
-    case "$OS" in
-        FreeBSD) ;;
-        Linux) ;;
+    case "$HOST_SELECTION" in
+        setup|packages) ;;
         *) return 1 ;;
     esac
-    HOST_CONFIG=$HOME/repos/dotfiles/install/hosts/$OS/$HOSTNAME.conf
-    OS_SCRIPTS_DIR=$HOME/repos/dotfiles/install/hosts/$OS/scripts
-    OS_PKG_DIR=$HOME/repos/dotfiles/install/hosts/$OS/packages
+    case "$OS:$HOST_SELECTION" in
+        FreeBSD:*|Linux:*) HOST_OS_DIR=$OS ;;
+        Darwin:packages)
+            # `uname` reports Darwin; the profile directory is named macOS.
+            HOST_OS_DIR=macOS
+            ;;
+        *) return 1 ;;
+    esac
+    set_host_paths
+}
+
+set_host_paths() {
+    HOST_CONFIG=$HOME/repos/dotfiles/install/hosts/$HOST_OS_DIR/$HOSTNAME.conf
+    OS_SCRIPTS_DIR=$HOME/repos/dotfiles/install/hosts/$HOST_OS_DIR/scripts
+    OS_PKG_DIR=$HOME/repos/dotfiles/install/hosts/$HOST_OS_DIR/packages
 }
 
 load_host_profile() {
