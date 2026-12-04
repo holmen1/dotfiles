@@ -23,12 +23,25 @@ Confirm size matches expectations before proceeding
 
 ### Erase disk
 
+> **Warning:** These commands destroy all data on `/dev/nvme0n1`. Verify the
+> disk with `lsblk -o NAME,SIZE,TYPE,MODEL` and replace its name throughout
+> this guide if necessary.
+
+Run each pass separately. `dd` reports "No space left on device" at the end of
+the disk. Before continuing, compare its byte count with the output of
+`blockdev --getsize64 /dev/nvme0n1`; investigate any mismatch or other error.
+
 ```bash
- dd bs=4096 if=/dev/zero iflag=nocache of=/dev/nvme0n1 oflag=direct status=progress || true
- sync
- dd bs=4096 if=/dev/urandom iflag=nocache of=/dev/nvme0n1 oflag=direct status=progress || true
- sync
- ```
+dd if=/dev/zero of=/dev/nvme0n1 bs=4096 iflag=fullblock oflag=direct status=progress
+sync
+```
+
+Only run the second pass after the first has completed and `sync` succeeds:
+
+```bash
+dd if=/dev/urandom of=/dev/nvme0n1 bs=4096 iflag=fullblock oflag=direct status=progress
+sync
+```
 
 ## Installation
 
@@ -57,8 +70,11 @@ Partition number (1-128, default 1): <Enter>
 First sector: <Enter>
 Last sector: +1G
 
+Command (m for help): t
+Partition type: <choose EFI System from the list; L shows available types>
+
 Command (m for help): n
-Partition number (2-128, default 3): <Enter>
+Partition number (2-128, default 2): <Enter>
 First sector: <Enter>
 Last sector: <Enter>    (uses all remaining space)
 
@@ -70,11 +86,11 @@ Command (m for help): w
 
 Expected result:
 ```
-/dev/nvme0n1p1   2048    2099199    1G      Linux filesystem
+/dev/nvme0n1p1   2048    2099199    1G      EFI System
 /dev/nvme0n1p2   2099200 <end>      <rest>  Linux filesystem
 ```
 
-> **Note:** After writing, the kernel may not see all partitions immediately ("device busy"). Verify with `lsblk`. If pX is missing, reboot the ISO — the table is correctly on disk and all 3 will appear after reboot.
+> **Note:** After writing, the kernel may not see both partitions immediately ("device busy"). Verify with `lsblk`. If a partition is missing, reboot the ISO and check again before continuing.
 
 ### Create the LUKS encrypted container
 
@@ -217,17 +233,19 @@ pacman-key --init
 pacman-key --populate artix
 ```
 
-### Netework
-```
-echo <name> > /etc/hostname
-echo 'hostname="name"' > /etc/conf.d/hostname
+### Network
+
+Replace `myhost` consistently with the chosen hostname:
+```sh
+echo 'myhost' > /etc/hostname
+echo 'hostname="myhost"' > /etc/conf.d/hostname
 ```
 
 Configure `/etc/hosts`:
 ```
 127.0.0.1   localhost
 ::1 localhost
-127.0.1.1   <name>.localdomain <name>
+127.0.1.1   myhost.localdomain myhost
 ```
 
 ```

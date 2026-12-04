@@ -5,6 +5,7 @@ devel/gmake
 sysutils/lsblk
 ports-mgmt/pkg
 devel/pkgconf
+graphics/drm-kmod
 security/sudo
 sysutils/tree
 editors/vim

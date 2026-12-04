@@ -184,8 +184,7 @@ The `besk` profile uses Xorg and the AMDGPU driver:
 sudo pacman -S xorg-server xf86-video-amdgpu
 ```
 
-Choose the appropriate video driver for the machine. The `gadsden` profile
-still specifies XLibre; consult the applicable host profile.
+Choose the appropriate video driver for the machine.
 
 #### 2. Install X stuff
 
@@ -211,12 +210,21 @@ less ~/.local/share/xorg/Xorg.0.log
 ```
 
 
-#### 3. Run the general setup
+#### 3. Run pre-setup and general setup
 
-The setup offers package installation, dotfile linking, GHC and XMonad
-library builds, component builds, OpenRC service enablement, and a sanity
-check. See the [installation overview](guides/install-overview.md) for the
-profile and build requirements.
+Run pre-setup first and select GHC and XMonad library installation. Empty
+pre-lists install no prerequisites; prepare them separately, including
+`cabal-install` and the XMonad build's system libraries listed in the
+[XMonad build prerequisites](../install/build/xmonad/README.md#prerequisites).
+
+```sh
+~/repos/dotfiles/install/hosts/scripts/pre-configure-build-install-link.sh
+```
+
+Then run full setup for post/foreign packages, dotfile linking, window-manager
+build and installation, XKB, OpenRC services, and the sanity check. See the
+[installation overview](guides/install-overview.md) for profile and build
+requirements.
 
 ```sh
 ~/repos/dotfiles/install/hosts/scripts/configure-build-install-link.sh

@@ -84,7 +84,7 @@ rc-service chrony start
 ```
 
 Install the base system, kernel, firmware, bootloader tools, and networking
-packages. This uses the hardened kernel, as in the main Artix guide:
+packages. This uses the standard Linux kernel:
 
 ```sh
 basestrap /mnt base base-devel openrc elogind-openrc linux \
@@ -119,17 +119,19 @@ pacman-key --init
 pacman-key --populate artix
 ```
 
-### Netework
-```
-echo <name> > /etc/hostname
-echo 'hostname="name"' > /etc/conf.d/hostname
+### Network
+
+Replace `myhost` consistently with the chosen hostname:
+```sh
+echo 'myhost' > /etc/hostname
+echo 'hostname="myhost"' > /etc/conf.d/hostname
 ```
 
 Configure `/etc/hosts`:
 ```
 127.0.0.1   localhost
 ::1 localhost
-127.0.1.1   <name>.localdomain <name>
+127.0.1.1   myhost.localdomain myhost
 ```
 
 ```

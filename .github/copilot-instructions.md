@@ -30,7 +30,7 @@ The general installer handles Artix and FreeBSD; the former standalone FreeBSD i
 - Install dwm: `./install/build/dwm/install-dwm.sh`
 - Build st (Simple Terminal): `./install/build/st/build-st.sh`
 - Install st (Simple Terminal): `./install/build/st/install-st.sh`
-- Build XKB keymap: `./install/build/xkb/build-xkb.sh`
+- Build XKB keymap (with an active X display): `./install/build/xkb/build-xkb.sh <layout>` (e.g. `us` or `se`)
 - Build Neovim from source: `./install/build/neovim/build-neovim.sh`
 - Install GHC from an x86_64 Debian 12 binary distribution: `./install/build/ghc/build-ghc.sh <version>` (e.g. `9.12.2`); installs to `/usr/local`
 - Install XLibre: use the repo packages (`xlibre-xserver`, `xlibre-input-libinput`; on Artix via `pacman`)
@@ -44,7 +44,7 @@ The general installer handles Artix and FreeBSD; the former standalone FreeBSD i
 ## Architecture
 
 - **Reproducible multi-OS setup:** The general installer supports Artix and FreeBSD; macOS is handled separately.
-- **Hostname-based profiles:** `install/hosts/<OS>/<hostname>.conf` defines the package list, stow packages and components. Linux profiles additionally identify the distribution.
+- **Hostname-based profiles:** `install/hosts/<OS>/<hostname>.conf` defines host settings, stow packages and components. Linux profiles additionally identify the distribution. System package lists are separate files at `install/hosts/<OS>/packages/<hostname>-*.list`.
 - **Central link configuration:** The host profile's `packages` variable selects stow packages from `config/`. The linker (`install/hosts/scripts/link_config.sh`) backs up conflicting real files as `*.bak`.
 - **Standalone build factories:** Source-built components in `install/build/` are self-contained. XMonad binaries are staged to `install/build/xmonad/bin/`, then installed to `/opt/xmonad/` and symlinked at `/usr/local/bin/xmonad`. GHC is installed directly to `/usr/local`.
 - **XMonad build chain:** `build-xmonad-libs.sh` uses Cabal only to install pinned `xmonad`/`xmonad-contrib` libraries into the shared Cabal store (rerun only when bumping versions). `build-custom-xmonad.sh` then compiles/links `xmonad.hs` directly with plain GHC — no per-project cabal file. Details: `install/build/xmonad/README.md`; history: `install/build/xmonad/LESSONS_LEARNED.md`.
@@ -67,7 +67,7 @@ The general installer handles Artix and FreeBSD; the former standalone FreeBSD i
 
 ### Adding a new distro or computer profile
 
-1. Copy an existing `install/hosts/<OS>/<hostname>.conf` and set the host identity, components, stow packages, and package lists.
+1. Copy an existing `install/hosts/<OS>/<hostname>.conf` and set the host identity, components and stow packages. Create the host's separate pre, post and foreign package lists under `install/hosts/<OS>/packages/`.
 2. Run `install/hosts/scripts/configure-build-install-link.sh` and `config/common/.scripts/sanity-check.sh` on the host. A new OS or Linux distribution also requires explicit support in the general scripts.
 
 ### Modifying or adding a dotfile

@@ -198,8 +198,10 @@ sudo pw groupmod video -m username
 Log out and back in if group membership was just changed.
 
 Configure the graphics driver for the machine. For Intel graphics using
-`i915kms`, for example, add it to `kld_list` if not already present and load
-it (or reboot):
+`i915kms`, install `graphics/drm-kmod` before loading the module; the x1
+pre-list includes it, so select pre-package installation above or install it
+separately. Then add it to `kld_list` if not already present and load it (or
+reboot):
 ```sh
 sudo sysrc kld_list+=i915kms
 sudo kldload i915kms
