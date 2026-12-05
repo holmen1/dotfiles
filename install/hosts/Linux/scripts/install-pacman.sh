@@ -8,13 +8,5 @@ if [ "$#" -gt 0 ]; then
     exec < "$1"
 fi
 
-set -f
-while IFS= read -r line || [ -n "$line" ]; do
-    for package in $line; do
-        if ! pacman -Q "$package" >/dev/null 2>&1; then
-            echo "Installing $package..."
-            sudo pacman -S --noconfirm "$package"
-        fi
-    done
-done
+sudo pacman -S --needed - < "$1"
 sudo -k

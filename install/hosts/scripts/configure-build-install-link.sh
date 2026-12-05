@@ -24,21 +24,12 @@ prompt() {
 echo "$HOST_CONFIG"
 prompt "Install package list? [y/N] "
 case "$ans" in
-    [Yy]*) "$HOST_SCRIPTS_DIR/install-packages.sh" --post ;;
+    [Yy]*) "$COMMON_DIR/install-packages.sh" --post ;;
 esac
 
 prompt "Install foreign packages? [y/N] "
 case "$ans" in
-    [Yy]*)
-        if "$HOST_SCRIPTS_DIR/install-packages.sh" --foreign; then
-            :
-        else
-            status=$?
-            if [ "$OS" != Linux ] || [ "$package_manager" != pacman ] || [ "$status" -ne 2 ]; then
-                exit "$status"
-            fi
-        fi
-        ;;
+    [Yy]*) "$COMMON_DIR/install-packages.sh" --foreign ;;
 esac
 
 prompt "Link dotfiles? [y/N] "
