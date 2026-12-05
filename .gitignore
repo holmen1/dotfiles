@@ -1,4 +1,4 @@
 *.bak
 *.core
 *.wants/
-
+.DS_Store
