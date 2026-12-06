@@ -24,9 +24,9 @@ through the same package dispatch; the pre and foreign stages do not apply.
 To install packages or export installed packages:
 
 ```sh
-~/repos/dotfiles/install/hosts/scripts/install-packages.sh --pre
-~/repos/dotfiles/install/hosts/scripts/install-packages.sh --post
-~/repos/dotfiles/install/hosts/scripts/install-packages.sh --foreign
+~/repos/dotfiles/config/common/.scripts/install-packages.sh --pre
+~/repos/dotfiles/config/common/.scripts/install-packages.sh --post
+~/repos/dotfiles/config/common/.scripts/install-packages.sh --foreign
 ~/.scripts/export-packages.sh
 ```
 
@@ -37,8 +37,9 @@ export writes the Homebrew state to its Brewfile. Review the resulting Git
 diff before committing. The export shortcut is available after stowing the
 host profile; otherwise, run `config/common/.scripts/export-packages.sh` from
 the repo. On Artix, foreign packages must be installed manually; the installer
-reports their list rather than running `pacman -S`. On FreeBSD the foreign
-list is passed to `pkg`.
+points to their list rather than running `pacman -S` and exits with an error.
+Choosing a nonempty foreign list during full setup also stops the setup script.
+On FreeBSD the foreign list is passed to `pkg`.
 
 ## Pre-install
 

@@ -10,7 +10,6 @@ if ! select_host packages; then
 fi
 
 load_host_profile
-validate_package_manager
 EXPORT_MANAGER="$OS_SCRIPTS_DIR/export-${package_manager}.sh"
 [ -x "$EXPORT_MANAGER" ] || {
     echo "Error: package exporter '$EXPORT_MANAGER' is not executable" >&2

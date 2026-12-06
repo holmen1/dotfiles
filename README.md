@@ -92,6 +92,9 @@ dotfiles/
 │   ├── colors
 │   ├── common/              # Shared configuration and commands
 │   │   └── .scripts/
+│   │       ├── export-packages.sh
+│   │       ├── install-packages.sh
+│   │       └── ...
 │   ├── dunst
 │   ├── gdb
 │   ├── kitty
@@ -146,7 +149,6 @@ install/hosts/
 │   ├── host-profile.sh                   # Select and load the profile
 │   ├── pre-configure-build-install-link.sh
 │   ├── configure-build-install-link.sh
-│   ├── install-packages.sh               # Shared package installer
 │   ├── link_config.sh                    # Stow the selected packages
 │   └── ...
 └── <OS>/                                 # Linux or FreeBSD
@@ -163,10 +165,9 @@ install/hosts/
         └── monitor-wifi.sh
 ```
 
-The host profile selects `pacman`, `pkg`, or `brew`. The shared installer in
-`install/hosts/scripts/` and exporter in `config/common/.scripts/` dispatch to
-the OS-specific helpers. Linux and FreeBSD use staged package lists; macOS
-uses the native `Brewfile`.
+The host profile selects `pacman`, `pkg`, or `brew`. The shared installer and
+exporter in `config/common/.scripts/` dispatch to the OS-specific helpers.
+Linux and FreeBSD use staged package lists; macOS uses the native `Brewfile`.
 
 ## Project Scope
 

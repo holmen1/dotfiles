@@ -3,6 +3,7 @@
 set -e
 
 DOTFILES_DIR=$HOME/repos/dotfiles
+COMMON_DIR=$DOTFILES_DIR/config/common/.scripts
 HOST_SCRIPTS_DIR=$DOTFILES_DIR/install/hosts/scripts
 BUILD_DIR=$DOTFILES_DIR/install/build
 
@@ -46,7 +47,7 @@ echo "$HOST_CONFIG"
 prompt "Install pre-pkglist? [y/N] "
 case "$ans" in
     [Yy]*)
-        "$HOST_SCRIPTS_DIR/install-packages.sh" --pre
+        "$COMMON_DIR/install-packages.sh" --pre
         ;;
 esac
 
@@ -61,23 +62,10 @@ case "$ans" in
         ;;
 esac
 
-if [ "$OS" = FreeBSD ]; then
-    prompt "Install GHC using pkg? [y/N] "
-else
-    prompt "Install GHC $ghc_version? [y/N] "
-fi
+prompt "Install GHC $ghc_version? [y/N] "
 case "$ans" in
     [Yy]*)
-        if [ "$OS" = FreeBSD ]; then
-            if pkg query '%n' lang/ghc >/dev/null 2>&1; then
-                echo "lang/ghc is already installed, skipping."
-            else
-                sudo pkg install -y lang/ghc
-                sudo -k
-            fi
-        else
-            "$BUILD_DIR/ghc/build-ghc.sh" "$ghc_version"
-        fi
+        "$BUILD_DIR/ghc/build-ghc.sh" "$ghc_version"
         ;;
 esac
 
