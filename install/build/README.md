@@ -15,14 +15,3 @@ For shared build conventions and generic patterns, see
 - [xmonad](./xmonad/README.md) — XMonad build factory and deploy
 - [dwm](./dwm/README.md) — dwm build/install
 
-## Quick start
-
-Use each component’s README for exact commands. Typical pattern:
-
-1. Install prerequisites
-2. Run `build-*.sh`
-3. Run `install-*.sh` (if present)
-4. Run relevant sanity checks
-
-For a central summary of methods (`configure/make`, CMake, Cargo, uninstall
-patterns), see [docs/build.md](../../docs/build.md).
