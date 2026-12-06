@@ -10,7 +10,7 @@ select_host() {
         *) return 1 ;;
     esac
     case "$OS:$HOST_SELECTION" in
-        FreeBSD:*|Linux:*) HOST_OS_DIR=$OS ;;
+        OpenBSD:*|FreeBSD:*|Linux:*) HOST_OS_DIR=$OS ;;
         Darwin:packages)
             # `uname` reports Darwin; the profile directory is named macOS.
             HOST_OS_DIR=macOS

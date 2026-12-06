@@ -14,7 +14,7 @@ fail() {
 
 file_mode() {
     case "$OS" in
-        FreeBSD) stat -f '%Lp' "$1" ;;
+        OpenBSD|FreeBSD) stat -f '%Lp' "$1" ;;
         Linux) stat -c '%a' "$1" ;;
         *) fail "unsupported OS '$OS'" ;;
     esac
