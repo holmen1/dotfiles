@@ -3,6 +3,29 @@
 Handy shell one-liners. Topic-specific procedures (install, networking, X11
 debugging, builds) stay in their own pages; this page is the reusable bits.
 
+## Get and write image
+
+```bash
+# Download ISO and signature
+wget image.iso
+wget image.iso.sig
+
+# Import distributor key (one-time)
+gpg --recv-keys DISTRIBUTOR_KEYID
+
+# Verify signature
+gpg --verify image.iso.sig image.iso
+gpg --auto-key-retrieve --verify artix-base-openrc-20260402-x86_64.iso.sig artix-base-openrc-20260402-x86_64.iso
+```
+
+macOS USB prep example:
+
+```bash
+diskutil list
+diskutil unmountDisk /dev/disk4
+sudo dd bs=4M if=artix-base-openrc-20260402-x86_64.iso of=/dev/disk4 status=progress oflag=sync
+```
+
 ## Mount and unmount
 
 ### USB
@@ -25,14 +48,6 @@ Used when leaving a chroot or rescue mount tree (see the
 umount -R /mnt
 ```
 
-## Write a disk image
-
-Identify the target first. Writing to the wrong device wipes it.
-
-```sh
-dd if=image.img of=/dev/da0 bs=1M conv=sync
-```
-
 ## Console TTY
 
 - `Ctrl+Alt+F2` through `Ctrl+Alt+F6` — switch to a TTY
@@ -45,6 +60,14 @@ ps aux | grep X           # check if X is running
 pkill -9 X                # kill a stuck X server
 startx                    # restart the X session
 ```
+
+```bash
+loadkeys sv-latin1                                      # sv + -> us -
+TERM=linux-m                                            # monochrome
+setfont /usr/share/kbd/consolefonts/solar24x32.psfu.gz  # larger font
+setfont -R                                              # reset
+```
+List installed terminfo: `toe [-a]`
 
 ## Directory navigation
 

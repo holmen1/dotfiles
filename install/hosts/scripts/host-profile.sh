@@ -40,11 +40,3 @@ load_host_profile() {
     fi
 }
 
-validate_package_manager() {
-    case "${package_manager-}" in
-        ''|*[!a-zA-Z0-9_-]*)
-            echo "Error: invalid or missing package manager '${package_manager-}' in '$HOST_CONFIG'" >&2
-            return 1
-            ;;
-    esac
-}

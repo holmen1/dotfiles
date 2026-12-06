@@ -11,6 +11,9 @@ Boot latest ISO (OpenRC variant)
 ### Keyboard layout
 ```
 loadkeys sv-latin1
+TERM=linux-m                                            # monochrome
+setfont /usr/share/kbd/consolefonts/solar24x32.psfu.gz  # larger font
+setfont -R                                              # reset
 ```
 
 ### Identify the target disk

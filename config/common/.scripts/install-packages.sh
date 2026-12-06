@@ -22,7 +22,6 @@ if ! select_host packages; then
 fi
 
 load_host_profile
-validate_package_manager
 INSTALL_MANAGER="$OS_SCRIPTS_DIR/install-${package_manager}.sh"
 [ -x "$INSTALL_MANAGER" ] || {
     echo "Error: package installer '$INSTALL_MANAGER' is not executable" >&2

@@ -1,17 +1,15 @@
 # Documentation index
 
-Structured documentation lives here. Keep top-level READMEs short and link into
-these pages for deeper explanations.
 
 ## Core guides
 
 - [X11 guide](x11.md) — startup, TTY recovery, display manager notes, debugging.
 - [Service management](service-management.md) — OpenRC on Artix and the distinct FreeBSD rc system.
 - [Artix installation guide](artix-install.md) — encrypted LUKS/LVM base installation.
-- [Artix checklist](artix-checklist.md) — printable base and post-install checklist.
+- [Artix checklist](checklists/artix-checklist.md) — printable base and post-install checklist.
 - [Simple Artix installation](artix-install-simple.md) — unencrypted UEFI install without LVM or swap.
 - [Artix post-install guide](artix-post-install.md) — post-install setup, rescue notes, and package management.
-- [FreeBSD installation guide](bsd-install.md) — base installation, setup, recovery, and package management.
+- [FreeBSD installation guide](freebsd-install.md) — base installation, setup, recovery, and package management.
 - [Hardware notes](hardware.md) — machine-specific quirks (Framework AMD display, RDSEED, touchpad).
 - [Build guide](build.md) — shared build conventions and links to component build docs.
 - [Project overview](../README.md) and [installation overview](guides/install-overview.md).
