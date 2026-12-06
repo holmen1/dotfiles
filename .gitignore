@@ -1,4 +1,6 @@
 *.bak
 *.core
+*.tar
+*.gz
 *.wants/
 .DS_Store
