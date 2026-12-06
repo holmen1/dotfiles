@@ -12,7 +12,14 @@ cd "${BUILD_DIR}"
 
 # Build and local install
 echo "Building st..."
-make clean install
+case $(uname -s) in
+    OpenBSD)
+        make clean install RTLIB= CPPFLAGS=-D_BSD_SOURCE
+        ;;
+    *)
+        make clean install
+        ;;
+esac
 
 # Create compressed binary archive
 echo "Creating compressed binary archive..."

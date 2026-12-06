@@ -2,7 +2,7 @@
 VERSION = 0.9.3
 
 # Customize below to fit your system
-OS = $(hostname -s)
+RTLIB = -lrt
 
 # paths
 PREFIX = ${HOME}/repos/dotfiles/install/build/st
@@ -17,21 +17,9 @@ PKG_CONFIG = pkg-config
 INCS = -I$(X11INC) \
        `$(PKG_CONFIG) --cflags fontconfig` \
        `$(PKG_CONFIG) --cflags freetype2`
-
-case "$OS" in
-    OpenBSD)
-        CPPFLAGS = -DVERSION=\"$(VERSION)\" -D_XOPEN_SOURCE=600 -D_BSD_SOURCE
-        LIBS = -L$(X11LIB) -lm -lX11 -lutil -lXft \
-               `$(PKG_CONFIG) --libs fontconfig` \
-               `$(PKG_CONFIG) --libs freetype2`
-        CC = c99
-	;;
-    *)
-        LIBS = -L$(X11LIB) -lm -lrt -lX11 -lutil -lXft -lXrender\
-               `$(PKG_CONFIG) --libs fontconfig` \
-               `$(PKG_CONFIG) --libs freetype2`
-	;;
-esac
+LIBS = -L$(X11LIB) -lm $(RTLIB) -lX11 -lutil -lXft -lXrender\
+       `$(PKG_CONFIG) --libs fontconfig` \
+       `$(PKG_CONFIG) --libs freetype2`
 
 # flags
 STCPPFLAGS = -DVERSION=\"$(VERSION)\" -D_XOPEN_SOURCE=600
