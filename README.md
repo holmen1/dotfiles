@@ -71,9 +71,8 @@ git -C ~/repos/dotfiles ls-remote origin HEAD
 ~/repos/dotfiles/install/hosts/scripts/configure-build-install-link.sh
 ```
 
-See the [installation overview](docs/guides/install-overview.md) for host profiles,
-build requirements, and package export. The
-[FreeBSD guide](docs/bsd-install.md) covers the optional early X test.
+See the [documentation](docs/INDEX.md) for host profiles,
+build requirements, and package export.
 ---
 
 ## Structure
@@ -92,6 +91,9 @@ dotfiles/
 │   ├── colors
 │   ├── common/              # Shared configuration and commands
 │   │   └── .scripts/
+│   │       ├── export-packages.sh
+│   │       ├── install-packages.sh
+│   │       └── ...
 │   ├── dunst
 │   ├── gdb
 │   ├── kitty
@@ -147,7 +149,6 @@ install/hosts/
 │   ├── host-profile.sh                   # Select and load the profile
 │   ├── pre-configure-build-install-link.sh
 │   ├── configure-build-install-link.sh
-│   ├── install-packages.sh               # Shared package installer
 │   ├── link_config.sh                    # Stow the selected packages
 │   └── ...
 └── <OS>/                                 # Linux or FreeBSD
@@ -164,11 +165,20 @@ install/hosts/
         └── monitor-wifi.sh
 ```
 
-The host profile selects `pacman`, `pkg`, or `brew`; the OpenBSD potato
-scaffold declares `pkg_add` but is not operational. The shared installer in
-`install/hosts/scripts/` and exporter in `config/common/.scripts/` dispatch to
-the OS-specific helpers. Linux and FreeBSD use staged package lists; macOS
-uses the native `Brewfile`.
+## Host profiles and package lists
+
+The short hostname and OS select `install/hosts/<OS>/<hostname>.conf`.
+Its `package_manager` selects the OS-specific installer and exporter.
+
+To install packages or export installed packages:
+```sh
+~/repos/dotfiles/config/common/.scripts/install-packages.sh --pre
+~/repos/dotfiles/config/common/.scripts/install-packages.sh --post
+~/repos/dotfiles/config/common/.scripts/install-packages.sh --foreign
+~/.scripts/export-packages.sh
+```
+The host profile selects `pacman`, `pkg`, or `brew`. The shared installer and
+exporter dispatch to the OS-specific helpers.
 
 ## Project Scope
 

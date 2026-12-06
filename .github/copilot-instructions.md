@@ -19,7 +19,7 @@ The full setup handles Artix and FreeBSD; macOS uses the shared package install/
 - **Artix (OpenRC) and FreeBSD:** Run
   `./install/hosts/scripts/pre-configure-build-install-link.sh`, then
   `./install/hosts/scripts/configure-build-install-link.sh`
-- **macOS packages:** Use `./install/hosts/scripts/install-packages.sh --post`; it dispatches to Homebrew's `Brewfile`. After linking the Mac profile, export with `~/.scripts/export-packages.sh`. The rest of Mac setup remains manual.
+- **macOS packages:** Use `./config/common/.scripts/install-packages.sh --post`; it dispatches to Homebrew's `Brewfile`. After linking the Mac profile, export with `~/.scripts/export-packages.sh`. The rest of Mac setup remains manual.
 
 ### Component builds
 

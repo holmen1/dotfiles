@@ -1,14 +1,12 @@
 # Build guide
 
-Shared build conventions for this repo. Component-specific commands stay in
+Component-specific commands stay in
 `install/build/<component>/README.md`.
 
 ## Build model
 
-- Source builds are organized under `install/build/`.
-- Component scripts are the canonical entry points.
-- For XMonad, deployment is explicit: build libs, build binary, then install
-  (`install-custom-xmonad.sh`) to promote to `/usr/local/bin/xmonad`.
+- Source builds are organized under `install/build/`
+- Component scripts are the canonical entry points
 
 ## XMonad operational invariants (canonical)
 
