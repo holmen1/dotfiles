@@ -4,7 +4,7 @@ Similar artixinstall, using dwm, less features
 
 ***Differences*** from Arch/Artix
 - mount -t msdos
-- GNU make vs BSD make — Use `gmake` for GNU Makefiles; FreeBSD's default `make` is BSD make with different syntax
+- doas
 
 ## Stack
 
@@ -96,15 +96,8 @@ doas pkg_add -u
 
 Install small set of useful tools:
 ```sh
-doas pkg_add git bash
+doas pkg_add git
 ```
-
-Set Bash as your login shell:
-```sh
-chsh -s /usr/local/bin/bash
-```
-Log out and back in for the new login shell to take effect.
-
 
 ### Run the BSD setup
 
