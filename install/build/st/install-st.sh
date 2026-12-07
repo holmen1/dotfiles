@@ -5,10 +5,14 @@ set -e
 ST_DIR="${HOME}/repos/dotfiles/install/build/st"
 BIN_DIR="$ST_DIR/bin"
 
+case $(uname -s) in
+    OpenBSD|FreeBSD) do=doas ;;
+    *) do=sudo ;;
+esac
 
-sudo mkdir -p /opt/st
-sudo rm -f /opt/st/*
-sudo cp -f "$BIN_DIR/st-0.9."[0-9] /opt/st/
-sudo ln -sf /opt/st/st-0.9.* /usr/local/bin/st
-sudo -k
+$do mkdir -p /opt/st
+$do rm -f /opt/st/*
+$do cp -f "$BIN_DIR/st-0.9."[0-9] /opt/st/
+$do ln -sf /opt/st/st-0.9.* /usr/local/bin/st
+
 echo "Created symlink for st"
