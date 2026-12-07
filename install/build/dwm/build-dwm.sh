@@ -13,7 +13,10 @@ cd "${BUILD_DIR}"
 
 # Build and install
 echo "Building dwm..."
-make clean install
+case $(uname -s) in
+    OpenBSD) make clean install FREETYPEINC=/usr/X11R6/include/freetype2 ;;
+    *) make clean install ;;
+esac
 
 # Create compressed binary archive
 echo "Creating compressed binary archive..."
