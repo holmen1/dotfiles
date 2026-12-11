@@ -77,6 +77,12 @@ Then log in as the regular user and verify access:
 doas id
 ```
 
+The OpenBSD host profile selects the `ksh` Stow package. After linking the
+profile, a new ksh login reads `~/.profile` and `~/.kshrc`. On the first
+console (`/dev/ttyC0`), it starts X after a countdown; press Ctrl+C to abort.
+Other consoles and SSH sessions do not start X automatically. See
+[Shell commands](shell.md) for ksh differences.
+
 ### Binary Patches and Package Updates 
 
 Confirm the Update Mirror

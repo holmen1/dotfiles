@@ -97,6 +97,7 @@ dotfiles/
 │   ├── dunst
 │   ├── gdb
 │   ├── kitty
+│   ├── ksh
 │   ├── lf
 │   ├── librewolf
 │   ├── macinstall

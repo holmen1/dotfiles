@@ -77,6 +77,7 @@ cd "$OLDPWD" && pwd   # same, and print where you landed
 ```
 
 `shopt -s autocd` is set in `.bashrc`, so a bare directory name changes into it.
+OpenBSD ksh does not use this Bash setting; use `cd` there.
 
 ## History
 
@@ -97,6 +98,17 @@ commands that start with a space) and vi-mode (`set -o vi`):
 | n / N | Next / previous match |
 | k / j | Previous / next command |
 | Up / Down | History search backward / forward |
+
+OpenBSD's `.kshrc` uses vi mode and stores history in `~/.ksh_history`.
+`HISTCONTROL=ignoredups:ignorespace` ignores consecutive duplicates and
+commands beginning with a space; it does not erase older duplicates. Tab
+completion and history navigation follow ksh's vi bindings rather than Bash
+readline's bindings.
+
+The ksh shortcuts use `doas` instead of `sudo`. OpenBSD's base `ls`, `grep`,
+and `diff` do not use the Bash GNU color flags. The ksh `ee` function reads
+exported environment variables; Bash's version also reads shell variables.
+The Bash-specific `ss` shortcut is not included in ksh.
 
 ## Search
 
