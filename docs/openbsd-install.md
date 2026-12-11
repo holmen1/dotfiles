@@ -50,6 +50,10 @@ ping -c 3 1.1.1.1
 ping -c 3 freebsd.org
 ```
 
+### Disks
+
+Check that the disks are mounted correctly by comparing the /etc/fstab file against the output of the mount(8) and df(1) commands
+
 ### Add user
 
 As root, create /etc/doas.conf with the following policy when members of wheel should administer the system:
@@ -76,6 +80,12 @@ Then log in as the regular user and verify access:
 ```sh
 doas id
 ```
+
+The OpenBSD host profile selects the `ksh` Stow package. After linking the
+profile, a new ksh login reads `~/.profile` and `~/.kshrc`. On the first
+console (`/dev/ttyC0`), it starts X after a countdown; press Ctrl+C to abort.
+Other consoles and SSH sessions do not start X automatically. See
+[Shell commands](shell.md) for ksh differences.
 
 ### Binary Patches and Package Updates 
 
@@ -179,35 +189,20 @@ TODO
 
 Restore from pkg list:
 ```bash
-xargs sudo pkg install -y < pkglist.txt
+doas pkg_add -l pkglist.txt
 ```
 
 Build from ports (htop example):
-```bash
-cd /usr/ports/htop
-sudo make [install/deinstall/build/clean]
-```
+TODO
 
 ### Autologin
 
-Edit
-`/etc/gettytab`
-```bash
-# Autologin - automatically log in as username
-#
+TODO
 
-Al|Autologin:\
-	:ht:np:sp#115200:al=username:
-```
-and
-`/etc/ttys`
-```bash
-`---`ttyv0	"/usr/libexec/getty Pc"		xterm	onifexists secure
-`+++`ttyv0	"/usr/libexec/getty Al"		xterm	onifexists secure
-```
 
 ### Setting Brightness and Volume Keybindings with xbindkeys
 
+TODO confirm
 Enable ACPI in
 `/boot/loader.conf`
 ```bash
