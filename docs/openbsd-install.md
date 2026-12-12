@@ -197,8 +197,21 @@ TODO
 
 ### Autologin
 
-TODO
+OpenBSD's `getty` has no autologin option. A custom handler must set up the
+controlling terminal and run `/usr/bin/login -f username` as root.
+The handler has not yet been implemented or tested.
 
+Once a handler has been tested and installed, edit `/etc/ttys`:
+
+```sh
+doas vi /etc/ttys
+```
+
+Change the command on the `ttyC0` line to the handler, keeping the terminal type
+and flags. Run `doas kill -s HUP 1` to reload; the change takes effect when the
+current session ends. Keep another console available for normal login.
+
+See `man ttys`, `man login_tty`, and `man login`.
 
 ### Setting Brightness and Volume Keybindings with xbindkeys
 
