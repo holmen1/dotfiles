@@ -36,6 +36,11 @@
 
 `:vmaps` list mappings created by the 'vmap' and 'map' command
 
+Text and JSON files use lf's `$EDITOR`, falling back to `vi` if it is unavailable.
+
+`gt` opens `$TERMINAL` with `$SHELL` in the selected directory, or the current
+directory when a file is selected. It starts a normal shell, not a login shell.
+
 ## Image Preview
 
 Image preview is configured using `feh` as the previewer. The `preview.sh` script handles different file types:

@@ -2,7 +2,7 @@
 # Docs and config examples: https://github.com/gokcehan/lf/wiki
 
 # interpreter for shell commands
-set shell bash
+set shell sh
 set shellopts '-eu'
 
 # Prompt colors similar st
@@ -68,12 +68,14 @@ map gt terminal_here
 
 # define a custom 'open' command
 cmd open &{{
-    case $(file --mime-type -Lb $f) in
+    case $(file --mime-type -Lb "$f") in
 	text/html)
 	    "$BROWSER" "$f" &
 	;;
         text/*|application/json|application/*+json)
-	    lf -remote "send $id \$$EDITOR \$fx"
+	    editor=${EDITOR:-vi}
+	    command -v "${editor%% *}" >/dev/null 2>&1 || editor=vi
+	    lf -remote "send $id \$$editor \$fx"
 	;;
         image/*)
 	    feh --scale-down "$f" &
@@ -114,7 +116,8 @@ cmd compress ${{
 # Open terminal in current working directory (user)
 cmd terminal_here &{{
     dir="$PWD"; [ -d "${f-}" ] && dir="$f"
-    "$TERMINAL" -e bash -lc 'cd "$1"; exec bash -l' _ "$dir"
+    cd "$dir" && "${TERMINAL-}" -e "${SHELL-}" ||
+        lf -remote "send $id echoerr 'Could not start the terminal'"
 }}
 
 # define a custom backup command
