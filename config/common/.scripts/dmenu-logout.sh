@@ -8,6 +8,6 @@ FONT="Liberation Mono-18"
 choice=$(printf "Poweroff\nReboot" | dmenu -i -p "Action:" $DMENU_COLORS -fn "$FONT")
 
 case "$choice" in
-  Reboot)   sudo reboot ;;
-  Poweroff) sudo poweroff ;;
+  Reboot)   sudo reboot || doas reboot ;;
+  Poweroff) sudo poweroff || doas halt -p ;;
 esac
