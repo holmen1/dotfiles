@@ -33,11 +33,6 @@ prompt() {
     IFS= read -r ans || ans=
 }
 
-prompt "Configure git? [y/N] "
-case "$ans" in
-    [Yy]*) "$HOST_SCRIPTS_DIR/configure-git.sh" ;;
-esac
-
 prompt "Generate SSH key? [y/N] "
 case "$ans" in
     [Yy]*) "$HOST_SCRIPTS_DIR/generate-ssh-key.sh" ;;
