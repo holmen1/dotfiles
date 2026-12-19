@@ -48,6 +48,12 @@ ping -c 3 1.1.1.1
 ping -c 3 freebsd.org
 ```
 
+Configure `/etc/hosts`:
+```
+127.0.0.1   localhost   potato.my.domain
+::1 localhost
+```
+
 ### Disks
 
 Check that the disks are mounted correctly by comparing the /etc/fstab file against the output of the mount(8) and df(1) commands

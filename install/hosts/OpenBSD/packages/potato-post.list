@@ -1,3 +1,4 @@
+bash--
 dmenu--
 dunst--
 fastfetch--
@@ -8,6 +9,7 @@ lf--
 libnotify--
 neovim--
 quirks--
+ripgrep--
 stow--
 xbindkeys--
 xcape--
