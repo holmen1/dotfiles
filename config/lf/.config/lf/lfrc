@@ -7,6 +7,13 @@ set shellopts '-eu'
 
 # Prompt colors similar st
 set promptfmt "\033[38;5;243m%u@%h\033[0m:\033[38;5;180m%d\033[0m\033[38;5;187m%f\033[0m"
+cmd on-init %{{
+    short_host=$(hostname -s) || {
+        lf -remote "send $id echoerr 'Could not determine short hostname'"
+        exit 1
+    }
+    lf -remote "send $id set promptfmt \"\033[38;5;243m%u@$short_host\033[0m:\033[38;5;180m%d\033[0m\033[38;5;187m%f\033[0m\""
+}}
 
 # Show hidden files by default
 set hidden
