@@ -54,6 +54,15 @@ Configure `/etc/hosts`:
 ::1 localhost
 ```
 
+#### Wifi
+
+`/etc/hostname.iwm0`:
+```sh
+join <ssid> wpakey "<pwd>"
+join <ssid> wpakey "<pwd>"
+inet autoconf
+```
+
 ### Disks
 
 Check that the disks are mounted correctly by comparing the /etc/fstab file against the output of the mount(8) and df(1) commands
@@ -203,9 +212,6 @@ doas pkg_delete [-an] <package-name>
 
 # Show package information
 pkg_info [-L] <package-name>
-
-# List installed packages
-pkg info
 
 # Check consistency of installed packages
 doas pkg_check
