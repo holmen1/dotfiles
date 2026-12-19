@@ -35,6 +35,25 @@ X11 keyboard customisation using **XKB** and **xcape**.
 | .   | .   | >   | 3   | na |
 | -   | /   | ?   | &   | \  |
 
+| Key | L1  | L2  | L3  | L4 |
+|-----|-----|-----|-----|----|
+| u   | u   | U   | 7   | na |
+| i   | i   | I   | 8   | na |
+| o   | o   | O   | 9   | na |
+| [   | [   | {   | (   | na |
+| ]   | ]   | }   | )   | na |
+| j   | j   | J   | 4   | na |
+| k   | k   | K   | 5   | na |
+| l   | l   | L   | 6   | na |
+| ;   | ;   | :   | &   | na |
+| ´   | '   | "   | *   | na |
+| b   | b   | B   | ⌫   | na |
+| n   | n   | N   | 0   | na |
+| m   | m   | M   | 1   | na |
+| ,   | ,   | <   | 2   | na |
+| .   | .   | >   | 3   | na |
+| /   | /   | ?   | $   | \  |
+
 ### Num-layer
 
 Level 3 (Super held) maps row keys to numpad grid:
