@@ -16,24 +16,24 @@ X11 keyboard customisation using **XKB** and **xcape**.
 | §   | `   | ~   | na  | na |
 | 6   | 6   | ^   | na  | na |
 | +   | -   | _   | na  | na |
-| ´   | =   | +   | *   | na |
+| ´   | =   | +   | na  | na |
 | u   | u   | U   | 7   | na |
 | i   | i   | I   | 8   | na |
 | o   | o   | O   | 9   | na |
 | å   | [   | {   | (   | na |
 | ^   | ]   | }   | )   | na |
-| s   | s   | S   | $   | na |
 | j   | j   | J   | 4   | na |
 | k   | k   | K   | 5   | na |
-| l   | l   | L   | 6   | na |
-| ö   | ;   | :   | ⌫   | na |
-| ä   | '   | "   | \|  | na |
+| l   | l   | L   | 6   | |  |
+| ö   | ;   | :   | &   | na |
+| ä   | '   | "   | *   | na |
 | <   |shift| na  | na  | na |
+| b   | b   | B   | ⌫   | na |
 | n   | n   | N   | 0   | na |
 | m   | m   | M   | 1   | na |
 | ,   | ,   | <   | 2   | na |
 | .   | .   | >   | 3   | na |
-| -   | /   | ?   | &   | \  |
+| -   | /   | ?   | $   | \  |
 
 | Key | L1  | L2  | L3  | L4 |
 |-----|-----|-----|-----|----|
