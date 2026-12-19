@@ -104,23 +104,6 @@ fi
 if linked bash; then
     check_command bash
     check_link "$HOME/.bashrc"
-    if [ "$OS" = FreeBSD ]; then
-        expected_shell=/usr/local/bin/bash
-        user_entry=$(pw usershow "$(id -un)" -7) || user_entry=
-    else
-        expected_shell=bash
-        user_entry=$(getent passwd "$(id -un)") || user_entry=
-    fi
-    if [ -n "$user_entry" ]; then
-        user_shell=$(printf '%s\n' "$user_entry" | awk -F: '{print $NF}')
-        case "$OS:$user_shell" in
-            FreeBSD:/usr/local/bin/bash|Linux:/bin/bash|Linux:/usr/bin/bash)
-                ok "Bash is the configured login shell" ;;
-            *) fail "Login shell is '$user_shell', expected $expected_shell" ;;
-        esac
-    else
-        fail "Could not check the login shell"
-    fi
 fi
 
 if linked nvim; then

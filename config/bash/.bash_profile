@@ -7,7 +7,9 @@
 echo -n ""
 
 # Auto-startx on first tty (tty1 on Linux, ttyv0 on FreeBSD)
-if [[ -z $DISPLAY ]] && { [[ $(tty) = /dev/tty1 ]] || [[ $(tty) = /dev/ttyv0 ]]; }; then
+if [[ -z $DISPLAY ]] && { [[ $(tty) = /dev/tty1 ]] ||
+	                  [[ $(tty) = /dev/ttyv0 ]] ||
+                          [[ $(tty) = /dev/ttyC0 ]]; }; then
     clear
     echo ""
     fastfetch --logo "none"
