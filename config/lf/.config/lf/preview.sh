@@ -34,7 +34,7 @@ case "$mimetype" in
     application/json|application/*+json)
         jq -C . "$file" 2>/dev/null | head -n $((h-2)) || head -n $((h-2)) "$file"
         ;;
-    text/*)
+    text/*|application/x-shellscript|application/x-sh)
         # Preview text files
         head -n $((h-2)) "$file"
         ;;

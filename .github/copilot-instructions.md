@@ -10,7 +10,7 @@
 
 ### Reference implementations
 
-The full setup handles Artix and FreeBSD; macOS uses the shared package install/export dispatch with Homebrew but keeps the remaining setup manual. (Old archinstall/debianinstall guides and extras like Hyprland/xmobar live on the `stale` branch.)
+The full setup handles Artix and FreeBSD; macOS uses the shared package install/export dispatch with Homebrew but keeps the remaining setup manual. OpenBSD `potato` is a scaffold only, not a supported setup target. (Old archinstall/debianinstall guides and extras like Hyprland/xmobar live on the `stale` branch.)
 
 ## Build and install commands
 
@@ -54,6 +54,7 @@ The full setup handles Artix and FreeBSD; macOS uses the shared package install/
 
 ## Conventions
 
+- **Minimal changes:** Prefer straightforward scripts and assume the configured environment is correct. Avoid speculative checks, recovery logic, temporary files, and abstractions unless requested or needed for a demonstrated problem. Report failures clearly, and warn the user of specific risks when leaving out relevant checks; recoverable risks such as overwriting version-controlled package lists may be acceptable.
 - **Shell dialect:** Scripts are POSIX `sh` unless explicitly marked otherwise (e.g., `#!/bin/bash`). Avoid bashisms in shared scripts.
 - **Hardcoded path:** Many scripts assume the repo lives at `~/repos/dotfiles`. When editing commands or docs, keep this path in sync. If refactoring to use a different path, update all installer scripts and tests.
 - **Version naming in binaries:** Compiled xmonad binaries go to `/opt/xmonad/xmonad-X.Y.Z-YYYYMMDD_HHMMSS` (release-candidate marker stripped, build timestamp kept) and are symlinked via `/usr/local/bin/xmonad` (no version in symlink). This allows parallel versions and easy rollback.

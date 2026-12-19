@@ -97,6 +97,7 @@ dotfiles/
 │   ├── dunst
 │   ├── gdb
 │   ├── kitty
+│   ├── ksh
 │   ├── lf
 │   ├── librewolf
 │   ├── macinstall
@@ -134,6 +135,7 @@ dotfiles/
 │   └── hosts/
 │       ├── FreeBSD/         # FreeBSD profiles, lists and scripts
 │       ├── Linux/           # Artix profiles, lists and scripts
+│       ├── OpenBSD/         # potato scaffold only; not supported yet
 │       ├── macOS/           # Manual Homebrew setup
 │       └── scripts/         # Shared host setup
 ├── README.md
@@ -164,20 +166,11 @@ install/hosts/
         └── monitor-wifi.sh
 ```
 
-## Host profiles and package lists
-
-The short hostname and OS select `install/hosts/<OS>/<hostname>.conf`.
-Its `package_manager` selects the OS-specific installer and exporter.
-
-To install packages or export installed packages:
-```sh
-~/repos/dotfiles/config/common/.scripts/install-packages.sh --pre
-~/repos/dotfiles/config/common/.scripts/install-packages.sh --post
-~/repos/dotfiles/config/common/.scripts/install-packages.sh --foreign
-~/.scripts/export-packages.sh
-```
-The host profile selects `pacman`, `pkg`, or `brew`. The shared installer and
-exporter dispatch to the OS-specific helpers.
+The host profile selects `pacman`, `pkg`, or `brew`; the OpenBSD potato
+scaffold declares `pkg_add` but is not operational. The shared installer in
+`install/hosts/scripts/` and exporter in `config/common/.scripts/` dispatch to
+the OS-specific helpers. Linux and FreeBSD use staged package lists; macOS
+uses the native `Brewfile`.
 
 ## Project Scope
 
@@ -187,4 +180,5 @@ Minimal "desktop" across multiple operating systems. Designed for low-spec hardw
 - Linux: Artix (old install guides for Arch and Debian in
 [stale](https://github.com/holmen1/dotfiles/tree/stale) branch, with older extras like Hyprland and xmobar kept there for reference)
 - BSD: FreeBSD
+- OpenBSD: `potato` scaffold only; not supported yet
 - macOS: Some config (zsh, nvim, kitty)

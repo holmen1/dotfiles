@@ -77,8 +77,7 @@ ss() { # Repeat last command with sudo
 hh() { "$@" --help 2>&1 | more; }
 
 ### Aliases
-alias ls='ls --color=auto'
-alias ll='ls -lath --color=auto'
+alias ll='ls -lath'
 alias gg='grep --color=auto'
 alias ..='cd ..'
 alias reboot='sudo reboot'

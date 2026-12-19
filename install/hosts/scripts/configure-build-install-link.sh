@@ -58,7 +58,6 @@ case "$ans" in
         fi
         ;;
 esac
-sudo -k
 
 prompt "Build xkb keymap? [y/N] "
 case "$ans" in

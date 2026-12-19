@@ -2,11 +2,18 @@
 # Docs and config examples: https://github.com/gokcehan/lf/wiki
 
 # interpreter for shell commands
-set shell bash
+set shell sh
 set shellopts '-eu'
 
 # Prompt colors similar st
 set promptfmt "\033[38;5;243m%u@%h\033[0m:\033[38;5;180m%d\033[0m\033[38;5;187m%f\033[0m"
+cmd on-init %{{
+    short_host=$(hostname -s) || {
+        lf -remote "send $id echoerr 'Could not determine short hostname'"
+        exit 1
+    }
+    lf -remote "send $id set promptfmt \"\033[38;5;243m%u@$short_host\033[0m:\033[38;5;180m%d\033[0m\033[38;5;187m%f\033[0m\""
+}}
 
 # Show hidden files by default
 set hidden
@@ -67,26 +74,29 @@ map gt terminal_here
 # ====================
 
 # define a custom 'open' command
-cmd open &{{
-    case $(file --mime-type -Lb $f) in
+cmd open ${{
+    mimetype=$(file --mime-type -Lb "$f")
+    case "$mimetype" in
 	text/html)
-	    "$BROWSER" "$f" &
+	    "$BROWSER" "$f" </dev/null >/dev/null 2>&1 &
 	;;
-        text/*|application/json|application/*+json)
-	    lf -remote "send $id \$$EDITOR \$fx"
+        text/*|application/json|application/*+json|application/x-shellscript|application/x-sh)
+	    editor=${EDITOR:-vi}
+	    command -v "${editor%% *}" >/dev/null 2>&1 || editor=vi
+	    set -f
+	    $editor $fx
 	;;
         image/*)
-	    feh --scale-down "$f" &
+	    feh --scale-down "$f" </dev/null >/dev/null 2>&1 &
 	;;
         *)
-	    xdg-open "$f" &
+	    xdg-open "$f" </dev/null >/dev/null 2>&1 &
 	;;
     esac
 }}
 
 # make sure trash folder exists and move files to trash
-%mkdir -p $HOME/.trash
-cmd trash %set -f; mv $fx $HOME/.trash
+cmd trash %set -f; mkdir -p "$HOME/.trash" && mv $fx "$HOME/.trash"
 
 # extract the current file with the right command
 # (xkcd link: https://xkcd.com/1168/)
@@ -114,7 +124,8 @@ cmd compress ${{
 # Open terminal in current working directory (user)
 cmd terminal_here &{{
     dir="$PWD"; [ -d "${f-}" ] && dir="$f"
-    "$TERMINAL" -e bash -lc 'cd "$1"; exec bash -l' _ "$dir"
+    cd "$dir" && "${TERMINAL-}" -e "${SHELL-}" ||
+        lf -remote "send $id echoerr 'Could not start the terminal'"
 }}
 
 # define a custom backup command

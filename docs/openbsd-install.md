@@ -1,0 +1,232 @@
+# OpenBSD installation guide
+
+Similar artixinstall, using dwm, less features
+
+***Differences*** from Arch/Artix
+- mount -t msdos
+- doas
+
+## Stack
+
+* Display server: X11 (selected in the host profile)
+* Window manager: dwm
+* Menus: dmenu
+* Editor: Neovim
+* Terminal: st
+* File manager: lf
+* Dotfile linking: stow
+* Keymaps: setxkbmap / XKB
+
+## Pre-installation
+
+OpenBSD installation files are available at the [OpenBSD](https://www.openbsd.org/)
+download page, or
+```bash
+curl -O https://cdn.openbsd.org/pub/OpenBSD/8.0/amd64/install80.img
+curl -O https://cdn.openbsd.org/pub/OpenBSD/8.0/amd64/SHA256.sig
+```
+
+```bash
+dd if=installNN.img of=/dev/da0 bs=1M conv=sync
+```
+`installNN.img` includes the file sets
+
+## Guided installation
+
+The installer is designed to install OpenBSD in a very
+usable default configuration with a minimum of user intervention,
+chose defaults, use ethernet and sets from disc (mounted [no])
+
+## Post install
+
+### Network
+
+Verify that networking works before installing packages or cloning the repository
+
+```sh
+ping -c 3 1.1.1.1
+ping -c 3 freebsd.org
+```
+
+Configure `/etc/hosts`:
+```
+127.0.0.1   localhost   potato.my.domain
+::1 localhost
+```
+
+#### Wifi
+
+`/etc/hostname.iwm0`:
+```sh
+join <ssid> wpakey "<pwd>"
+join <ssid> wpakey "<pwd>"
+inet autoconf
+```
+
+### Disks
+
+Check that the disks are mounted correctly by comparing the /etc/fstab file against the output of the mount(8) and df(1) commands
+
+### Add user
+
+As root, create /etc/doas.conf with the following policy when members of wheel should administer the system:
+```sh
+permit nopass :wheel as root
+```
+
+Protect and validate the file from the existing root shell:
+```sh
+chmod 600 /etc/doas.conf
+doas -C /etc/doas.conf
+```
+
+```sh
+useradd -m -s /bin/ksh alice
+passwd alice
+```
+Add to wheel group
+```sh
+usermod -G wheel alice
+```
+
+Then log in as the regular user and verify access:
+```sh
+doas id
+```
+
+### Binary Patches and Package Updates 
+
+Confirm the Update Mirror
+```sh
+doas cat /etc/installurl
+```
+
+Apply patches
+```sh
+doas syspatch
+```
+
+Update installed packages
+```sh
+doas pkg_add -u
+```
+
+Install small set of useful tools:
+```sh
+doas pkg_add git stow dmenu lf
+```
+
+### Configure git
+
+```sh
+./install/hosts/scripts/configure-git-sh
+```
+
+### Early X test
+
+From the TTY:
+```sh
+startx
+```
+Starts xclock, xconsole, xterm, and twm
+
+For troubleshooting, see the [X11 guide](x11.md).
+
+### Run the BSD setup
+
+Clone the repository over HTTPS so the clone itself does not require an SSH
+key:
+
+```sh
+mkdir -p ~/repos
+cd ~/repos
+git clone https://github.com/holmen1/dotfiles.git
+cd ~/repos/dotfiles
+```
+
+Run pre-setup to build and install `st` and check sanity:
+```sh
+./install/hosts/scripts/pre-configure-build-install-link.sh
+```
+
+After pre-setup completes, switch the clone's remote to SSH and verify it:
+```sh
+git remote set-url origin git@github.com:holmen1/dotfiles.git
+git ls-remote origin HEAD
+```
+
+Then run full setup from xterm:
+```sh
+cd ~/repos/dotfiles
+mkdir -p ~/.cache
+./install/hosts/scripts/configure-build-install-link.sh
+```
+
+## Disaster recovery
+
+TODO
+
+### Autologin
+TODO
+OpenBSD's `getty` has no autologin option. A custom handler must set up the
+controlling terminal and run `/usr/bin/login -f username` as root.
+The handler has not yet been implemented or tested.
+
+Once a handler has been tested and installed, edit `/etc/ttys`:
+
+```sh
+doas vi /etc/ttys
+```
+Change the command on the `ttyC0` line to the handler, keeping the terminal type
+and flags. Run `doas kill -s HUP 1` to reload; the change takes effect when the
+current session ends. Keep another console available for normal login.
+
+See `man ttys`, `man login_tty`, and `man login`.
+
+### Setting Brightness and Volume Keybindings with xbindkeys
+
+TODO confirm
+Enable ACPI in
+`/boot/loader.conf`
+```bash
+[...]
+acpi_video_load="YES"
+```
+---
+
+## Package management
+
+### Usage
+```bash
+# Update all packages
+doas pkg_add -u
+
+# Install a new package
+doas pkg_add <package-name>
+
+# Search for packages
+pkg_info -Q <keyword>
+
+# Remove a package
+doas pkg_delete [-an] <package-name>
+
+# Show package information
+pkg_info [-L] <package-name>
+
+# Check consistency of installed packages
+doas pkg_check
+
+# Export manually installed packages
+pkg_info -mz > pkg.list
+
+### Install packages from list
+doas pkg_add -l pkg.list
+```
+
+### Build from ports (htop example):
+TODO
+
+
+## SSH server (remote login)
+
+TODO

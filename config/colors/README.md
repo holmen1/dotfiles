@@ -35,6 +35,9 @@ Paste the chosen scheme's bash block there, replacing the existing
 `COLOR_*`, `LS_COLORS`, `GREP_COLORS`, `OSC 10`, `DMENU_COLORS`,
 `DMENU_HELP_COLORS`, and `PS1` settings. dmenu consumes the exported
 `DMENU_*` values and lf consumes the exported `LS_COLORS` value.
+On OpenBSD, the ksh package sets the corresponding environment colors in
+`config/ksh/.profile` and its prompt and terminal tint in `config/ksh/.kshrc`;
+the Bash blocks below are not directly usable in ksh.
 
 ### Prompt exit-status snippet (shared by all schemes)
 

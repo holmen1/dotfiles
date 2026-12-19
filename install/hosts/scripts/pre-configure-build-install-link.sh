@@ -33,11 +33,6 @@ prompt() {
     IFS= read -r ans || ans=
 }
 
-prompt "Configure git? [y/N] "
-case "$ans" in
-    [Yy]*) "$HOST_SCRIPTS_DIR/configure-git.sh" ;;
-esac
-
 prompt "Generate SSH key? [y/N] "
 case "$ans" in
     [Yy]*) "$HOST_SCRIPTS_DIR/generate-ssh-key.sh" ;;
@@ -62,6 +57,16 @@ case "$ans" in
         ;;
 esac
 
+prompt "Build $terminal? [y/N] "
+case "$ans" in
+    [Yy]*) "$BUILD_DIR/$terminal/build-$terminal.sh" ;;
+esac
+
+prompt "Install $terminal? [y/N] "
+case "$ans" in
+    [Yy]*) "$BUILD_DIR/$terminal/install-$terminal.sh" ;;
+esac
+
 prompt "Install GHC $ghc_version? [y/N] "
 case "$ans" in
     [Yy]*)
@@ -74,14 +79,5 @@ case "$ans" in
     [Yy]*) "$BUILD_DIR/xmonad/build-xmonad-libs.sh" ;;
 esac
 
-prompt "Build $terminal? [y/N] "
-case "$ans" in
-    [Yy]*) "$BUILD_DIR/$terminal/build-$terminal.sh" ;;
-esac
-
-prompt "Install $terminal? [y/N] "
-case "$ans" in
-    [Yy]*) "$BUILD_DIR/$terminal/install-$terminal.sh" ;;
-esac
 
 "$HOST_SCRIPTS_DIR/sanity-pre-check.sh"
