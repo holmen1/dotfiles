@@ -24,16 +24,17 @@ X11 keyboard customisation using **XKB** and **xcape**.
 | ^   | ]   | }   | )   | na |
 | j   | j   | J   | 4   | na |
 | k   | k   | K   | 5   | na |
-| l   | l   | L   | 6   | |  |
+| l   | l   | L   | 6   | na |
 | ö   | ;   | :   | &   | na |
 | ä   | '   | "   | *   | na |
+| '   | \   | |   | na  | na |
 | <   |shift| na  | na  | na |
 | b   | b   | B   | ⌫   | na |
 | n   | n   | N   | 0   | na |
 | m   | m   | M   | 1   | na |
 | ,   | ,   | <   | 2   | na |
 | .   | .   | >   | 3   | na |
-| -   | /   | ?   | $   | \  |
+| -   | /   | ?   | $   | na |
 
 | Key | L1  | L2  | L3  | L4 |
 |-----|-----|-----|-----|----|
