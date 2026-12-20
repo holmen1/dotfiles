@@ -3,7 +3,6 @@
 set -e
 
 DOTFILES_DIR=$HOME/repos/dotfiles
-COMMON_DIR=$DOTFILES_DIR/config/common/.scripts
 HOST_SCRIPTS_DIR=$DOTFILES_DIR/install/hosts/scripts
 BUILD_DIR=$DOTFILES_DIR/install/build
 
@@ -42,7 +41,7 @@ echo "$HOST_CONFIG"
 prompt "Install pre-pkglist? [y/N] "
 case "$ans" in
     [Yy]*)
-        "$COMMON_DIR/install-packages.sh" --pre
+        "$HOST_SCRIPTS_DIR/install-packages.sh" --pre
         ;;
 esac
 

@@ -3,10 +3,7 @@
 set -e
 
 DOTFILES_DIR=$HOME/repos/dotfiles
-CONFIG_DIR=$DOTFILES_DIR/config
-COMMON_DIR=$CONFIG_DIR/common/.scripts
-HOST_DIR=$DOTFILES_DIR/install/hosts
-HOST_SCRIPTS_DIR=$HOST_DIR/scripts
+HOST_SCRIPTS_DIR=$DOTFILES_DIR/install/hosts/scripts
 BUILD_DIR=$DOTFILES_DIR/install/build
 
 . "$HOST_SCRIPTS_DIR/host-profile.sh"
@@ -24,12 +21,12 @@ prompt() {
 echo "$HOST_CONFIG"
 prompt "Install package list? [y/N] "
 case "$ans" in
-    [Yy]*) "$COMMON_DIR/install-packages.sh" --post ;;
+    [Yy]*) "$HOST_SCRIPTS_DIR/install-packages.sh" --post ;;
 esac
 
 prompt "Install foreign packages? [y/N] "
 case "$ans" in
-    [Yy]*) "$COMMON_DIR/install-packages.sh" --foreign ;;
+    [Yy]*) "$HOST_SCRIPTS_DIR/install-packages.sh" --foreign ;;
 esac
 
 prompt "Link dotfiles? [y/N] "
@@ -82,5 +79,5 @@ fi
 prompt "Run tests? [Y/n] "
 case "$ans" in
     [Nn]) ;;
-    *) "$COMMON_DIR/sanity-check.sh" ;;
+    *) "$HOST_SCRIPTS_DIR/sanity-check.sh" ;;
 esac
