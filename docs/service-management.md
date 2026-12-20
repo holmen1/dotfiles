@@ -1,24 +1,23 @@
 # Service management
 
-Artix and FreeBSD both use rc-style service management, but FreeBSD does not
-use OpenRC. The commands, service names, and configuration differ; do not use
-OpenRC commands on FreeBSD.
+Artix, FreeBSD, and OpenBSD use different rc-style service management systems
 
 ## Commands
 
-| Action | Artix (OpenRC) | FreeBSD (rc) |
-| --- | --- | --- |
-| Status | `sudo rc-service <service> status` | `sudo service <service> status` |
-| Start now | `sudo rc-service <service> start` | `sudo service <service> start` |
-| Stop now | `sudo rc-service <service> stop` | `sudo service <service> stop` |
-| Restart now | `sudo rc-service <service> restart` | `sudo service <service> restart` |
-| Enable at boot | `sudo rc-update add <service> default` | `sudo sysrc <service>_enable=YES` |
-| Disable at boot | `sudo rc-update del <service> default` | `sudo sysrc <service>_enable=NO` |
-| Inspect | `rc-update show` | `service -e` |
+| Action | Artix (OpenRC) | FreeBSD (rc) | OpenBSD (rc.d/rcctl) |
+| --- | --- | --- | --- |
+| Status | `sudo rc-service <service> status` | `sudo service <service> status` | `doas rcctl check <service>` |
+| Start now | `sudo rc-service <service> start` | `sudo service <service> start` | `doas rcctl start <service>` |
+| Stop now | `sudo rc-service <service> stop` | `sudo service <service> stop` | `doas rcctl stop <service>` |
+| Restart now | `sudo rc-service <service> restart` | `sudo service <service> restart` | `doas rcctl restart <service>` |
+| Enable at boot | `sudo rc-update add <service> default` | `sudo sysrc <service>_enable=YES` | `doas rcctl enable <service>` |
+| Disable at boot | `sudo rc-update del <service> default` | `sudo sysrc <service>_enable=NO` | `doas rcctl disable <service>` |
+| Inspect | `rc-update show` | `service -e` | `rcctl ls on` |
 
 Starting, stopping, and restarting change the running state, not whether a
 service starts at boot. `rc-update show` displays runlevel assignments;
-`service -e` lists enabled FreeBSD service scripts.
+`service -e` lists enabled FreeBSD service scripts; `rcctl ls on` lists enabled
+OpenBSD services.
 
 ## Artix: OpenRC
 
@@ -44,7 +43,21 @@ use `sysrc` to change them.
 starts at boot. For example, `sudo sysrc sshd_enable=YES` enables SSH at boot,
 and `sudo service sshd start` starts it now.
 
+## OpenBSD: rc.d and rcctl
+
+OpenBSD uses base service scripts in `/etc/rc.d/` and package service scripts
+that are also commonly placed there. Persistent service settings are stored in
+`/etc/rc.conf.local`; use `rcctl` to enable and configure them.
+
+`rcctl` separates the running state from the boot configuration. For example,
+`doas rcctl enable sshd` enables SSH at boot, while `doas rcctl start sshd`
+starts it now. `doas rcctl check sshd` reports whether the service is running.
+Use `rcctl ls on` to list services enabled at boot and `rcctl ls started` to
+list running services.
+
 Some tasks use a different service and configuration on each OS. For wired
 DHCP, Artix commonly runs `dhcpcd`; FreeBSD configures the interface in
 `/etc/rc.conf` (for example with `sysrc ifconfig_re0="DHCP"`) and applies it
-with `service netif restart`.
+with `service netif restart`. OpenBSD uses `/etc/hostname.<interface>` for
+network configuration and applies changes with `doas sh /etc/netstart
+<interface>`; it uses DHCP with `inet autoconf`.

@@ -19,12 +19,10 @@ Similar artixinstall, using dwm, less features
 
 ## Pre-installation
 
-OpenBSD installation files are available at the [OpenBSD](https://www.openbsd.org/)
-download page, or
-```bash
-curl -O https://cdn.openbsd.org/pub/OpenBSD/8.0/amd64/install80.img
-curl -O https://cdn.openbsd.org/pub/OpenBSD/8.0/amd64/SHA256.sig
-```
+OpenBSD installation files are available at the
+[OpenBSD download page](https://www.openbsd.org/).
+Download the installer image and its SHA256 signature for the desired release
+and architecture, then verify the signature before writing the image to media.
 
 ```bash
 dd if=installNN.img of=/dev/da0 bs=1M conv=sync
@@ -58,7 +56,6 @@ Configure `/etc/hosts`:
 
 `/etc/hostname.iwm0`:
 ```sh
-join <ssid> wpakey "<pwd>"
 join <ssid> wpakey "<pwd>"
 inet autoconf
 ```
@@ -119,7 +116,7 @@ doas pkg_add git stow dmenu lf
 ### Configure git
 
 ```sh
-./install/hosts/scripts/configure-git-sh
+./install/hosts/scripts/configure-git.sh
 ```
 
 ### Early X test

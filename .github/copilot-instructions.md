@@ -19,7 +19,7 @@ The full setup handles Artix and FreeBSD; macOS uses the shared package install/
 - **Artix (OpenRC) and FreeBSD:** Run
   `./install/hosts/scripts/pre-configure-build-install-link.sh`, then
   `./install/hosts/scripts/configure-build-install-link.sh`
-- **macOS packages:** Use `./config/common/.scripts/install-packages.sh --post`; it dispatches to Homebrew's `Brewfile`. After linking the Mac profile, export with `~/.scripts/export-packages.sh`. The rest of Mac setup remains manual.
+- **macOS packages:** Use `./install/hosts/scripts/install-packages.sh --post`; it dispatches to Homebrew's `Brewfile`. After linking the Mac profile, export with `~/.scripts/export-packages.sh`. The rest of Mac setup remains manual.
 
 ### Component builds
 
@@ -37,7 +37,7 @@ The full setup handles Artix and FreeBSD; macOS uses the shared package install/
 
 ## Test and verification commands
 
-- **General sanity check:** `./config/common/.scripts/sanity-check.sh`
+- **General sanity check:** `./install/hosts/scripts/sanity-check.sh`
 - **XLibre smoke test:** `./install/build/xlibre/test.sh`
 - **XMonad build chain:** `build-xmonad-libs.sh` (deps), then `build-custom-xmonad.sh` (binary), then `install-custom-xmonad.sh` (deploy) — all three are required; `xmonad --recompile && xmonad --restart` alone does **not** deploy a new binary on this machine (see Architecture below).
 
@@ -69,7 +69,7 @@ The full setup handles Artix and FreeBSD; macOS uses the shared package install/
 ### Adding a new distro or computer profile
 
 1. Copy an existing `install/hosts/<OS>/<hostname>.conf` and set the host identity, components and stow packages. Create the host's separate pre, post and foreign package lists under `install/hosts/<OS>/packages/`.
-2. Run `install/hosts/scripts/configure-build-install-link.sh` and `config/common/.scripts/sanity-check.sh` on the host. A new OS or Linux distribution also requires explicit support in the general scripts.
+2. Run `install/hosts/scripts/configure-build-install-link.sh` and `install/hosts/scripts/sanity-check.sh` on the host. A new OS or Linux distribution also requires explicit support in the general scripts.
 
 ### Modifying or adding a dotfile
 

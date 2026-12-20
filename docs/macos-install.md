@@ -65,7 +65,7 @@ Export replaces the tracked `Brewfile`; review its diff before committing.
 Install the Brewfile through the shared package installer:
 
 ```sh
-./config/common/.scripts/install-packages.sh --post
+./install/hosts/scripts/install-packages.sh --post
 ```
 
 Homebrew uses one Brewfile, so `--pre` and `--foreign` do not apply.

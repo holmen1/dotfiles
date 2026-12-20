@@ -47,10 +47,10 @@ its [Homebrew `Brewfile`](install/hosts/macOS/Brewfile).
 
 0. **Get and install a base system** of your choice 
 
-|        | Artix         | FreeBSD   |                       
-|--------|---------------|-----------
-| .iso   | [artix-base-openrc](https://artixlinux.org/download.php)|[FreeBSD](https://freebsd.org/where)|
-|My guide| [artixinstall](docs/artix-install.md)|[bsdinstall](docs/bsd-install.md)|
+|        | Artix         | FreeBSD   | OpenBSD |
+|--------|---------------|-----------|---------|
+| .iso   | [artix-base-openrc](https://artixlinux.org/download.php)|[FreeBSD](https://freebsd.org/where)|[OpenBSD](https://www.openbsd.org/faq/faq4.html)|
+|My guide| [artixinstall](docs/artix-install.md)|[bsdinstall](docs/bsd-install.md)|[OpenBSD](docs/openbsd-install.md)|
 
 1. **Clone the repository over HTTPS and run pre-setup from the TTY.** Add
    the generated SSH key to GitHub before the pre-setup's final check.
@@ -91,9 +91,6 @@ dotfiles/
 │   ├── colors
 │   ├── common/              # Shared configuration and commands
 │   │   └── .scripts/
-│   │       ├── export-packages.sh
-│   │       ├── install-packages.sh
-│   │       └── ...
 │   ├── dunst
 │   ├── gdb
 │   ├── kitty
@@ -151,6 +148,9 @@ install/hosts/
 │   ├── pre-configure-build-install-link.sh
 │   ├── configure-build-install-link.sh
 │   ├── link_config.sh                    # Stow the selected packages
+│   ├── install-packages.sh
+│   ├── export-packages.sh
+│   ├── sanity-check.sh
 │   └── ...
 └── <OS>/                                 # Linux or FreeBSD
     ├── <hostname>.conf                   # Host settings and Stow packages
@@ -166,11 +166,11 @@ install/hosts/
         └── monitor-wifi.sh
 ```
 
-The host profile selects `pacman`, `pkg`, or `brew`; the OpenBSD potato
-scaffold declares `pkg_add` but is not operational. The shared installer in
-`install/hosts/scripts/` and exporter in `config/common/.scripts/` dispatch to
-the OS-specific helpers. Linux and FreeBSD use staged package lists; macOS
-uses the native `Brewfile`.
+The host profile selects `pacman`, `pkg`, or `brew`. OpenBSD's package helpers
+use `pkg_add` and `pkg_info`; the `potato` host remains a scaffold and is not
+a supported setup target. The shared installer and exporter in
+`install/hosts/scripts/` dispatch to the OS-specific helpers. Linux and
+FreeBSD use staged package lists; macOS uses the native `Brewfile`.
 
 ## Project Scope
 

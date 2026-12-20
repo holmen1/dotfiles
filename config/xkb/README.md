@@ -9,7 +9,7 @@ X11 keyboard customisation using **XKB** and **xcape**.
 | CapsLock | Escape  | Control     |
 | Super    | —       | Custom-layer|
 
-## Custom symbol mappings making se similar us + numpad
+## Custom symbol mappings: Swedish layout
 
 | Key | L1  | L2  | L3  | L4 |
 |-----|-----|-----|-----|----|
@@ -27,7 +27,7 @@ X11 keyboard customisation using **XKB** and **xcape**.
 | l   | l   | L   | 6   | na |
 | ö   | ;   | :   | &   | na |
 | ä   | '   | "   | *   | na |
-| '   | \   | |   | na  | na |
+| '   | `\` | `\|` | na  | na |
 | <   |shift| na  | na  | na |
 | b   | b   | B   | ⌫   | na |
 | n   | n   | N   | 0   | na |
@@ -35,6 +35,8 @@ X11 keyboard customisation using **XKB** and **xcape**.
 | ,   | ,   | <   | 2   | na |
 | .   | .   | >   | 3   | na |
 | -   | /   | ?   | $   | na |
+
+## Custom symbol mappings: US layout
 
 | Key | L1  | L2  | L3  | L4 |
 |-----|-----|-----|-----|----|
@@ -47,13 +49,13 @@ X11 keyboard customisation using **XKB** and **xcape**.
 | k   | k   | K   | 5   | na |
 | l   | l   | L   | 6   | na |
 | ;   | ;   | :   | &   | na |
-| ´   | '   | "   | *   | na |
+| '   | '   | "   | *   | na |
 | b   | b   | B   | ⌫   | na |
 | n   | n   | N   | 0   | na |
 | m   | m   | M   | 1   | na |
 | ,   | ,   | <   | 2   | na |
 | .   | .   | >   | 3   | na |
-| /   | /   | ?   | $   | \  |
+| /   | /   | ?   | $   | na |
 
 ### Num-layer
 

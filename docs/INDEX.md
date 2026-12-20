@@ -10,6 +10,7 @@
 - [Simple Artix installation](artix-install-simple.md) — unencrypted UEFI install without LVM or swap.
 - [Artix post-install guide](artix-post-install.md) — post-install setup, rescue notes, and package management.
 - [FreeBSD installation guide](freebsd-install.md) — base installation, setup, recovery, and package management.
+- [OpenBSD installation guide](openbsd-install.md) — base installation and scaffold setup notes.
 - [Hardware notes](hardware.md) — machine-specific quirks (Framework AMD display, RDSEED, touchpad).
 - [Build guide](build.md) — shared build conventions and links to component build docs.
 - [Project overview](../README.md) and [installation overview](guides/install-overview.md).
@@ -28,6 +29,7 @@
 - [Artix install](artix-install.md)
 - [Artix simple install](artix-install-simple.md)
 - [FreeBSD install](bsd-install.md)
+- [OpenBSD install](openbsd-install.md)
 - [macOS setup](guides/macos.md)
 
 ## Build component docs
