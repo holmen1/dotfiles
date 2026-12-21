@@ -37,22 +37,13 @@ esac
 prompt "Build $window_manager? [y/N] "
 case "$ans" in
     [Yy]*)
-        if [ "$window_manager" = xmonad ]; then
-            "$BUILD_DIR/xmonad/build-custom-xmonad.sh"
-        else
-            "$BUILD_DIR/$window_manager/build-$window_manager.sh"
-        fi
-        ;;
+        "$BUILD_DIR/$window_manager/build-$window_manager.sh" ;;
 esac
 
 prompt "Install $window_manager? [y/N] "
 case "$ans" in
     [Yy]*)
-        if [ "$window_manager" = xmonad ]; then
-            "$BUILD_DIR/xmonad/install-custom-xmonad.sh"
-        else
-            "$BUILD_DIR/$window_manager/install-$window_manager.sh"
-        fi
+        "$BUILD_DIR/$window_manager/install-$window_manager.sh"
         ;;
 esac
 
