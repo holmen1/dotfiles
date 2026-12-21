@@ -1,15 +1,15 @@
 # OpenBSD installation guide
 
-Similar artixinstall, using dwm, less features
+Similar artixinstall
 
-***Differences*** from Arch/Artix
+Differences from Arch/Artix
 - mount -t msdos
 - doas
 
 ## Stack
 
 * Display server: X11 (selected in the host profile)
-* Window manager: dwm
+* Window manager: xmonad
 * Menus: dmenu
 * Editor: Neovim
 * Terminal: st
@@ -37,6 +37,32 @@ chose defaults, use ethernet and sets from disc (mounted [no])
 
 ## Post install
 
+### Binary Patches and Package Updates 
+
+Confirm the Update Mirror
+```sh
+doas cat /etc/installurl
+```
+
+Apply patches
+```sh
+doas syspatch
+```
+
+Update installed packages
+```sh
+doas pkg_add -u
+```
+
+Install small set of useful tools:
+```sh
+doas pkg_add git bash stow dmenu lf
+```
+
+### Disks
+
+Check that the disks are mounted correctly by comparing the /etc/fstab file against the output of the mount(8) and df(1) commands
+
 ### Network
 
 Verify that networking works before installing packages or cloning the repository
@@ -60,10 +86,6 @@ join <ssid> wpakey "<pwd>"
 inet autoconf
 ```
 
-### Disks
-
-Check that the disks are mounted correctly by comparing the /etc/fstab file against the output of the mount(8) and df(1) commands
-
 ### Add user
 
 As root, create /etc/doas.conf with the following policy when members of wheel should administer the system:
@@ -78,48 +100,28 @@ doas -C /etc/doas.conf
 ```
 
 ```sh
-useradd -m -s /bin/ksh alice
+useradd -m -s /usr/local/bin/bash alice
 passwd alice
 ```
+or `chsh -s /usr/local/bin/bash` if alice created by installer
+
 Add to wheel group
 ```sh
 usermod -G wheel alice
 ```
-
 Then log in as the regular user and verify access:
 ```sh
 doas id
 ```
 
-### Binary Patches and Package Updates 
-
-Confirm the Update Mirror
-```sh
-doas cat /etc/installurl
-```
-
-Apply patches
-```sh
-doas syspatch
-```
-
-Update installed packages
-```sh
-doas pkg_add -u
-```
-
-Install small set of useful tools:
-```sh
-doas pkg_add git stow dmenu lf
-```
-
 ### Configure git
 
 ```sh
-./install/hosts/scripts/configure-git.sh
+git config --global user.name $USER
+git config --global user.email $USER@gmail.com
 ```
 
-### Early X test
+### Start X
 
 From the TTY:
 ```sh
@@ -127,17 +129,32 @@ startx
 ```
 Starts xclock, xconsole, xterm, and twm
 
-For troubleshooting, see the [X11 guide](x11.md).
+### SSH
+
+Create  
+```sh
+chmod 700 .ssh
+ssh-keygen -t ed25519 -C "$EMAIL" -f $HOME/.ssh/id_ed25519
+eval "$(ssh-agent -s)"
+ssh-add $HOME/.ssh/id_ed25519
+```
+or reuse
+```sh
+doas mkdir -p /mnt/usb
+dmesg | tail
+doas disklabel sd<x>    # identify dos
+doas mount -t msdos /dev/sd<xy> /mnt/usb
+cp /mnt/usb/id_ed25519 ~/.ssh/
+chmod 600 ~/.ssh/id_ed25519
+ssh -T git@github.com
+```
 
 ### Run the BSD setup
-
-Clone the repository over HTTPS so the clone itself does not require an SSH
-key:
 
 ```sh
 mkdir -p ~/repos
 cd ~/repos
-git clone https://github.com/holmen1/dotfiles.git
+git clone git@github.com:holmen1/dotfiles.git
 cd ~/repos/dotfiles
 ```
 
@@ -146,16 +163,8 @@ Run pre-setup to build and install `st` and check sanity:
 ./install/hosts/scripts/pre-configure-build-install-link.sh
 ```
 
-After pre-setup completes, switch the clone's remote to SSH and verify it:
+Then run full setup from `st`:
 ```sh
-git remote set-url origin git@github.com:holmen1/dotfiles.git
-git ls-remote origin HEAD
-```
-
-Then run full setup from xterm:
-```sh
-cd ~/repos/dotfiles
-mkdir -p ~/.cache
 ./install/hosts/scripts/configure-build-install-link.sh
 ```
 

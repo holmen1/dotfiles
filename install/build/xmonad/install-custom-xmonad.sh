@@ -23,9 +23,13 @@ INSTALLED_NAME=$(basename "$BINARY" | sed 's/-rc-/-/')
 INSTALLED_BINARY="$OPT_DIR/$INSTALLED_NAME"
 
 echo "Installing $(basename "$BINARY") as $INSTALLED_BINARY"
-sudo mkdir -p "$OPT_DIR"
-sudo cp "$BINARY" "$INSTALLED_BINARY"
-sudo ln -sf "$INSTALLED_BINARY" /usr/local/bin/xmonad
+case $(uname -s) in
+    OpenBSD|FreeBSD) do=doas ;;
+    *) do=sudo ;;
+esac
+$do mkdir -p "$OPT_DIR"
+$do cp "$BINARY" "$INSTALLED_BINARY"
+$do ln -sf "$INSTALLED_BINARY" /usr/local/bin/xmonad
 
 echo ""
 echo "Installed: $INSTALLED_BINARY"
