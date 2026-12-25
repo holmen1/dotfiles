@@ -17,4 +17,11 @@ vim.api.nvim_create_autocmd({ "InsertLeave", "TextChanged" }, {
   end,
 })
 
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = { 'sh', 'bash' },
+  callback = function()
+    vim.bo.formatprg = 'shfmt'
+  end,
+})
+
 -- vim: ts=2 sts=2 sw=2 et

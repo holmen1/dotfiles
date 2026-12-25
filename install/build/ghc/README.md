@@ -73,6 +73,6 @@ haskell-language-server --version
 ### Troubleshooting
 
 - **ghc-9.10.3: Exiting. The system might be out of memory** `ulimit -d 8388608`,
-  then also use `-j1` flag in cabal to reduce paralellism, see [OpenBSD](../../../../docs/openbsd-install.md) on login class `/etc/login.conf`
+  then also use `-j1` flag in cabal to reduce paralellism, specifically [OpenBSD](../../../docs/openbsd-install.md) on login class `/etc/login.conf`
 - **Editor still can’t find HLS:** ensure `haskell-language-server-wrapper` is on
   `PATH` in the environment where the editor starts

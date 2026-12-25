@@ -35,28 +35,21 @@ vim.diagnostic.config({
   virtual_text = { source = 'if_many', spacing = 2 },
 })
 
-local servers = { 'clangd', 'hls' }
-if jit.os ~= 'BSD' then
-  table.insert(servers, 'asm_lsp')
-  table.insert(servers, 'lua_ls')
-  table.insert(servers, 'bashls')
-end
+local servers = { 'lua_ls', 'clangd', 'hls', 'asm_lsp' }
 
 vim.lsp.config('clangd', {
   init_options = { fallbackFlags = { '--std=gnu99' } },
 })
 
-if jit.os ~= 'BSD' then
-  vim.lsp.config('lua_ls', {
-    settings = {
-      Lua = {
-        completion = { callSnippet = 'Replace' },
-        diagnostics = { globals = { 'vim' } },
-        workspace = { checkThirdParty = false },
-      },
+vim.lsp.config('lua_ls', {
+  settings = {
+    Lua = {
+      completion = { callSnippet = 'Replace' },
+      diagnostics = { globals = { 'vim' } },
+      workspace = { checkThirdParty = false },
     },
-  })
-end
+  },
+})
 
 vim.lsp.enable(servers)
 

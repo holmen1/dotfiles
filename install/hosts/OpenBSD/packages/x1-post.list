@@ -10,9 +10,12 @@ git--
 lf--
 libnotify--
 librewolf--
+lua-language-server--
 neovim--
 quirks--
 ripgrep--
+shellcheck--
+shfmt--
 stow--
 tree-sitter-cli--
 xbindkeys--
