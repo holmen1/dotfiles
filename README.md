@@ -117,7 +117,7 @@ dotfiles/
 │   ├── hardware.md
 │   ├── service-management.md
 │   ├── shell.md
-│   ├── vim-quickref.md
+│   ├── nvim.md
 │   └── x11.md
 ├── install/
 │   ├── build/               # Source-built components

@@ -51,7 +51,7 @@
 - [XMonad configuration](../config/xmonad/README.md)
 - [lf configuration](../config/lf/README.md)
 - [Shell commands](shell.md) — reusable one-liners (mount, disk images, TTY, `cd -`, history) and `.bashrc` shortcuts.
-- [Vim quick reference](vim-quickref.md) — generic Vim mappings (extracted from the nvim README).
+- [Neovim reference](nvim.md) — keymaps and commands.
 
 ## Archive
 

@@ -1,7 +1,63 @@
-# Vim quick reference
+# Neovim reference
 
-Generic Vim reference extracted from `config/nvim/README.md` — not specific to
-this repo's config.
+Keymaps for this configuration and common Vim commands. The leader key is Space.
+
+## Configuration keymaps
+
+### Telescope
+
+| Mapping | Action |
+|---------|--------|
+| `<leader>sf` | Find files |
+| `<leader>sg` | Live grep |
+| `<leader>sw` | Search for word under cursor |
+| `<leader>sr` | Resume search |
+| `<leader>sk` | Search keymaps |
+| `<leader><leader>` | Find buffers |
+| `<leader>sc` | Git commits for current buffer |
+| `<C-x>` | Delete selected buffer in the buffers picker |
+
+`:Telescope fidget` shows notification history.
+
+### LSP
+
+LSP actions require an attached language server.
+
+| Mapping | Action |
+|---------|--------|
+| `K` | Hover documentation |
+| `gd` / `gD` | Definition / declaration |
+| `grr` / `gri` | References / implementations |
+| `grn` | Rename |
+| `<leader>q` | Diagnostic location list |
+| `<leader>th` | Toggle inlay hints, when supported |
+
+### Git
+
+| Mapping | Action |
+|---------|--------|
+| `]c` / `[c` | Next / previous hunk; diff change in diff mode |
+| `<leader>gd` | Preview hunk inline |
+| `<leader>gr` | Reset hunk or visual selection |
+| `<leader>gR` | Reset buffer |
+| `<leader>ga` | Stage hunk or visual selection |
+
+### Terminal and tools
+
+| Mapping | Action |
+|---------|--------|
+| `<leader>tt` | Toggle terminal in normal mode |
+| `<Esc>` | Leave terminal mode; clear search highlighting in normal mode |
+| `<leader>sh` | Run ShellCheck on the saved file; open findings in quickfix |
+
+The terminal starts in insert mode. Use `<Esc>` to leave it and `i` to return.
+For shell files, `gggqG` formats the buffer with shfmt when `formatexpr` is not set.
+
+### Surroundings
+
+mini.surround provides `sa` (add), `sd` (delete), `sr` (replace),
+`sf` / `sF` (find), `sh` (highlight), and `sn` (change search range).
+See `:help mini.surround` and `:help mini.ai`.
 
 ## Less known, very useful
 
@@ -36,7 +92,7 @@ this repo's config.
 
 | Mapping | Description |
 |---------|-------------|
-| `gc[c]` | Comment selection or line |
+| `gc` / `gcc` | Comment selection or motion / current line |
 | `~` | Toggle case |
 | `~{motion}` | Toggle case for motion |
 | `guu` | Lowercase current line |
@@ -109,9 +165,9 @@ this repo's config.
 | Mapping | Description |
 |---------|-------------|
 | `:b[uffer] [name/number]` | Switch buffers |
-| `C-l' or ':bn[ext]` | Next buffer |
-| `C-h' or ':bp[revious]` | Previous buffer |
-| `:bd[elete]` | Unload current buffer |
+| `<C-l>` / `:bn[ext]` | Next buffer |
+| `<C-h>` / `:bp[revious]` | Previous buffer |
+| `:bd[elete]` | Delete current buffer |
 | `:r FILENAME` | Read file into buffer |
 | `:r !command` | Insert output of command |
 | `gf` | Go to file under cursor |
@@ -129,7 +185,7 @@ this repo's config.
 |---------|-------------|
 | `<C-o>` | Jump to older position |
 | `<C-i>` / `<Tab>` | Jump to newer position |
-| `<C-6>` | Toggle between last two files |
+| `<C-6>` | Switch to alternate buffer |
 | `:jumps` | View jump list |
 
 **Change list**
@@ -170,14 +226,9 @@ this repo's config.
 
 | Mapping | Action |
 |---------|--------|
-| `<C-h>` | Move focus to left split |
-| `<C-l>` | Move focus to right split |
-| `<C-j>` | Move focus to lower split |
-| `<C-k>` | Move focus to upper split |
-| `<A-h>` | Resize split left |
-| `<A-l>` | Resize split right |
-| `<A-j>` | Resize split down |
-| `<A-k>` | Resize split up |
+| `<C-w>h` / `<C-w>l` | Move focus left / right |
+| `<C-j>` / `<C-k>` | Move focus down / up in normal mode |
+| `<C-A-j>` / `<C-A-k>` | Increase / decrease split height |
 
 ## Diff mode
 
