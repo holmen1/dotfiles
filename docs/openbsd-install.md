@@ -109,9 +109,16 @@ Add to wheel group
 ```sh
 usermod -G wheel alice
 ```
+
+Add to `staff` class to prevent out-of-memory when ulimit is in the way
+```sh
+usermod -L staff alice
+```
+
 Then log in as the regular user and verify access:
 ```sh
 doas id
+doas cat /etc/master.passwd | grep alice
 ```
 
 ### Configure git

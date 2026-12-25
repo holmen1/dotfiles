@@ -100,12 +100,12 @@ This config bypasses Mason entirely. LSP servers are installed via the system pa
 
 ### Install LSP servers
 
-| Server | Artix | FreeBSD |
-|--------|------|---------|
-| clangd | `clang` | `llvm` |
-| lua_ls | `lua-language-server` | `lua-language-server` |
-| hls | `extra/haskell-language-server` | `hs-haskell-language-server` |
-| bash | `extra/bash-language-server`, `extra/shfmt` | `hs-ShellCheck`, `shfmt` (not tested) |
+| Server | Artix    | OpenBSD | FreeBSD |
+|--------|----------|---------|---------|
+| clangd | `clang`  | `llvm`  | `llvm`  |
+| lua_ls | `lua-language-server` | `lua-language-server` |`lua-language-server` |
+| hls    | `extra/haskell-language-server` | `cabal install haskell-language-server` | `hs-haskell-language-server` |
+| bash   | `extra/bash-language-server`, `extra/shfmt` | `hs-ShellCheck`, `shfmt` (not tested) |
 
 ### Check status
 

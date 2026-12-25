@@ -49,18 +49,18 @@ support matrix:
 
 ### Install options
 
-#### Option A: ghcup (recommended)
+#### Pre-built binary (recommended if exist)
 
 ```bash
-ghcup install hls
-ghcup set hls latest
+pacman -S haskell-language-server
 ```
+otherwise
 
-#### Option B: build from source via cabal
+#### Build from source via cabal
 
 ```bash
 cabal update
-cabal install haskell-language-server
+cabal install haskell-language-server [-j1 --constraint="ghc-lib-parser == 9.10.3.*" --ghc-options="+RTS -M3G"]
 ```
 
 ### Verify
@@ -72,9 +72,7 @@ haskell-language-server --version
 
 ### Troubleshooting
 
-- **Unsupported GHC version:** choose a supported GHC from the matrix, or install
-  an HLS version that explicitly supports your compiler.
+- **ghc-9.10.3: Exiting. The system might be out of memory** `ulimit -d 8388608`,
+  then also use `-j1` flag in cabal to reduce paralellism, see [OpenBSD](../../../../docs/openbsd-install.md) on login class `/etc/login.conf`
 - **Editor still can’t find HLS:** ensure `haskell-language-server-wrapper` is on
-  `PATH` in the environment where the editor starts.
-- **Multiple GHC installs:** run `ghc --version` and `which ghc` in the same shell
-  your editor uses, then align HLS to that compiler.
+  `PATH` in the environment where the editor starts
