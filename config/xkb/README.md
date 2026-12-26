@@ -118,10 +118,6 @@ xcape -e 'Control_L=Escape'
 
 ---
 
-See [LESSONS_LEARNED.md](LESSONS_LEARNED.md) for lessons learned.
-
----
-
 ## Debugging
 
 ```sh
@@ -133,3 +129,11 @@ xev | grep -A2 KeyPress                             # watch raw events, then gre
 grep "> = 30;" /usr/share/X11/xkb/keycodes/evdev
 <AD07> = 30;
 ```
+---
+## LESSONS LEARNED
+
+### Shift modifier stays active in apps
+
+If a key at level 2 (Shift+key) produces a keysym like `Up`, the app still sees `Shift+Up` instead of bare `Up`. Put frequently-used, modifier-sensitive keys at level 1.
+
+Example: `ö → Up` at L1 scrolls fine; at L2 it would send `Shift+Up`, which most apps don't recognize as scroll.
