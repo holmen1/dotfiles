@@ -35,7 +35,7 @@ vim.diagnostic.config({
   virtual_text = { source = 'if_many', spacing = 2 },
 })
 
-local servers = { 'lua_ls', 'clangd', 'hls', 'asm_lsp' }
+local servers = { 'lua_ls', 'bashls', 'clangd', 'hls', 'asm_lsp' }
 
 vim.lsp.config('clangd', {
   init_options = { fallbackFlags = { '--std=gnu99' } },

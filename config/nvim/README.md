@@ -47,7 +47,8 @@ nvim --headless -c "checkhealth" -c "qa"
 
 ## LSP troubleshooting
 
-This config bypasses Mason entirely. LSP servers are installed via the system package manager.
+This config bypasses Mason entirely  
+LSP servers are installed via the system package manager or cabal
 
 ### Install LSP servers
 
@@ -56,8 +57,9 @@ This config bypasses Mason entirely. LSP servers are installed via the system pa
 | clangd | `clang`  | `llvm`  | `llvm`  |
 | lua_ls | `lua-language-server` | `lua-language-server` |`lua-language-server` |
 | hls    | `extra/haskell-language-server` | `cabal install haskell-language-server` | `hs-haskell-language-server` |
+| bashls | `extra/bash-language-server` |  |  |
 
-Shell scripts use ShellCheck and shfmt; no Bash language server is configured.
+OpenBSD use ShellCheck and shfmt; no Bash language server is configured.
 
 ### Check status
 
