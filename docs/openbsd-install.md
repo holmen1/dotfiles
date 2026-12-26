@@ -175,6 +175,15 @@ Then run full setup from `st`:
 ./install/hosts/scripts/configure-build-install-link.sh
 ```
 
+### Touchpad tap-to-click (wsmouse)
+
+In `/etc/wsconsctl.conf`
+```bash
+mouse.tp.tapping=1,3,0
+```
+1 finger LC  
+2 fingers RC
+
 ## Disaster recovery
 
 TODO
