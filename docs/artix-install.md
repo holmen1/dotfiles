@@ -92,8 +92,7 @@ Expected result:
 /dev/nvme0n1p1   2048    2099199    1G      EFI System
 /dev/nvme0n1p2   2099200 <end>      <rest>  Linux filesystem
 ```
-
-> **Note:** After writing, the kernel may not see both partitions immediately ("device busy"). Verify with `lsblk`. If a partition is missing, reboot the ISO and check again before continuing.
+**Note:** After writing, the kernel may not see both partitions immediately ("device busy"). Verify with `lsblk`
 
 ### Create the LUKS encrypted container
 
@@ -287,8 +286,7 @@ Add `encrypt` and `lvm2` to HOOKS:
 ```bash
 HOOKS=(base udev autodetect microcode modconf kms keyboard keymap consolefont encrypt lvm2 block filesystems fsck)
 ```
-
-> **Note:** `keyboard keymap consolefont` must come *before* `encrypt` so the keyboard is active when the LUKS passphrase prompt appears at boot.
+**Note:** `keyboard keymap consolefont` must come *before* `encrypt` so the keyboard is active when the LUKS passphrase prompt appears at boot
 
 ```bash
 pacman -S cryptsetup cryptsetup-openrc glibc mkinitcpio
@@ -337,20 +335,15 @@ Remove the ISO/USB when the machine powers off.
 
 ### Recover the LUKS + LVM root
 
-Boot from the Artix ISO and identify the encrypted partition with `lsblk -f`.
-For the layout in this guide, unlock it and activate the LVM volume group:
-
+Boot from the Artix ISO and identify the encrypted partition with `lsblk -f`  
+Unlock it and activate the LVM volume group:
 ```bash
 cryptsetup open /dev/nvme0n1p2 cryptroot
 vgscan
 vgchange -ay
 ```
 
-The message `unknown filesystem type 'LVM2_member'` means you tried to mount
-the unlocked LUKS mapping itself. That mapping is an LVM physical volume, not a
-mountable filesystem; after activating the volume group, mount its root logical
-volume instead:
-
+After activating the volume group, mount its root logical volume:
 ```sh
 mount /dev/vg0/root /mnt
 mkdir -p /mnt/home /mnt/boot
