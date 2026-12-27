@@ -2,10 +2,10 @@
 
 set -e
 
+. "$HOME/repos/dotfiles/install/hosts/scripts/host-profile.sh"
 SSH_DIR=$HOME/.ssh
 PRIVATE_KEY=$SSH_DIR/id_ed25519
 PUBLIC_KEY=$PRIVATE_KEY.pub
-OS=$(uname -s)
 
 fail() {
     echo "Error: $1" >&2
@@ -19,6 +19,19 @@ file_mode() {
         *) fail "unsupported OS '$OS'" ;;
     esac
 }
+
+select_host || fail "setup is not supported on this OS or distribution"
+load_host_profile
+if [ -z "${terminal-}" ] || [ -z "${window_manager-}" ] || [ -z "${xkb_layout-}" ] ||
+   [ -z "${packages-}" ]; then
+    fail "invalid host configuration '$HOST_CONFIG'"
+fi
+if [ "$window_manager" = xmonad ] &&
+   { [ -z "${ghc_version-}" ] || [ -z "${xmonad_version-}" ] ||
+     [ -z "${xmonad_contrib_version-}" ]; }; then
+    fail "XMonad versions missing from '$HOST_CONFIG'"
+fi
+echo "[ok] Host profile $HOST_CONFIG"
 
 [ -d "$SSH_DIR" ] || fail "$SSH_DIR does not exist"
 [ -f "$PRIVATE_KEY" ] || fail "$PRIVATE_KEY does not exist"

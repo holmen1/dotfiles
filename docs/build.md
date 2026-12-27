@@ -17,7 +17,7 @@ These are the durable rules extracted from `install/build/xmonad/LESSONS_LEARNED
 - `xmonad --restart` re-execs `xmonad` from `$PATH`; it does **not** install a new
   binary for you.
 - For this repo, the deploy path is always:
-  `build-xmonad-libs.sh` → `build-custom-xmonad.sh` → `install-custom-xmonad.sh`.
+  `build-xmonad-libs.sh` → `build-xmonad.sh` → `install-xmonad.sh`.
 - If behavior looks stale after rebuild+install, inspect:
   - `~/.cache/xmonad/` (compiled cache artifacts)
   - `~/.local/share/xmonad/xmonad.state` (restored runtime state)

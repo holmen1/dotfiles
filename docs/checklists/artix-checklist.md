@@ -34,6 +34,6 @@
 - [ ] Clone dotfiles
 - [ ] Update system packages
 - [ ] Install Xorg and X utilities; verify `startx`
-- [ ] Run general setup and link dotfiles before building XMonad
+- [ ] Run the pre-check, install package lists, build `st`, and link dotfiles
 - [ ] Install GHC, build XMonad libraries and binary, and install XMonad as needed
 - [ ] Enable services and run the sanity check

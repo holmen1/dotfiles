@@ -6,7 +6,7 @@ ST_DIR="${HOME}/repos/dotfiles/install/build/st"
 BIN_DIR="$ST_DIR/bin"
 
 case $(uname -s) in
-    OpenBSD|FreeBSD) do=doas ;;
+    OpenBSD) do=doas ;;
     *) do=sudo ;;
 esac
 

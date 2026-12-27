@@ -138,9 +138,6 @@ hostname -s
 
 ### Run the BSD setup
 
-Clone the repository from the TTY, then run pre-setup before testing X or
-starting the full setup.
-
 Clone the repository over HTTPS so the clone itself does not require an SSH
 key:
 
@@ -159,7 +156,7 @@ cat "install/hosts/FreeBSD/$(hostname -s).conf"
 If it does not exist, copy an existing profile and update `profile_hostname`
 and the hardware settings for this machine. Create the corresponding
 `install/hosts/FreeBSD/packages/<hostname>-pre.list`, `-post.list`, and
-`-foreign.list` files. Check the pre-list before running pre-setup.
+`-foreign.list` files. Check the pre-list before installing it.
 Include the selected X server, graphics driver, `x11/xinit`, `x11/xterm`, and
 the `st` build dependencies (`devel/pkgconf`, `print/freetype2`, `x11/libX11`,
 `x11-fonts/libXft`, and `x11-fonts/fontconfig`) if they are not already installed.
@@ -168,24 +165,30 @@ libraries; ensure `pkg-config` is also available for building `st`.
 Review both the pre- and post-lists for the intended X server and driver;
 do not install conflicting servers.
 
-The pre-setup's final check requires an Ed25519 SSH key that GitHub recognizes,
-even if you cloned over HTTPS. Generate the key when prompted (or beforehand),
-add `~/.ssh/id_ed25519.pub` to GitHub, and verify SSH authentication before the
-pre-setup reaches its final check.
-
-Run pre-setup first:
+Generate an SSH key, or copy an existing key pair to `~/.ssh`:
 ```sh
-./install/hosts/scripts/pre-configure-build-install-link.sh
+./install/hosts/scripts/generate-ssh-key.sh
 ```
-Answer **Yes** to install the prepared pre-package list and create the
-temporary `.xinitrc`. For a dwm profile, answer **No** to installing GHC early
-and building XMonad libraries. Build and install `st` during this step so it is
-available for the X test and the final dwm session.
 
-After pre-setup completes, switch the clone's remote to SSH and verify it:
+Add `~/.ssh/id_ed25519.pub` to GitHub, switch the remote to SSH, and check the
+host profile and SSH access:
 ```sh
 git remote set-url origin git@github.com:holmen1/dotfiles.git
 git ls-remote origin HEAD
+./install/hosts/scripts/sanity-pre-check.sh
+```
+
+Install the host's package lists:
+```sh
+./install/hosts/scripts/install-packages.sh --pre
+./install/hosts/scripts/install-packages.sh --post
+./install/hosts/scripts/install-packages.sh --foreign
+```
+
+Build and install `st`:
+```sh
+./install/build/st/build-st.sh
+./install/build/st/install-st.sh
 ```
 
 ### Prepare graphics
@@ -199,8 +202,7 @@ Log out and back in if group membership was just changed.
 
 Configure the graphics driver for the machine. For Intel graphics using
 `i915kms`, install `graphics/drm-kmod` before loading the module; the x1
-pre-list includes it, so select pre-package installation above or install it
-separately. Then add it to `kld_list` if not already present and load it (or
+pre-list includes it. Then add it to `kld_list` if not already present and load it (or
 reboot):
 ```sh
 sudo sysrc kld_list+=i915kms
@@ -209,11 +211,9 @@ sudo kldload i915kms
 
 ### Optional early X test
 
-Pre-setup creates a temporary `~/.xinitrc` containing `exec xterm` when
-requested, without replacing an existing file. If one already exists, check
-its contents before testing.
-From the TTY, test X:
+From the TTY, test X with a temporary `~/.xinitrc` (this overwrites an existing one):
 ```sh
+echo 'exec xterm' > ~/.xinitrc
 startx -- -keeptty
 ```
 From `xterm`, start a larger `st` for the rest of the setup:
@@ -221,26 +221,30 @@ From `xterm`, start a larger `st` for the rest of the setup:
 st -g 160x45+0+0 &
 ```
 Adjust the columns and rows to fit the screen. Keep `xterm` open underneath:
-closing it ends the X session. Full setup links the dwm session for the next
-X launch.
+closing it ends the X session.
 
-Then run full setup:
+### Link and build the desktop
 
+Link dotfiles, build and install dwm, and link `dmenu-menu` and `xkb-toggle`:
+```sh
+cd ~/repos/dotfiles
+./install/hosts/scripts/link_config.sh install/hosts/FreeBSD/$(hostname -s).conf
+./install/build/dwm/build-dwm.sh
+./install/build/dwm/install-dwm.sh
+./install/hosts/scripts/link-system-commands.sh
+```
+
+If you ran the early X test, exit `st` and `xterm`. Launch the dwm session:
+```sh
+startx -- -keeptty
+```
+
+From `st`, build the keymap (use the profile's `xkb_layout`) and verify:
 ```sh
 cd ~/repos/dotfiles
 mkdir -p ~/.cache
-./install/hosts/scripts/configure-build-install-link.sh
-```
-Install the package list and, if the profile has one, the foreign-package
-list. Link dotfiles, build and install dwm, and link the system commands when
-prompted. The custom XKB keymap build needs an active X display and
-`~/.cache`; if running from the TTY, skip it and build it later from an X
-terminal. The linked `.xinitrc` applies the standard layout on startup.
-
-When full setup finishes, if you ran the early X test, exit `st` and then
-`xterm` to return to the TTY. Launch the linked dwm session:
-```sh
-startx -- -keeptty
+./install/build/xkb/build-xkb.sh se
+./install/hosts/scripts/sanity-check.sh
 ```
 For troubleshooting, see the [X11 guide](x11.md).
 

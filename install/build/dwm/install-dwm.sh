@@ -6,7 +6,7 @@ DWM_DIR="${HOME}/repos/dotfiles/install/build/dwm"
 BIN_DIR="$DWM_DIR/bin"
 
 case $(uname -s) in
-    OpenBSD|FreeBSD) do=doas ;;
+    OpenBSD) do=doas ;;
     *) do=sudo ;;
 esac
 

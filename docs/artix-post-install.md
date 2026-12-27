@@ -210,22 +210,51 @@ less ~/.local/share/xorg/Xorg.0.log
 ```
 
 
-#### 3. Run pre-setup and general setup
+#### 3. Set up the dotfiles
 
-Run pre-setup first and select GHC and XMonad library installation. Empty
-pre-lists install no prerequisites; prepare them separately, including
-`cabal-install` and the XMonad build's system libraries listed in the
-[XMonad build prerequisites](../install/build/xmonad/README.md#prerequisites).
-
+Check the host profile and GitHub SSH access:
 ```sh
-~/repos/dotfiles/install/hosts/scripts/pre-configure-build-install-link.sh
+cd ~/repos/dotfiles
+./install/hosts/scripts/sanity-pre-check.sh
 ```
 
-Then run full setup for post/foreign packages, dotfile linking, window-manager
-build and installation, XKB, OpenRC services, and the sanity check.
-
+Install the host's package lists:
 ```sh
-~/repos/dotfiles/install/hosts/scripts/configure-build-install-link.sh
+./install/hosts/scripts/install-packages.sh --pre
+./install/hosts/scripts/install-packages.sh --post
+```
+
+Build and install `st`:
+```sh
+./install/build/st/build-st.sh
+./install/build/st/install-st.sh
+```
+
+Link dotfiles:
+```sh
+./install/hosts/scripts/link_config.sh install/hosts/Linux/$(hostname -s).conf
+```
+
+Install GHC (use the profile's `ghc_version`), then build and install XMonad.
+See the [XMonad build prerequisites](../install/build/xmonad/README.md#prerequisites).
+```sh
+./install/build/ghc/build-ghc.sh <ghc_version>
+./install/build/xmonad/build-xmonad-libs.sh
+./install/build/xmonad/build-xmonad.sh
+./install/build/xmonad/install-xmonad.sh
+```
+
+Link `dmenu-menu` and `xkb-toggle`, and enable the profile's services:
+```sh
+./install/hosts/scripts/link-system-commands.sh
+./install/hosts/scripts/enable-services.sh
+```
+
+Run `startx`, then from `st` build the keymap (use the profile's `xkb_layout`) and verify:
+```sh
+cd ~/repos/dotfiles
+./install/build/xkb/build-xkb.sh se
+./install/hosts/scripts/sanity-check.sh
 ```
 
 ## Package management

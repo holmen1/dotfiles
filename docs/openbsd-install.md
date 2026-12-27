@@ -151,7 +151,7 @@ doas mkdir -p /mnt/usb
 dmesg | tail
 doas disklabel sd<x>    # identify dos
 doas mount -t msdos /dev/sd<xy> /mnt/usb
-cp /mnt/usb/id_ed25519 ~/.ssh/
+cp /mnt/usb/id_ed25519 /mnt/usb/id_ed25519.pub ~/.ssh/
 chmod 600 ~/.ssh/id_ed25519
 ssh -T git@github.com
 ```
@@ -165,14 +165,44 @@ git clone git@github.com:holmen1/dotfiles.git
 cd ~/repos/dotfiles
 ```
 
-Run pre-setup to build and install `st` and check sanity:
+Check the host profile and GitHub SSH access:
 ```sh
-./install/hosts/scripts/pre-configure-build-install-link.sh
+./install/hosts/scripts/sanity-pre-check.sh
 ```
 
-Then run full setup from `st`:
+Install the host's package list:
 ```sh
-./install/hosts/scripts/configure-build-install-link.sh
+./install/hosts/scripts/install-packages.sh
+```
+
+Build and install `st`:
+```sh
+./install/build/st/build-st.sh
+./install/build/st/install-st.sh
+```
+
+Link dotfiles:
+```sh
+./install/hosts/scripts/link_config.sh install/hosts/OpenBSD/$(hostname -s).conf
+```
+
+Build and install XMonad:
+```sh
+./install/build/xmonad/build-xmonad-libs.sh
+./install/build/xmonad/build-xmonad.sh
+./install/build/xmonad/install-xmonad.sh
+```
+
+Link `dmenu-menu` and `xkb-toggle`:
+```sh
+./install/hosts/scripts/link-system-commands.sh
+```
+
+Run `startx`, then from `st` build the keymap (use the profile's `xkb_layout`) and verify:
+```sh
+cd ~/repos/dotfiles
+./install/build/xkb/build-xkb.sh se
+./install/hosts/scripts/sanity-check.sh
 ```
 
 ### Touchpad tap-to-click (wsmouse)
