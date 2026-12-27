@@ -4,6 +4,9 @@ Artix Linux base installation with LVM on LUKS.
 
 Printable step-by-step checklist: [Artix checklist](artix-checklist.md)
 
+Alternative simple setup without LVM or swap,
+[Unencrypted installation](#simple-unencrypted-installation-without-lvm-or-swap).
+
 ## Pre-installation
 
 Boot latest ISO (OpenRC variant)
@@ -26,20 +29,13 @@ Confirm size matches expectations before proceeding
 
 ### Erase disk
 
-> **Warning:** These commands destroy all data on `/dev/nvme0n1`. Verify the
-> disk with `lsblk -o NAME,SIZE,TYPE,MODEL` and replace its name throughout
-> this guide if necessary.
-
 Run each pass separately. `dd` reports "No space left on device" at the end of
 the disk. Before continuing, compare its byte count with the output of
-`blockdev --getsize64 /dev/nvme0n1`; investigate any mismatch or other error.
-
+`blockdev --getsize64 /dev/nvme0n1`
 ```bash
 dd if=/dev/zero of=/dev/nvme0n1 bs=4096 iflag=fullblock oflag=direct status=progress
 sync
 ```
-
-Only run the second pass after the first has completed and `sync` succeeds:
 
 ```bash
 dd if=/dev/urandom of=/dev/nvme0n1 bs=4096 iflag=fullblock oflag=direct status=progress
@@ -187,16 +183,13 @@ basestrap /mnt base base-devel openrc elogind-openrc lvm2
 - `openrc` — init system
 - `elogind-openrc` — session/seat management (replaces systemd-logind)
 If you encounter errors, you can use the -i flag of basestrap ('interactive'). Example:
-
 ```bash
 basestrap -i /mnt base
 ```
 
 ### Install a kernel
 
-For security, the standard Linux kernel and its' headers - should be replaced by a hardened version  
-It is very recommended to install linux-firmware too, or some devices such as network cards may not work.  
-Confirmed necessary on lenovo using i5: no wlan0 
+Install linux-firmware too  
 ```bash
 basestrap /mnt linux-hardened linux-hardened-headers linux-firmware
 #basestrap /mnt linux linux-firmware
@@ -371,10 +364,121 @@ substitute those shown by `lsblk -f`, `pvs`, `vgs`, and `lvs`.
 
 ## Further notes
 
-- For an unencrypted installation without LVM or swap:
-  [simple installation guide](artix-install-simple.md)
-- Post-installation and Artix-specific notes:
-  [docs/artix-post-install.md](artix-post-install.md)
-- Machine-specific quirks: [docs/hardware.md](hardware.md)
-- Archived incident history:
-  [docs/archive/artixinstall-LESSONS_LEARNED.md](archive/artixinstall-LESSONS_LEARNED.md)
+### Simple unencrypted installation without LVM or swap
+
+After [Partition with fdisk](#partition-with-fdisk) above, instead do
+
+#### Format and mount
+
+```sh
+mkfs.fat -F 32 /dev/nvme0n1p1
+mkfs.ext4 /dev/nvme0n1p2
+mount /dev/nvme0n1p2 /mnt
+mkdir -p /mnt/boot
+mount /dev/nvme0n1p1 /mnt/boot
+```
+
+#### Install the base system
+
+Synchronize the live system clock before installing:
+```sh
+rc-service chrony start
+```
+
+Install the base system, kernel, firmware, bootloader tools, and networking
+packages. This uses the standard Linux kernel:
+
+```sh
+basestrap /mnt base base-devel openrc elogind-openrc linux \
+  linux-headers linux-firmware grub efibootmgr \
+  sudo vim git openssh
+```
+
+Generate and inspect the filesystem table:
+
+```sh
+fstabgen -U /mnt >> /mnt/etc/fstab
+cat /mnt/etc/fstab
+```
+
+Check that it lists the root filesystem and `/boot`.  
+Then enter the installed system:
+```sh
+artix-chroot /mnt bash
+```
+
+#### Configure the installed system
+
+The following commands run **inside the chroot**, as root.
+
+Set the root password and initialize the package keyring:
+```sh
+passwd
+pacman-key --init
+pacman-key --populate artix
+```
+
+##### Network
+
+Replace `myhost` consistently with the chosen hostname:
+```sh
+echo 'myhost' > /etc/hostname
+echo 'hostname="myhost"' > /etc/conf.d/hostname
+```
+
+Configure `/etc/hosts`:
+```
+127.0.0.1   localhost
+::1 localhost
+127.0.1.1   myhost.localdomain myhost
+```
+
+```
+pacman -S dhcpcd dhcpcd-openrc
+rc-update add dhcpcd default
+```
+`dhcpcd` handles wired ethernet
+
+##### Configure the system clock
+```sh
+ln -sf /usr/share/zoneinfo/Europe/Stockholm /etc/localtime
+hwclock --systohc
+```
+
+##### Locale
+
+Edit `/etc/locale.gen` with `vi`, uncomment `en_US.UTF-8 UTF-8`, then run:
+
+```sh
+locale-gen
+echo 'LANG=en_US.UTF-8' > /etc/locale.conf
+```
+
+For a Swedish console keyboard, also set:
+```sh
+echo 'keymap="sv-latin1"' > /etc/conf.d/keymaps
+```
+
+##### Install the bootloader
+
+Install GRUB to the mounted EFI
+partition and generate its configuration:
+
+```sh
+grub-install --target=x86_64-efi --efi-directory=/boot --bootloader-id=grub
+grub-mkconfig -o /boot/grub/grub.cfg
+```
+
+If `grub-install` reports that EFI variables are unavailable, check that the
+ISO was booted in UEFI mode. Do not reboot until the bootloader command
+succeeds.
+
+#### Reboot and continue
+
+Exit the chroot, unmount the target filesystems, and reboot:
+
+```sh
+exit
+umount -R /mnt
+reboot
+```
