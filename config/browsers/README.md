@@ -1,7 +1,9 @@
-# LibreWolf
+# browsers
 
 
-## Stay logged into specific websites
+## LibreWolf
+
+### Stay logged into specific websites
 
 Add an exception at Settings > Privacy & Security > History > Manage Exceptions.  
 Make sure you add a website to the exceptions before you login.  
