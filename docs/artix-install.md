@@ -2,7 +2,7 @@
 
 Artix Linux base installation with LVM on LUKS.
 
-Printable step-by-step checklist: [Artix checklist](artix-checklist.md)
+Printable step-by-step checklist: [Artix checklist](checklists/artix-checklist.md)
 
 Alternative simple setup without LVM or swap,
 [Unencrypted installation](#simple-unencrypted-installation-without-lvm-or-swap).
@@ -350,17 +350,17 @@ substitute those shown by `lsblk -f`, `pvs`, `vgs`, and `lvs`.
 
 ## References
 
-- Artix [Installation With Full Disk Encryption]
-(https://wiki.artixlinux.org/Main/InstallationWithFullDiskEncryption)
+- Artix: Installation With Full Disk Encryption
+<https://wiki.artixlinux.org/Main/InstallationWithFullDiskEncryption>
 
-- Arch [LVM on LUKS]
-(https://wiki.archlinux.org/title/Dm-crypt/Encrypting_an_entire_system#LVM_on_LUKS)
+- Arch: LVM on LUKS
+<https://wiki.archlinux.org/title/Dm-crypt/Encrypting_an_entire_system#LVM_on_LUKS>
 
-- Arch [Install Arch Linux on LVM]
-(https://wiki.archlinux.org/title/Install_Arch_Linux_on_LVM)
+- Arch: Install Arch Linux on LVM
+<https://wiki.archlinux.org/title/Install_Arch_Linux_on_LVM>
 
-- The Rad Lectures [Step-by-Step Artix Linux Install]
-(https://www.radleylewis.com/lab/guides/artix-openrc-install-guide/)
+- The Rad Lectures: Step-by-Step Artix Linux Install
+<https://www.radleylewis.com/lab/guides/artix-openrc-install-guide/>
 
 ## Further notes
 

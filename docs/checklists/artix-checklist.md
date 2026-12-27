@@ -1,9 +1,5 @@
 # Artix installation checklist
 
-Printable checklist for tracking a manual install. See the [base install guide](artix-install.md)
-and [post-install guide](artix-post-install.md). Mark items with
-`[x]` on paper or in a local copy — don't commit checked-off state.
-
 ## Base installation
 
 - [ ] Boot the OpenRC ISO and select keyboard layout
@@ -27,13 +23,13 @@ and [post-install guide](artix-post-install.md). Mark items with
 - [ ] Console keymap
 - [ ] mkinitcpio.conf
 - [ ] Bootloader
-- [ ] Add user
 - [ ] Network configuration
 - [ ] Exit chroot and reboot
 
 ## Post-installation
 
 - [ ] Connect to WiFi
+- [ ] Add user
 - [ ] Configure Git and SSH key, or prepare an existing key
 - [ ] Clone dotfiles
 - [ ] Update system packages

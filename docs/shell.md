@@ -132,4 +132,4 @@ Command blocks that belong with a procedure, not here:
 - X11 process and debug commands: [x11.md](x11.md)
 - XKB keymap checks: [config/xkb/README.md](../config/xkb/README.md)
 - Build fetch and compile patterns: [build.md](build.md)
-- Post-install tasks: [Artix](artix-post-install.md) or [FreeBSD](bsd-install.md#post-install)
+

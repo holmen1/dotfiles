@@ -222,9 +222,7 @@ pre-lists install no prerequisites; prepare them separately, including
 ```
 
 Then run full setup for post/foreign packages, dotfile linking, window-manager
-build and installation, XKB, OpenRC services, and the sanity check. See the
-[installation overview](guides/install-overview.md) for profile and build
-requirements.
+build and installation, XKB, OpenRC services, and the sanity check.
 
 ```sh
 ~/repos/dotfiles/install/hosts/scripts/configure-build-install-link.sh
@@ -253,8 +251,7 @@ Include = /etc/pacman.d/mirrorlist-arch
 
 Per-host package lists are stored in
 [`install/hosts/Linux/packages/`](../install/hosts/Linux/packages/), separate
-from the [host profiles](../install/hosts/Linux/). Foreign packages require
-manual installation; see the [installation overview](guides/install-overview.md#host-profiles-and-package-lists).
+from the [host profiles](../install/hosts/Linux/).
 
 ### Export installed packages
 
