@@ -1,5 +1,7 @@
 bash--
+bear--
 cabal-install--
+clang-tools-extra--
 dmenu--
 dunst--
 fastfetch--
@@ -13,11 +15,13 @@ libnotify--
 librewolf--
 lua-language-server--
 neovim--
+noto-nerd-fonts--
 quirks--
 ripgrep--
 shellcheck--
 shfmt--
 stow--
+tree--
 tree-sitter-cli--
 xbindkeys--
 xcape--
