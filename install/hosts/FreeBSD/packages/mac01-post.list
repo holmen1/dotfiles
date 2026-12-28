@@ -4,11 +4,13 @@ sysutils/dunst
 sysutils/fastfetch
 shells/fd
 graphics/feh
+lang/gcc
 devel/git
 devel/gmake
 misc/lf
 sysutils/lsblk
 x11-fonts/nerd-fonts-noto
+devel/pkgconf
 sysutils/stow
 security/sudo
 sysutils/tree
