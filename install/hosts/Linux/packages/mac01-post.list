@@ -1,6 +1,7 @@
 artix-archlinux-support
 base
 base-devel
+brightnessctl
 broadcom-wl-dkms
 dhcpcd
 dhcpcd-openrc

@@ -1,9 +1,9 @@
 # Decrease brightness
-"xbacklight -dec 10"
+"brightnessctl -d intel_backlight set 10%-"
     XF86MonBrightnessDown
 
 # Increase brightness
-"xbacklight -inc 10"
+"brightnessctl -d intel_backlight set 10%+"
     XF86MonBrightnessUp
 
 # Simple Volume Controls
@@ -17,7 +17,7 @@
     XF86AudioMute
 
 # Keyboard backlight
-"brightnessctl -d smc::kbd_backlight -n 0 set 10%-"
+"brightnessctl -d smc::kbd_backlight set 10%-"
     XF86KbdBrightnessDown
 
 "brightnessctl -d smc::kbd_backlight set +10%"
