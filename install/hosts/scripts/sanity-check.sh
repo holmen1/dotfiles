@@ -80,13 +80,13 @@ if linked common; then
     fi
 fi
 
-if linked bsdinstall || linked artixinstall; then
+if linked bsdinstall || linked artixinstall || linked articmacinstall; then
     check_command startx
     check_command xbindkeys
     check_link "$HOME/.xbindkeysrc"
 fi
 
-if linked artixinstall; then
+if linked artixinstall || linked articmacinstall; then
     check_command Xorg
     for service in iwd dbus elogind; do
         if rc-service "$service" status >/dev/null 2>&1; then

@@ -1,8 +1,8 @@
 # MacBook Air 2017 (`mac01`): Artix notes
 
 Use the [unencrypted Artix installation](artix-install.md#simple-unencrypted-installation-without-lvm-or-swap).
-These are the Mac-specific additions; they have not yet been tested on
-`mac01`.
+These are the Mac-specific additions. Wi-Fi has been reported working on
+`mac01`; the remaining notes have not been verified there.
 
 ## Boot
 
@@ -59,9 +59,8 @@ nor another `linux-headers` entry.
 - **Option** is normally Alt; **Command** is Super. The checked-in dwm
   configuration uses Alt (`Mod1`) as its modifier, so its `M-Enter` is
   normally **Option-Enter**.
-- The `mac01` profile selects US XKB. A Swedish physical keyboard may need a
-  different console keymap during installation and `xkb_layout='se'` in the
-  profile for X. Test punctuation in both; they are separate settings.
+- The `mac01` profile selects US XKB, including on the Swedish physical
+  keyboard. Console and X keyboard layouts are separate settings.
 - The top row normally sends media keys; hold **Fn** for F1–F12. To reverse
   that behaviour temporarily, on the running system:
 
@@ -76,12 +75,21 @@ nor another `linux-headers` entry.
   `modconf` is in the mkinitcpio `HOOKS` and run `sudo mkinitcpio -P`.
   Reboot and test. Use `1` for media keys by default.
 
-In X, `xev` shows what a key actually sends. The existing
-[`xbindkeys` configuration](../config/artixinstall/.xbindkeysrc) maps
-brightness and volume keysyms to `xbacklight` and `amixer`, respectively;
-the commands and `xbindkeys` must be installed and running. The current
-`.xinitrc` checks for `xbindkeys` but does not start it. A recognized key
-does not guarantee that `xbacklight` controls this Mac's backlight.
+The [mac01 xbindkeys configuration](../config/articmacinstall/.xbindkeysrc)
+adds the confirmed keyboard-backlight keys using `brightnessctl`. The user
+must belong to `input` for brightnessctl's LED permissions; log out and back
+in after changing groups. The group also permits reading input events.
+
+The mac01 profile selects `articmacinstall` instead of `artixinstall`. If the
+old package is already stowed, unstow it before linking the new one:
+
+```sh
+stow -d ~/repos/dotfiles/config -t ~ -D artixinstall
+stow -d ~/repos/dotfiles/config -t ~ articmacinstall
+```
+
+Restart X to load the new bindings. The screen-brightness and audio bindings
+still use `xbacklight` and `amixer`.
 
 For the repository's custom CapsLock and Super layer, see
 [XKB configuration](../config/xkb/README.md). It is separate from the
