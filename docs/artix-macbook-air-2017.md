@@ -56,11 +56,6 @@ nor another `linux-headers` entry.
 
 ## Apple keyboard
 
-- **Option** is normally Alt; **Command** is Super. The checked-in dwm
-  configuration uses Alt (`Mod1`) as its modifier, so its `M-Enter` is
-  normally **Option-Enter**.
-- The `mac01` profile selects US XKB, including on the Swedish physical
-  keyboard. Console and X keyboard layouts are separate settings.
 - The top row normally sends media keys; hold **Fn** for F1–F12. To reverse
   that behaviour temporarily, on the running system:
 
@@ -74,6 +69,43 @@ nor another `linux-headers` entry.
   `options hid_apple fnmode=2` to `/etc/modprobe.d/hid_apple.conf`; ensure
   `modconf` is in the mkinitcpio `HOOKS` and run `sudo mkinitcpio -P`.
   Reboot and test. Use `1` for media keys by default.
+
+### Default X layout
+
+The `mac01` profile selects **Swedish (Macintosh)**, `se` variant `mac`, at
+X startup and when toggling off the custom map. This does not change the
+console keymap or the custom map. After updating the repository and restarting
+X, verify the default layout on `mac01`.
+
+### Option and Command
+
+`hid_apple` is a Linux kernel driver for Apple keyboards, not software left
+over from macOS. It handles Apple-specific keys and exposes the swap setting
+in Linux, including outside X.
+
+The temporary swap was tested successfully on `mac01`:
+
+```sh
+echo 1 | sudo tee /sys/module/hid_apple/parameters/swap_opt_cmd
+```
+
+Left of the space bar, physical **Option** now acts as Super and physical
+**Command** acts as Alt, matching their positions on the Lenovo. With the
+custom XKB map active, Option operates the Super layer; dwm's Alt-based
+`M-Enter` uses Command. The swap also affects the right-side keys.
+
+**Not yet persistent:** creating the configuration failed; the error has
+not been identified. Once resolved, put the following in
+`/etc/modprobe.d/hid_apple.conf`, preserving any existing options:
+
+```conf
+options hid_apple swap_opt_cmd=1
+```
+
+If also setting `fnmode`, put both options on the same line. Ensure `modconf`
+is in `/etc/mkinitcpio.conf`'s `HOOKS`, run `sudo mkinitcpio -P`, then reboot
+and check that `cat /sys/module/hid_apple/parameters/swap_opt_cmd` prints `1`.
+Until then, reapply the temporary command after reboot.
 
 The [mac01 xbindkeys configuration](../config/articmacinstall/.xbindkeysrc)
 adds the confirmed keyboard-backlight keys using `brightnessctl`. The user
