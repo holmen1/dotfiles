@@ -1,4 +1,5 @@
 shells/bash
+x11/dmenu
 graphics/drm-kmod
 sysutils/dunst
 sysutils/fastfetch
