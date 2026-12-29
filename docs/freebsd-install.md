@@ -1,23 +1,10 @@
 # FreeBSD installation guide
 
-Similar artixinstall, using dwm, less features
-
 ***Differences*** from Arch/Artix
 - `bash` located in /usr/local/bin. So #!/bin/bash won't work.
 - mount -t msdosfs
 - GNU make vs BSD make — Use `gmake` for GNU Makefiles; FreeBSD's default `make` is BSD make with different syntax
 - Header ordering in C network programming — On FreeBSD, include `<sys/types.h>` before `<sys/socket.h>` and other network headers to avoid compilation errors
-
-## Stack
-
-* Display server: X11 (selected in the host profile)
-* Window manager: dwm
-* Menus: dmenu
-* Editor: Neovim
-* Terminal: st
-* File manager: lf
-* Dotfile linking: stow
-* Keymaps: setxkbmap / XKB
 
 ## Pre-installation
 
@@ -28,7 +15,7 @@ download page
 ```bash
 dd if=FreeBSD-{rel-latest}-RELEASE-amd64-memstick.img of=/dev/da0 bs=1M conv=sync
 ```
-`-memstick.img` contains all of the files needed to install FreeBSD, its source, and the Ports
+`-memstick.img` contains source and ports
 
 ## Guided installation
 
@@ -37,13 +24,28 @@ a text-based installation program named `bsdinstall` starts, chose defaults, use
 
 otherwise my choice, see the [archived bsdinstall log](archive/bsdinstall_log.txt).
 
+## Disaster recovery
+
+1. **Reboot and enter single-user mode** from the boot menu.
+2. At the prompt, remount filesystems:
+	```
+	mount -u /
+	mount -a
+	```
+3. Check `/etc/rc.conf`
+4. Check for recent changes to `/etc/sysctl.conf` or `/etc/ttys`
+5. If you enabled xxx at the system level, disable it:
+	```
+	service xxx stop
+	sysrc xxx_enable=NO
+	```
+
 ## Post install
 
 ### Network
 
 Verify that networking works before installing packages or cloning the
-repository. `bsdinstall` may already have configured the interface; inspect
-the current settings before changing them:
+repository
 
 ```sh
 ifconfig -a
@@ -52,9 +54,7 @@ netstat -rn
 cat /etc/resolv.conf
 ```
 
-Add one `network` block per Wi-Fi network to `/etc/wpa_supplicant.conf`
-(create the file if needed):
-
+Add one `network` block per Wi-Fi network to `/etc/wpa_supplicant.conf`:
 ```conf
 ctrl_interface=/var/run/wpa_supplicant
 eapol_version=1
@@ -73,9 +73,7 @@ network={
     priority=10
 }
 ```
-When multiple saved networks are available, wpa_supplicant prefers the one
-with the higher `priority` value.
-
+wpa_supplicant prefers the one with the higher `priority` value
 
 Find the wireless device interface. The commands below use `iwm0` as an
 example; substitute your device name:
@@ -94,16 +92,15 @@ sysrc create_args_wlan0="country SE regdomain etsi2"
 service netif restart
 ```
 
-Check connectivity with `ping -c 3 1.1.1.1` and
-`ping -c 3 freebsd.org`
+Check connectivity with `ping -c 3 1.1.1.1` and `ping -c 3 freebsd.org`
 
 
-### Prepare the account and hostname
+### Prepare the account
 
-### Add user
-
-Add user to groups: wheel video (one at a time)
-
+Ensure groups: wheel video
+```sh
+sudo pw groupmod video -m username
+```
 
 Install small set of useful tools:
 ```sh
@@ -114,13 +111,10 @@ Set Bash as your login shell:
 ```sh
 chsh -s /usr/local/bin/bash
 ```
-Log out and back in for the new login shell to take effect.
-
 
 ### Sudo without password
 
 Edit sudoers using `EDITOR=vim visudo` and enable:
-
 ```conf
 %wheel ALL=(ALL:ALL) NOPASSWD: ALL
 ```
@@ -136,6 +130,23 @@ sudo service hostname restart
 hostname -s
 ```
 
+### Configure git
+
+```sh
+git config --global user.name $USER
+git config --global user.email $USER@gmail.com
+```
+
+### SSH
+
+```sh
+chmod 700 .ssh
+doas mount -t msdosfs /dev/sd<xy> /mnt/usb
+cp /mnt/usb/id_ed25519* ~/.ssh/
+chmod 600 ~/.ssh/id_ed25519
+ssh -T git@github.com
+```
+
 ### Run the BSD setup
 
 Clone the repository over HTTPS so the clone itself does not require an SSH
@@ -148,43 +159,15 @@ git clone https://github.com/holmen1/dotfiles.git
 cd ~/repos/dotfiles
 ```
 
-Inspect the profile selected by the short hostname:
-```sh
-hostname -s
-cat "install/hosts/FreeBSD/$(hostname -s).conf"
-```
-If it does not exist, copy an existing profile and update `profile_hostname`
-and the hardware settings for this machine. Create the corresponding
-`install/hosts/FreeBSD/packages/<hostname>-pre.list`, `-post.list`, and
-`-foreign.list` files. Check the pre-list before installing it.
 Include the selected X server, graphics driver, `x11/xinit`, `x11/xterm`, and
 the `st` build dependencies (`devel/pkgconf`, `print/freetype2`, `x11/libX11`,
-`x11-fonts/libXft`, and `x11-fonts/fontconfig`) if they are not already installed.
-The default `x11/xorg` metapackage brings in `xinit`, `xterm`, and the X
-libraries; ensure `pkg-config` is also available for building `st`.
-Review both the pre- and post-lists for the intended X server and driver;
-do not install conflicting servers.
+`x11-fonts/libXft`, and `x11-fonts/fontconfig`) if they are not already installed
 
-Generate an SSH key, or copy an existing key pair to `~/.ssh`:
 ```sh
-./install/hosts/scripts/generate-ssh-key.sh
+./install/hosts/FreeBSD/scripts/install-packages.sh <hostname-post.list
 ```
 
-Add `~/.ssh/id_ed25519.pub` to GitHub, switch the remote to SSH, and check the
-host profile and SSH access:
-```sh
-git remote set-url origin git@github.com:holmen1/dotfiles.git
-git ls-remote origin HEAD
-./install/hosts/scripts/sanity-pre-check.sh
-```
-
-Install the host's package lists:
-```sh
-./install/hosts/scripts/install-packages.sh --pre
-./install/hosts/scripts/install-packages.sh --post
-./install/hosts/scripts/install-packages.sh --foreign
-```
-
+### Terminal
 Build and install `st`:
 ```sh
 ./install/build/st/build-st.sh
@@ -193,25 +176,16 @@ Build and install `st`:
 
 ### Prepare graphics
 
-Ensure the user belongs to the `video` group, replacing `username` below with
-the actual login name:
-```sh
-sudo pw groupmod video -m username
-```
-Log out and back in if group membership was just changed.
-
 Configure the graphics driver for the machine. For Intel graphics using
-`i915kms`, install `graphics/drm-kmod` before loading the module; the x1
-pre-list includes it. Then add it to `kld_list` if not already present and load it (or
-reboot):
+`i915kms`, ensure `graphics/drm-kmod` installed
 ```sh
 sudo sysrc kld_list+=i915kms
 sudo kldload i915kms
 ```
 
-### Optional early X test
+### Early X test
 
-From the TTY, test X with a temporary `~/.xinitrc` (this overwrites an existing one):
+From the TTY, test X with a temporary `~/.xinitrc`
 ```sh
 echo 'exec xterm' > ~/.xinitrc
 startx -- -keeptty
@@ -220,62 +194,17 @@ From `xterm`, start a larger `st` for the rest of the setup:
 ```sh
 st -g 160x45+0+0 &
 ```
-Adjust the columns and rows to fit the screen. Keep `xterm` open underneath:
-closing it ends the X session.
+Adjust the columns and rows to fit the screen
 
 ### Link and build the desktop
 
 Link dotfiles, build and install dwm, and link `dmenu-menu` and `xkb-toggle`:
 ```sh
-cd ~/repos/dotfiles
-./install/hosts/scripts/link_config.sh install/hosts/FreeBSD/$(hostname -s).conf
-./install/build/dwm/build-dwm.sh
-./install/build/dwm/install-dwm.sh
-./install/hosts/scripts/link-system-commands.sh
+./install/hosts/scripts/configure-build-install-link.sh
 ```
 
-If you ran the early X test, exit `st` and `xterm`. Launch the dwm session:
-```sh
-startx -- -keeptty
-```
-
-From `st`, build the keymap (use the profile's `xkb_layout`) and verify:
-```sh
-cd ~/repos/dotfiles
-mkdir -p ~/.cache
-./install/build/xkb/build-xkb.sh se
-./install/hosts/scripts/sanity-check.sh
-```
 For troubleshooting, see the [X11 guide](x11.md).
 
-## Disaster recovery
-
-1. **Reboot and enter single-user mode** from the boot menu.
-2. At the prompt, remount filesystems:
-	```
-	mount -u /
-	mount -a
-	```
-3. Check `/etc/rc.conf`
-4. Check for recent changes to `/etc/sysctl.conf` or `/etc/ttys`
-5. If you enabled xxx at the system level, disable it:
-	```
-	service xxx stop
-	sysrc xxx_enable=NO
-	```
-
-### Install packages
-
-Restore from pkg list:
-```bash
-xargs sudo pkg install -y < pkglist.txt
-```
-
-Build from ports (htop example):
-```bash
-cd /usr/ports/htop
-sudo make [install/deinstall/build/clean]
-```
 
 ### Autologin
 
@@ -304,13 +233,39 @@ Enable ACPI in
 acpi_video_load="YES"
 ```
 
-### Building from Ports (For Custom/Latest Builds)
+## Package management
 
-#### When to Use Ports vs Packages
-Use `pkg` for most software installations. Build from ports when you need:
-- Software not available as binary packages
-- Custom compilation options or patches
-- Latest development versions
+### Usage
+```bash
+# Update all packages
+sudo pkg upgrade
+
+# Install a new package
+sudo pkg install <package-name>
+
+# Search for packages
+pkg search <keyword>
+
+# Remove a package
+sudo pkg delete <package-name>
+
+# Remove unused dependencies after removing packages
+sudo pkg autoremove
+
+# Clean package cache
+sudo pkg clean
+
+# Show package information
+pkg info <package-name>
+
+# List installed packages
+pkg info
+
+# Check for security advisories
+pkg audit -F
+```
+
+### Building from Ports (For Custom/Latest Builds)
 
 #### Setting Up the Ports Tree
 ```bash
@@ -405,52 +360,6 @@ pkg query -e '%a = 0' '%R %o' | awk '$1 != "FreeBSD-ports" && $1 != "FreeBSD-bas
 
 
 ---
-
-
-## Package management
-
-### Usage
-```bash
-# Update all packages
-sudo pkg upgrade
-
-# Install a new package
-sudo pkg install <package-name>
-
-# Search for packages
-pkg search <keyword>
-
-# Remove a package
-sudo pkg delete <package-name>
-
-# Remove unused dependencies after removing packages
-sudo pkg autoremove
-
-# Clean package cache
-sudo pkg clean
-
-# Show package information
-pkg info <package-name>
-
-# List installed packages
-pkg info
-
-# Check for security advisories
-pkg audit -F
-```
-
-### Package management philosophy
-- **Use `pkg` for binary packages** - Fast, tested, recommended for most software
-- **Use ports for custom builds** - When you need specific options or software unavailable as packages (see [Building from Ports](#building-from-ports-for-customlatest-builds))
-
----
-
-### Missing from Binary Packages
-Some custom software is built from source in this repository rather than
-installed as a binary package:
-- **Custom dwm**: Built with the repository's configuration
-- **Patched st terminal**: Custom patches applied
-
 
 ### Migrating a Port to a Binary Package
 When a previously ports-only package becomes available via `pkg`:

@@ -15,6 +15,8 @@ cd "${BUILD_DIR}"
 echo "Building dwm..."
 case $(uname -s) in
     OpenBSD) make clean install FREETYPEINC=/usr/X11R6/include/freetype2 ;;
+    FreeBSD) make clean install X11INC=/usr/local/include X11LIB=/usr/local/lib \
+             FREETYPEINC=/usr/local/include/freetype2 ;;
     *) make clean install ;;
 esac
 

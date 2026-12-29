@@ -1,0 +1,21 @@
+holmen1@mac01
+-------------
+Host: MacBook Air (13-inch, Early 2015/2017) (1.0)
+Kernel: FreeBSD 15.2-RELEASE
+Uptime: 6 mins
+Packages: 844 (pkg)
+Shell: bash 5.3.20
+Display (Color LCD): 1440x900 in 13", 60 Hz [Built-in]
+Window Manager: dwm (X11)
+Terminal: st-0.9.3
+CPU: Intel(R) Core(TM) i5-5350U (4) @ 1.80 GHz
+GPU: Intel HD Graphics 6000 [Integrated]
+Memory: 718.13 MiB / 7.86 GiB (9%)
+Swap: 0 B / 2.00 GiB (0%)
+Disk (/): 5.21 GiB / 222.45 GiB (2%) - zfs
+Disk (/zroot): 96.00 KiB / 217.24 GiB (0%) - zfs
+Battery (bq20z451?): 95% (5 hours, 19 mins remaining) [Discharging]
+Locale: C.UTF-8
+
+[40m   [41m   [42m   [43m   [44m   [45m   [46m   [47m   [m
+[100m   [101m   [102m   [103m   [104m   [105m   [106m   [107m   [m
