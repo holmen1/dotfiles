@@ -17,7 +17,6 @@ docker-openrc
 dunst
 efibootmgr
 elogind-openrc
-ex-vi-compat
 fastfetch
 fd
 feh
@@ -49,15 +48,16 @@ openssh
 pacman-contrib
 qemu-system-riscv
 ripgrep
-rust
 scrot
 shellcheck-bin
 shfmt
 stow
 strace
 tree
+tree-sitter-cli
 ttf-liberation
 unzip
+vim
 viu
 xbindkeys
 xcape
