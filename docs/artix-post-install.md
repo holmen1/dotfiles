@@ -176,27 +176,21 @@ Some need to built from source
 pacman -Syu
 ```
 
-#### 1. Install X server
-
-The `besk` profile uses Xorg and the AMDGPU driver:
+#### Install X server
 
 ```
-sudo pacman -S xorg-server xf86-video-amdgpu
+sudo pacman -S xorg-server
 ```
-
-Choose the appropriate video driver for the machine.
-
-#### 2. Install X stuff
-
+and X stuff
 ```
-sudo pacman -S libxinerama libxss noto-fonts xorg-xinit xterm
+sudo pacman -S  noto-fonts xf86-video-<amd|intel>gpu xorg-xev xorg-xinit xterm
 ```
+Choose the appropriate video driver for the machine!
 
 Verify by creating a minimal `.xinitrc`
 ```bash
 echo "exec xterm" > ~/.xinitrc
 ```
-
 then
 ```bash
 startx
@@ -208,9 +202,10 @@ a terminal should open, may need be pointed to to activate, `pkill x` to close
 ```bash
 less ~/.local/share/xorg/Xorg.0.log
 ```
+Also see the [X11 guide](x11.md).
 
 
-#### 3. Set up the dotfiles
+#### Build dependencies
 
 Check the host profile and GitHub SSH access:
 ```sh
@@ -218,10 +213,9 @@ cd ~/repos/dotfiles
 ./install/hosts/scripts/sanity-pre-check.sh
 ```
 
-Install the host's package lists:
+Install the host's package pre-list:
 ```sh
 ./install/hosts/scripts/install-packages.sh --pre
-./install/hosts/scripts/install-packages.sh --post
 ```
 
 Build and install `st`:
@@ -230,41 +224,22 @@ Build and install `st`:
 ./install/build/st/install-st.sh
 ```
 
-Link dotfiles:
-```sh
-./install/hosts/scripts/link_config.sh install/hosts/Linux/$(hostname -s).conf
-```
-
 Install GHC (use the profile's `ghc_version`), then build and install XMonad.
-See the [XMonad build prerequisites](../install/build/xmonad/README.md#prerequisites).
 ```sh
 ./install/build/ghc/build-ghc.sh <ghc_version>
 ./install/build/xmonad/build-xmonad-libs.sh
-./install/build/xmonad/build-xmonad.sh
-./install/build/xmonad/install-xmonad.sh
 ```
 
-Link `dmenu-menu` and `xkb-toggle`, and enable the profile's services:
-```sh
-./install/hosts/scripts/link-system-commands.sh
-./install/hosts/scripts/enable-services.sh
-```
+### Link and build the desktop
 
-Run `startx`, then from `st` build the keymap (use the profile's `xkb_layout`) and verify:
+Run `startx`, then from `st` link dotfiles, build and install wm etc:
 ```sh
-cd ~/repos/dotfiles
-./install/build/xkb/build-xkb.sh se
-./install/hosts/scripts/sanity-check.sh
+./install/hosts/scripts/configure-build-install-link.sh
 ```
 
 ## Package management
 
 Artix has its own set of official repositories which must take precedence over any other 3rd party ones
-
-OpenRC equivalents for common packages:
-- `networkmanager-openrc`
-- `iwd-openrc`
-- `dbus-openrc`
 
 See the [x1 host profile](../install/hosts/Linux/x1.conf) for an example.
 
@@ -467,6 +442,81 @@ mullvad relay set location se sto
 mullvad connect
 mullvad disconnect
 ```
+
+## MacBook Air 2017 (`mac01`) Quirks
+
+Use the [unencrypted Artix installation](artix-install.md#simple-unencrypted-installation-without-lvm-or-swap).
+
+### Boot
+
+Hold **Option** at startup and select the USB's **EFI Boot**
+
+### Wi-Fi: Broadcom
+
+`mac01` has a BCM4360. Check its PCI ID and driver in the live environment:
+```sh
+lspci -nnk | grep -A3 -i network
+```
+
+Install the proprietary `wl` driver  
+`broadcom-wl-dkms` pulls in `dkms` as a dependency:
+```sh
+pacman -S --needed broadcom-wl-dkms
+dkms status
+ls /usr/lib/modules
+```
+Check that `dkms status` reports the module **installed**
+
+After reboot, check `lspci -nnk | grep -A3 -i network` for `Kernel driver
+in use: wl`, then follow the existing
+[iwd setup and connection steps](artix-post-install.md#wireless-network-configuration).
+
+### Apple keyboard
+
+#### Default X layout
+
+The `mac01` profile selects **Swedish (Macintosh)**, `se` variant `mac`, at
+X startup and when toggling off the custom map
+
+
+To keep the change, add
+  `options hid_apple fnmode=2` to `/etc/modprobe.d/hid_apple.conf`; ensure
+  `modconf` is in the mkinitcpio `HOOKS` and run `sudo mkinitcpio -P`
+
+
+#### Option and Command
+
+`hid_apple` is a Linux kernel driver for Apple keyboards. 
+It handles Apple-specific keys and exposes the swap setting
+in Linux, including outside X.
+
+Test temporary swap:
+```sh
+echo 1 | sudo tee /sys/module/hid_apple/parameters/swap_opt_cmd
+```
+Physical **alt** now acts as Super and physical **cmd** acts as alt, 
+matching their positions on the Lenovo. The swap also affects the right-side keys.
+
+
+Preserve above by edit `/etc/modprobe.d/hid_apple.conf`:
+```conf
+options hid_apple swap_opt_cmd=1
+```
+
+Ensure `modconf` is in `/etc/mkinitcpio.conf`'s `HOOKS`, run
+
+```bash
+sudo mkinitcpio -P
+```
+then reboot and check that `cat /sys/module/hid_apple/parameters/swap_opt_cmd` prints `1`
+
+#### Backlight and brightness
+
+The mac01 xbindkeys configuration adds the confirmed keyboard-backlight keys using `brightnessctl`.  
+The user must belong to `input` for brightnessctl's LED permissions.
+
+References: [Apple keyboard](https://wiki.archlinux.org/title/Apple_Keyboard),
+[Broadcom wireless](https://wiki.archlinux.org/title/Broadcom_wireless).
 
 ## VS Code binary install
 

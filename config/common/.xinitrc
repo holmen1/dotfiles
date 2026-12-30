@@ -46,7 +46,7 @@ done
 unset _b
 
 # Set keymap (don't background - fast and should complete before apps start)
-if ! setxkbmap "$xkb_layout"; then
+if ! set_host_layout; then
     echo >&2 "Failed to set XKB layout: $xkb_layout"
     exit 1
 fi

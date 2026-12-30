@@ -15,7 +15,7 @@ if [ "$(cat "$STATE")" = "custom" ]; then
     load_host_profile || exit 1
     [ -n "${xkb_layout-}" ] || { echo "Error: XKB layout missing from '$HOST_CONFIG'" >&2; exit 1; }
     pkill -x xcape 2>/dev/null || true
-    setxkbmap "$xkb_layout" || { echo >&2 "Failed to restore XKB layout: $xkb_layout"; exit 1; }
+    set_host_layout || { echo >&2 "Failed to restore XKB layout: $xkb_layout"; exit 1; }
     echo "$xkb_layout" > "$STATE"
 else
     if ! xkbcomp -w0 "$KEYMAP" "$DISPLAY"; then
