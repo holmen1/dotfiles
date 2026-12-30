@@ -3,7 +3,7 @@
 set -e
 
 DOTFILES_DIR=$HOME/repos/dotfiles
-HOST_SCRIPTS_DIR=$DOTFILES_DIR/install/hosts/scripts
+HOST_SCRIPTS_DIR=$DOTFILES_DIR/install
 BUILD_DIR=$DOTFILES_DIR/install/build
 
 . "$HOST_SCRIPTS_DIR/host-profile.sh"

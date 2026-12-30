@@ -2,7 +2,7 @@
 
 set -e
 
-. "$HOME/repos/dotfiles/install/hosts/scripts/host-profile.sh"
+. "$HOME/repos/dotfiles/install/host-profile.sh"
 SSH_DIR=$HOME/.ssh
 PRIVATE_KEY=$SSH_DIR/id_ed25519
 PUBLIC_KEY=$PRIVATE_KEY.pub

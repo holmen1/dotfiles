@@ -3,7 +3,7 @@
 set -e
 
 DOTFILES_DIR=$HOME/repos/dotfiles
-. "$DOTFILES_DIR/install/hosts/scripts/host-profile.sh"
+. "$DOTFILES_DIR/install/host-profile.sh"
 if ! select_host packages; then
     echo "Error: package export is not supported on this OS or distribution" >&2
     exit 1

@@ -200,7 +200,7 @@ Adjust the columns and rows to fit the screen
 
 Link dotfiles, build and install dwm, and link `dmenu-menu` and `xkb-toggle`:
 ```sh
-./install/hosts/scripts/configure-build-install-link.sh
+./install/configure-build-install-link.sh
 ```
 
 For troubleshooting, see the [X11 guide](x11.md).

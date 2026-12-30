@@ -14,7 +14,7 @@ case "${1---post}" in
 esac
 
 DOTFILES_DIR=$HOME/repos/dotfiles
-HOST_SCRIPTS_DIR=$DOTFILES_DIR/install/hosts/scripts
+HOST_SCRIPTS_DIR=$DOTFILES_DIR/install
 . "$HOST_SCRIPTS_DIR/host-profile.sh"
 if ! select_host packages; then
     echo "Error: package installation is not supported on this OS or distribution" >&2

@@ -167,12 +167,12 @@ cd ~/repos/dotfiles
 
 Check the host profile and GitHub SSH access:
 ```sh
-./install/hosts/scripts/sanity-pre-check.sh
+./install/sanity-pre-check.sh
 ```
 
 Install the host's package list:
 ```sh
-./install/hosts/scripts/install-packages.sh
+./install/install-packages.sh
 ```
 
 Build and install `st`:
@@ -183,7 +183,7 @@ Build and install `st`:
 
 Link dotfiles:
 ```sh
-./install/hosts/scripts/link_config.sh install/hosts/OpenBSD/$(hostname -s).conf
+./install/link_config.sh install/hosts/OpenBSD/$(hostname -s).conf
 ```
 
 Build and install XMonad:
@@ -195,14 +195,14 @@ Build and install XMonad:
 
 Link `dmenu-menu` and `xkb-toggle`:
 ```sh
-./install/hosts/scripts/link-system-commands.sh
+./install/link-system-commands.sh
 ```
 
 Run `startx`, then from `st` build the keymap (use the profile's `xkb_layout`) and verify:
 ```sh
 cd ~/repos/dotfiles
 ./install/build/xkb/build-xkb.sh se
-./install/hosts/scripts/sanity-check.sh
+./install/sanity-check.sh
 ```
 
 ### Touchpad tap-to-click (wsmouse)
