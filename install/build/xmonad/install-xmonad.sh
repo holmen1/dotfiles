@@ -7,12 +7,13 @@
 
 set -e
 
-. "$HOME/repos/dotfiles/install/build/xmonad/versions.sh"
+XMONAD_VER="0.18.1"
+
 BUILD_DIR=~/repos/dotfiles/install/build/xmonad
 OPT_DIR="/opt/xmonad"
 
 BINARY=$(find "$BUILD_DIR/bin" -type f \
-    -name "xmonad-$XMONAD_VER-rc-*" -print | sort -r | sed -n '1p')
+    -name "xmonad-$XMONAD_VER-ghc*-rc-*" -print | sort -r | sed -n '1p')
 
 if [ -z "$BINARY" ]; then
     echo "Error: no xmonad release candidates found in $BUILD_DIR/bin"

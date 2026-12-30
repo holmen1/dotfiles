@@ -12,12 +12,6 @@ if [ -z "${terminal-}" ] || [ -z "${window_manager-}" ] || [ -z "${xkb_layout-}"
     echo "Error: invalid host configuration '$HOST_CONFIG'" >&2
     exit 1
 fi
-if [ "$OS" = Linux ] && [ "$window_manager" = xmonad ] &&
-   { [ -z "${ghc_version-}" ] || [ -z "${xmonad_version-}" ] ||
-     [ -z "${xmonad_contrib_version-}" ]; }; then
-    echo "Error: XMonad versions missing from '$HOST_CONFIG'" >&2
-    exit 1
-fi
 
 passed=0
 failed=0
