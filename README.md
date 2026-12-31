@@ -43,6 +43,8 @@ Stow packages and a package manager. Linux, OpenBSD and FreeBSD profiles use
 system package lists in `install/hosts/<OS>/packages/`; macOS selects `brew` and
 uses its [Homebrew `Brewfile`](install/hosts/Darwin/Brewfile).
 
+NB: Not everything in `config/` is stowed; some files are used directly.
+
 ---
 
 ## TL;DR
@@ -76,23 +78,24 @@ dotfiles/
 ├── .github/
 │   └── copilot-instructions.md
 ├── .gitignore
-├── config/                  # Stow packages
-│   ├── artixinstall
+├── config/                  # Dotfiles and scripts
+│   ├── artixkeys
 │   ├── bash
 │   ├── browsers             # Bookmarks
-│   ├── bsdinstall
+│   ├── freebsdkeys
 │   ├── colors
 │   ├── common/              # Shared configuration and commands
 │   │   └── .scripts/
-│   ├── dmenu
+│   ├── dmenu                # Menu scripts used directly from the repo
 │   ├── gdb
 │   ├── kitty
 │   ├── ksh
 │   ├── lf
-│   ├── macinstall
+│   ├── macbookkeys
 │   ├── nvim
 │   ├── vscode
 │   ├── wallpapers
+│   ├── x                    # X session startup
 │   ├── xkb
 │   ├── xmonad
 │   └── zsh
@@ -120,17 +123,17 @@ dotfiles/
 │   │   ├── xkb
 │   │   ├── xlibre
 │   │   └── xmonad
+│   ├── *.sh                 # Shared host setup
 │   └── hosts/
+│       ├── Darwin/          # macOS profile and Homebrew setup
 │       ├── FreeBSD/         # FreeBSD profiles, lists and scripts
 │       ├── Linux/           # Artix profiles, lists and scripts
-│       ├── OpenBSD/         # OpenBSD profiles, lists and scripts
-│       ├── macOS/           # Manual Homebrew setup
-│       └── scripts/         # Shared host setup
+│       └── OpenBSD/         # OpenBSD profiles, lists and scripts
 ├── README.md
 └── TODO.md
 ```
 
-Each Artix, OpenBSD or FreeBSD host follows this layout:
+Host setup follows this layout (not every OS has every file):
 
 ```text
 install/

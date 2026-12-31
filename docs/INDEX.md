@@ -3,7 +3,6 @@
 ## Installation
 
 - [Artix installation](artix-install.md) — encrypted and simple setups
-- [Artix on MacBook Air 2017](artix-macbook-air-2017.md) — boot, Wi-Fi and keyboard notes
 - [Artix checklist](checklists/artix-checklist.md)
 - [Artix post-installation](artix-post-install.md)
 - [FreeBSD installation](freebsd-install.md)

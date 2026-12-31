@@ -1,3 +1,3 @@
 # macOS setup
 
-See the [macOS setup guide](../../../docs/guides/macos.md).
+See the [macOS setup guide](../../../docs/macos-install.md).

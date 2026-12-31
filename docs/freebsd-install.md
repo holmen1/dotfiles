@@ -164,7 +164,7 @@ the `st` build dependencies (`devel/pkgconf`, `print/freetype2`, `x11/libX11`,
 `x11-fonts/libXft`, and `x11-fonts/fontconfig`) if they are not already installed
 
 ```sh
-./install/hosts/FreeBSD/scripts/install-packages.sh <hostname-post.list
+./install/install-packages.sh --post
 ```
 
 ### Terminal

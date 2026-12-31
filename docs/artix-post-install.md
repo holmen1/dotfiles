@@ -224,7 +224,7 @@ Build and install `st`:
 ./install/build/st/install-st.sh
 ```
 
-Install GHC (use the profile's `ghc_version`), then build and install XMonad.
+Install a GHC version suitable for your setup, then build the XMonad libraries.
 ```sh
 ./install/build/ghc/build-ghc.sh <ghc_version>
 ./install/build/xmonad/build-xmonad-libs.sh
@@ -260,7 +260,7 @@ from the [host profiles](../install/hosts/Linux/).
 ### Export installed packages
 
 ```sh
-~/.scripts/export-packages.sh
+~/repos/dotfiles/install/export-packages.sh
 ```
 
 ## Artix-specific notes

@@ -2,8 +2,8 @@
 
 ## Repository map
 
-- `config/` holds the actual user configuration (dotfiles) organized by tool/component; these are symlinked into `$HOME` via stow.
-- `install/hosts/` holds OS- and hostname-specific configuration plus shared and per-OS scripts; `install/hosts/Darwin/mac02.conf` selects the Mac Stow packages and `brew` package manager.
+- `config/` holds user configuration organized by tool/component; host profiles select Stow packages, while some scripts are used directly from the repo.
+- `install/` holds shared setup scripts; `install/hosts/` holds OS- and hostname-specific configuration and per-OS scripts. `install/hosts/Darwin/mac02.conf` selects the Mac Stow packages and `brew` package manager.
 - `install/build/` holds build scripts for source-compiled components (xmonad, dwm, st, xkb, neovim, ghc, xlibre).
 - `docs/` holds structured long-form documentation (`docs/INDEX.md` is the index).
 - The stack is X11-centric. Artix and OpenBSD use **xmonad**; FreeBSD is a simpler backup using **dwm**, without GHC. All use `st` and `xkb`; X server choice is host-specific.
@@ -18,7 +18,7 @@ Artix, OpenBSD and FreeBSD are set up with manual steps using the sub-scripts; m
 
 - **Artix, OpenBSD and FreeBSD:** Follow the OS guide (`docs/artix-post-install.md`, `docs/openbsd-install.md`, `docs/freebsd-install.md`): `sanity-pre-check.sh` (host profile and GitHub SSH key), `install-packages.sh`, component builds, `link_config.sh`, `link-system-commands.sh`, then `sanity-check.sh`. The sub-scripts live in `install/`.
 - `./install/configure-build-install-link.sh` optionally runs the later steps with prompts.
-- **macOS packages:** Use `./install/install-packages.sh --post`; it dispatches to Homebrew's `Brewfile`. After linking the Mac profile, export with `~/.scripts/export-packages.sh`. The rest of Mac setup remains manual.
+- **macOS packages:** Use `./install/install-packages.sh --post`; it dispatches to Homebrew's `Brewfile`. Export with `./install/export-packages.sh`. The rest of Mac setup remains manual.
 
 ### Component builds
 
@@ -49,26 +49,27 @@ Artix, OpenBSD and FreeBSD are set up with manual steps using the sub-scripts; m
 - **XMonad build chain:** `build-xmonad-libs.sh` uses Cabal only to install pinned `xmonad`/`xmonad-contrib` libraries into the shared Cabal store (rerun only when bumping versions). `build-xmonad.sh` then compiles/links `xmonad.hs` directly with plain GHC — no per-project cabal file. Details: `install/build/xmonad/README.md`; history: `install/build/xmonad/LESSONS_LEARNED.md`.
 - **`xmonad --recompile` is hijacked, and `--recompile && --restart` never deploys:** `config/xmonad/.config/xmonad/build` symlinks to the build script, which writes a fresh `-rc-<timestamp>` binary under `install/build/xmonad/bin/`, never to XMonad's cache path. `--restart` only re-execs `/usr/local/bin/xmonad`, so `install-xmonad.sh` must be run manually to promote a build. See `install/build/xmonad/LESSONS_LEARNED.md`.
 - **Centralized color scheme:** `config/bash/.bashrc` is the single source of truth for terminal colors (`LS_COLORS`, `DMENU_*`, `OSC 10`); dmenu scripts and `lf` consume those exports. See `config/colors/README.md`.
-- **X11 session setup:** `config/common/.xinitrc` reads the active host profile for the window manager, terminal, and layout; `xkb-toggle` applies the custom keymap. All X11 session/TTY/debugging topics are collected in `docs/x11.md`.
+- **X11 session setup:** `config/x/.xinitrc` reads the active host profile for the window manager, terminal, and layout; `xkb-toggle` applies the custom keymap. All X11 session/TTY/debugging topics are collected in `docs/x11.md`.
 
 ## Conventions
 
+- **No slop:** Keep code and documentation minimal and accurate; avoid filler and unnecessary workarounds.
 - **Minimal changes:** Prefer straightforward scripts and assume the configured environment is correct. Avoid speculative checks, recovery logic, temporary files, and abstractions unless requested or needed for a demonstrated problem. Report failures clearly, and warn the user of specific risks when leaving out relevant checks; recoverable risks such as overwriting version-controlled package lists may be acceptable.
 - **Shell dialect:** Scripts are POSIX `sh` unless explicitly marked otherwise (e.g., `#!/bin/bash`). Avoid bashisms in shared scripts.
 - **Privilege escalation:** `sudo` on Artix and FreeBSD, `doas` on OpenBSD.
 - **Hardcoded path:** Many scripts assume the repo lives at `~/repos/dotfiles`. When editing commands or docs, keep this path in sync. If refactoring to use a different path, update all installer scripts and tests.
 - **Version naming in binaries:** Compiled xmonad binaries go to `/opt/xmonad/xmonad-X.Y.Z-YYYYMMDD_HHMMSS` (release-candidate marker stripped, build timestamp kept) and are symlinked via `/usr/local/bin/xmonad` (no version in symlink). This allows parallel versions and easy rollback.
 - **XKB OS variants:** The keymap is built by `build-xkb.sh` into `~/.cache/custom-keymap.xkb`. Toggle is handled by `xkb-toggle.sh` (linked to `/usr/local/bin/xkb-toggle`).
-- **Distro-specific dotfiles:** If a tool differs between distros, use separate stow packages (e.g., `config/artixinstall/` and `config/bsdinstall/`). The host profile selects which package to stow.
-- **Stow package organization:** Each directory in `config/` is a stow package (e.g., `config/nvim/`, `config/bash/`). The host profile specifies which packages to stow. Packages should be self-contained and not depend on each other.
-- **Link config format:** The host profile is a shell snippet sourced by the linker; it sets a `packages` variable as a space-separated list of stow package names (e.g. `packages="bash nvim xkb common artixinstall lf"`). The linker stows each named directory from `config/` into `$HOME`.
+- **Distro-specific dotfiles:** If a tool differs between distros, use separate stow packages (e.g., `config/artixkeys/` and `config/freebsdkeys/`). The host profile selects which package to stow.
+- **Stow package organization:** The host profile selects directories under `config/` to stow (e.g., `config/nvim/`, `config/bash/`). Some directories, such as `config/dmenu/`, contain scripts used directly from the repo.
+- **Link config format:** The host profile is a shell snippet sourced by the linker; it sets a `packages` variable as a space-separated list of stow package names (e.g. `packages="bash nvim common artixkeys lf x"`). The linker stows each named directory from `config/` into `$HOME`.
 - **Debugging:** When diagnosing issues, inspect the actual files and logs rather than guessing. Use sanity check scripts to verify setup state. `.xinitrc` logs missing essential programs to `~/.xinitrc-errors.log`; an invalid host profile stops startup.
 
 ## Common workflows
 
 ### Adding a new distro or computer profile
 
-1. Copy an existing `install/hosts/<OS>/<hostname>.conf` and set the host identity, components and stow packages. Create the host's separate pre, post and foreign package lists under `install/hosts/<OS>/packages/`.
+1. Copy an existing `install/hosts/<OS>/<hostname>.conf` and set the components and stow packages. Create the host's separate pre, post and foreign package lists under `install/hosts/<OS>/packages/`.
 2. Follow the manual setup steps in the OS guide on the host, ending with `install/sanity-check.sh`. A new OS or Linux distribution also requires explicit support in the general scripts.
 
 ### Modifying or adding a dotfile
@@ -76,7 +77,7 @@ Artix, OpenBSD and FreeBSD are set up with manual steps using the sub-scripts; m
 1. Add or edit files under `config/<tool>/` (e.g., `config/nvim/.config/nvim/init.lua`).
 2. Ensure the directory is listed in the appropriate host profile for systems that should use it.
 3. If the change is tool-specific, edit only that stow package.
-4. If distro-specific, create or modify the distro-specific package (e.g., `config/artixinstall/` vs `config/bsdinstall/`).
+4. If distro-specific, create or modify the distro-specific package (e.g., `config/artixkeys/` vs `config/freebsdkeys/`).
 5. Re-link if the repo is already installed: `bash install/link_config.sh <profile_links_config>`.
 
 ### Documentation

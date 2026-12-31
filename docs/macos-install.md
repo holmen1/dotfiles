@@ -48,17 +48,11 @@ remains manual.
 
 ## Exporting and Installing Packages
 
-Link the Mac profile to install `~/.scripts/export-packages.sh`:
-
-```sh
-./install/link_config.sh install/hosts/Darwin/mac02.conf
-```
-
 The Mac host profile selects `brew`, so the shared exporter dispatches to the
 Homebrew helper. Export installed packages with:
 
 ```sh
-~/.scripts/export-packages.sh
+./install/export-packages.sh
 ```
 
 Export replaces the tracked `Brewfile`; review its diff before committing.
