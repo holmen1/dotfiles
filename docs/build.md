@@ -1,7 +1,6 @@
 # Build guide
 
-Component-specific commands stay in
-`install/build/<component>/README.md`.
+Component-specific commands are under `install/build/<component>/`.
 
 ## Build model
 
@@ -12,12 +11,8 @@ Component-specific commands stay in
 
 These are the durable rules extracted from `install/build/xmonad/LESSONS_LEARNED.md`.
 
-- `xmonad --recompile` runs the configured build flow, but does **not** deploy to
-  `/usr/local/bin/xmonad`.
-- `xmonad --restart` re-execs `xmonad` from `$PATH`; it does **not** install a new
-  binary for you.
-- For this repo, the deploy path is always:
-  `build-xmonad-libs.sh` → `build-xmonad.sh` → `install-xmonad.sh`.
+- To deploy this repo's build, run `build-xmonad.sh` then `install-xmonad.sh`.
+  Run `build-xmonad-libs.sh` first when installing or updating the libraries.
 - If behavior looks stale after rebuild+install, inspect:
   - `~/.cache/xmonad/` (compiled cache artifacts)
   - `~/.local/share/xmonad/xmonad.state` (restored runtime state)
@@ -28,7 +23,7 @@ For full incident timelines and deep forensic notes, keep using:
 
 ## Common workflow
 
-1. Read the component README under `install/build/<component>/`.
+1. Read the component README or build script under `install/build/<component>/`.
 2. Install prerequisites for that component.
 3. Run the component build script.
 4. Run the install script (if provided).
