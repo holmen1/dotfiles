@@ -67,6 +67,9 @@ NB: Not everything in `config/` is stowed; some files are used directly.
 ~/repos/dotfiles/install/configure-build-install-link.sh
 ```
 
+Failed steps warn and leave later prompts available; the script exits nonzero
+if any step failed.
+
 See the [documentation](#documentation) for host profiles,
 build requirements, and package export.
 ---

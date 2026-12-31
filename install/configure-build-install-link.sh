@@ -15,57 +15,70 @@ prompt() {
     IFS= read -r ans || ans=
 }
 
+failed=0
+run() {
+    "$@" || {
+        status=$?
+        echo "Warning: $1 failed (exit $status)." >&2
+        failed=1
+        return "$status"
+    }
+}
+
 echo "$HOST_CONFIG"
 prompt "Install package list? [y/N] "
 case "$ans" in
-    [Yy]*) "$HOST_SCRIPTS_DIR/install-packages.sh" --post ;;
+    [Yy]*) run "$HOST_SCRIPTS_DIR/install-packages.sh" --post || : ;;
 esac
 
 prompt "Install foreign packages? [y/N] "
 case "$ans" in
-    [Yy]*) "$HOST_SCRIPTS_DIR/install-packages.sh" --foreign ;;
+    [Yy]*) run "$HOST_SCRIPTS_DIR/install-packages.sh" --foreign || : ;;
 esac
 
 prompt "Link dotfiles? [y/N] "
 case "$ans" in
-    [Yy]*) "$HOST_SCRIPTS_DIR/link_config.sh" "$HOST_CONFIG" ;;
+    [Yy]*) run "$HOST_SCRIPTS_DIR/link_config.sh" "$HOST_CONFIG" || : ;;
 esac
 
 prompt "Build $window_manager? [y/N] "
 case "$ans" in
     [Yy]*)
-        "$BUILD_DIR/$window_manager/build-$window_manager.sh" ;;
+        run "$BUILD_DIR/$window_manager/build-$window_manager.sh" || : ;;
 esac
 
 prompt "Install $window_manager? [y/N] "
 case "$ans" in
     [Yy]*)
-        "$BUILD_DIR/$window_manager/install-$window_manager.sh"
+        run "$BUILD_DIR/$window_manager/install-$window_manager.sh" || :
         ;;
 esac
 
 prompt "Build xkb keymap? [y/N] "
 case "$ans" in
     [Yy]*)
-        "$BUILD_DIR/xkb/build-xkb.sh" "$xkb_layout"
-        echo "Built xkb keymap"
+        if run "$BUILD_DIR/xkb/build-xkb.sh" "$xkb_layout"; then
+            echo "Built xkb keymap"
+        fi
         ;;
 esac
 
 prompt "Link menu and xkbtoggle? [y/N] "
 case "$ans" in
-    [Yy]*) "$HOST_SCRIPTS_DIR/link-system-commands.sh" ;;
+    [Yy]*) run "$HOST_SCRIPTS_DIR/link-system-commands.sh" || : ;;
 esac
 
 if [ -n "${services-}" ]; then
     prompt "Enable services? [y/N] "
     case "$ans" in
-        [Yy]*) "$HOST_SCRIPTS_DIR/enable-services.sh" ;;
+        [Yy]*) run "$HOST_SCRIPTS_DIR/enable-services.sh" || : ;;
     esac
 fi
 
 prompt "Run tests? [Y/n] "
 case "$ans" in
     [Nn]) ;;
-    *) "$HOST_SCRIPTS_DIR/sanity-check.sh" ;;
+    *) run "$HOST_SCRIPTS_DIR/sanity-check.sh" || : ;;
 esac
+
+exit "$failed"
