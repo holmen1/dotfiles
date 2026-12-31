@@ -8,5 +8,5 @@ case $(uname -s) in
     *) do=sudo ;;
 esac
 $do ln -sf "$CONFIG_DIR/dmenu/dmenu-menu.sh" /usr/local/bin/dmenu-menu
-$do ln -sf "$CONFIG_DIR/xkb/.scripts/xkb-toggle.sh" /usr/local/bin/xkb-toggle
+$do ln -sf "$CONFIG_DIR/xkb/xkb-toggle.sh" /usr/local/bin/xkb-toggle
 
