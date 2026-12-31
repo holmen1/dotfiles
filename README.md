@@ -41,7 +41,7 @@ All things X11 — session startup, TTY recovery, debugging, component links:
 Edit a trusted host profile at `install/hosts/<OS>/<hostname>.conf` to choose
 Stow packages and a package manager. Linux, OpenBSD and FreeBSD profiles use
 system package lists in `install/hosts/<OS>/packages/`; macOS selects `brew` and
-uses its [Homebrew `Brewfile`](install/hosts/macOS/Brewfile).
+uses its [Homebrew `Brewfile`](install/hosts/Darwin/Brewfile).
 
 ---
 
@@ -84,6 +84,7 @@ dotfiles/
 │   ├── colors
 │   ├── common/              # Shared configuration and commands
 │   │   └── .scripts/
+│   ├── dmenu
 │   ├── gdb
 │   ├── kitty
 │   ├── ksh
@@ -132,29 +133,30 @@ dotfiles/
 Each Artix, OpenBSD or FreeBSD host follows this layout:
 
 ```text
-install/hosts/
-├── scripts/                              # Shared by supported hosts
-│   ├── host-profile.sh                   # Select and load the profile
-│   ├── sanity-pre-check.sh
-│   ├── configure-build-install-link.sh
-│   ├── install-packages.sh
-│   ├── link_config.sh                    # Stow the selected packages
-│   ├── link-system-commands.sh
-│   ├── export-packages.sh
-│   ├── sanity-check.sh
-│   └── ...
-└── <OS>/                                 # Linux, OpenBSD or FreeBSD
-    ├── <hostname>.conf                   # Host settings and Stow packages
-    ├── packages/
-    │   ├── <hostname>-pre.list           # Pre-setup packages
-    │   ├── <hostname>-post.list          # Full setup packages
-    │   └── <hostname>-foreign.list       # Foreign packages
-    └── scripts/                          # Shared by hosts on this OS
-        ├── install-<package_manager>.sh
-        ├── export-<package_manager>.sh
-        ├── enable-service.sh
-        ├── monitor-battery.sh
-        └── monitor-wifi.sh
+install/
+├── host-profile.sh                       # Print a selected host path
+├── sanity-pre-check.sh
+├── configure-build-install-link.sh
+├── install-packages.sh
+├── export-packages.sh
+├── enable-services.sh
+├── link_config.sh
+├── link-system-commands.sh
+├── sanity-check.sh
+└── hosts/
+    └── <OS>/                             # Darwin, Linux, OpenBSD or FreeBSD
+        ├── <hostname>.conf               # Host settings and Stow packages
+        ├── Brewfile                      # Darwin packages
+        ├── packages/                     # Non-Darwin package lists
+        │   ├── <hostname>-pre.list
+        │   ├── <hostname>-post.list
+        │   └── <hostname>-foreign.list
+        └── scripts/                      # Helpers for this OS
+            ├── install-<package_manager>.sh
+            ├── export-<package_manager>.sh
+            ├── enable-service.sh
+            ├── monitor-battery.sh
+            └── monitor-wifi.sh
 ```
 
 The host profile selects `pacman`, `pkg`, or `brew`. OpenBSD's package helpers

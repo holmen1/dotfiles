@@ -1,11 +1,8 @@
 #!/bin/sh
 
-. "$HOME/repos/dotfiles/install/host-profile.sh"
-if ! select_host; then
-    echo "Error: X session is not supported on this OS or distribution" >&2
-    exit 1
-fi
-load_host_profile || exit 1
+HOST_PROFILE=$HOME/repos/dotfiles/install/host-profile.sh
+HOST_CONFIG=$("$HOST_PROFILE" config)
+. "$HOST_CONFIG"
 if [ -z "${window_manager-}" ] || [ -z "${terminal-}" ] || [ -z "${xkb_layout-}" ]; then
     echo "Error: missing X session configuration in '$HOST_CONFIG'" >&2
     exit 1
@@ -46,10 +43,14 @@ done
 unset _b
 
 # Set keymap (don't background - fast and should complete before apps start)
-if ! set_host_layout; then
+if [ -n "${xkb_variant-}" ]; then
+    setxkbmap "$xkb_layout" -variant "$xkb_variant"
+else
+    setxkbmap "$xkb_layout"
+fi || {
     echo >&2 "Failed to set XKB layout: $xkb_layout"
     exit 1
-fi
+}
 mkdir -p "$HOME/.cache"
 echo "$xkb_layout" > "$HOME/.cache/xkb-layout"
 

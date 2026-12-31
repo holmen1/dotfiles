@@ -3,15 +3,12 @@
 set -e
 
 DOTFILES_DIR=$HOME/repos/dotfiles
+HOST_PROFILE=$DOTFILES_DIR/install/host-profile.sh
 HOST_SCRIPTS_DIR=$DOTFILES_DIR/install
 BUILD_DIR=$DOTFILES_DIR/install/build
 
-. "$HOST_SCRIPTS_DIR/host-profile.sh"
-if ! select_host; then
-    echo "Error: setup is not supported on this OS or distribution" >&2
-    exit 1
-fi
-load_host_profile
+HOST_CONFIG=$("$HOST_PROFILE" config)
+. "$HOST_CONFIG"
 
 prompt() {
     printf '%s' "$1"

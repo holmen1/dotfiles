@@ -51,7 +51,7 @@ remains manual.
 Link the Mac profile to install `~/.scripts/export-packages.sh`:
 
 ```sh
-./install/link_config.sh install/hosts/macOS/mac02.conf
+./install/link_config.sh install/hosts/Darwin/mac02.conf
 ```
 
 The Mac host profile selects `brew`, so the shared exporter dispatches to the

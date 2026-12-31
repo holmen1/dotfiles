@@ -1,21 +1,22 @@
 #!/bin/sh
 # Minimal XKB toggle script
 
+HOST_PROFILE=$HOME/repos/dotfiles/install/host-profile.sh
 KEYMAP="$HOME/.cache/custom-keymap.xkb"
 STATE="$HOME/.cache/xkb-layout"
 
 [ -f "$STATE" ] || { echo "Warning: $STATE not found; start X before toggling layouts." >&2; exit 1; }
 
 if [ "$(cat "$STATE")" = "custom" ]; then
-    . "$HOME/repos/dotfiles/install/host-profile.sh"
-    if ! select_host; then
-        echo "Error: XKB toggle is not supported on this OS or distribution" >&2
-        exit 1
-    fi
-    load_host_profile || exit 1
+    HOST_CONFIG=$("$HOST_PROFILE" config)
+    . "$HOST_CONFIG"
     [ -n "${xkb_layout-}" ] || { echo "Error: XKB layout missing from '$HOST_CONFIG'" >&2; exit 1; }
     pkill -x xcape 2>/dev/null || true
-    set_host_layout || { echo >&2 "Failed to restore XKB layout: $xkb_layout"; exit 1; }
+    if [ -n "${xkb_variant-}" ]; then
+        setxkbmap "$xkb_layout" -variant "$xkb_variant"
+    else
+        setxkbmap "$xkb_layout"
+    fi || { echo >&2 "Failed to restore XKB layout: $xkb_layout"; exit 1; }
     echo "$xkb_layout" > "$STATE"
 else
     if ! xkbcomp -w0 "$KEYMAP" "$DISPLAY"; then

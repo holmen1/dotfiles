@@ -14,14 +14,12 @@ case "${1---post}" in
 esac
 
 DOTFILES_DIR=$HOME/repos/dotfiles
-HOST_SCRIPTS_DIR=$DOTFILES_DIR/install
-. "$HOST_SCRIPTS_DIR/host-profile.sh"
-if ! select_host packages; then
-    echo "Error: package installation is not supported on this OS or distribution" >&2
-    exit 1
-fi
-
-load_host_profile
+HOST_PROFILE=$DOTFILES_DIR/install/host-profile.sh
+HOST_CONFIG=$("$HOST_PROFILE" config)
+OS_SCRIPTS_DIR=$("$HOST_PROFILE" scripts)
+OS_PKG_DIR=$("$HOST_PROFILE" packages)
+HOSTNAME=$(hostname -s)
+. "$HOST_CONFIG"
 INSTALL_MANAGER="$OS_SCRIPTS_DIR/install-${package_manager}.sh"
 [ -x "$INSTALL_MANAGER" ] || {
     echo "Error: package installer '$INSTALL_MANAGER' is not executable" >&2
@@ -40,13 +38,13 @@ fi
 
 case "${1---post}" in
     --pre)
-        package_list="${OS_PKG_DIR}/${profile_hostname}-pre.list"
+        package_list="${OS_PKG_DIR}/${HOSTNAME}-pre.list"
         ;;
     --post)
-        package_list="${OS_PKG_DIR}/${profile_hostname}-post.list"
+        package_list="${OS_PKG_DIR}/${HOSTNAME}-post.list"
         ;;
     --foreign)
-        package_list="${OS_PKG_DIR}/${profile_hostname}-foreign.list"
+        package_list="${OS_PKG_DIR}/${HOSTNAME}-foreign.list"
         ;;
 esac
 [ -f "$package_list" ] && [ -r "$package_list" ] || {

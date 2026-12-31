@@ -3,7 +3,7 @@
 ## Repository map
 
 - `config/` holds the actual user configuration (dotfiles) organized by tool/component; these are symlinked into `$HOME` via stow.
-- `install/hosts/` holds OS- and hostname-specific configuration plus shared and per-OS scripts; `install/hosts/macOS/mac02.conf` selects the Mac Stow packages and `brew` package manager.
+- `install/hosts/` holds OS- and hostname-specific configuration plus shared and per-OS scripts; `install/hosts/Darwin/mac02.conf` selects the Mac Stow packages and `brew` package manager.
 - `install/build/` holds build scripts for source-compiled components (xmonad, dwm, st, xkb, neovim, ghc, xlibre).
 - `docs/` holds structured long-form documentation (`docs/INDEX.md` is the index).
 - The stack is X11-centric. Artix and OpenBSD use **xmonad**; FreeBSD is a simpler backup using **dwm**, without GHC. All use `st` and `xkb`; X server choice is host-specific.
