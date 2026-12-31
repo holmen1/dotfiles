@@ -54,7 +54,7 @@ Artix, OpenBSD and FreeBSD are set up with manual steps using the sub-scripts; m
 ## Conventions
 
 - **No slop:** Keep code and documentation minimal and accurate; avoid filler and unnecessary workarounds.
-- **Minimal changes:** Prefer straightforward scripts and assume the configured environment is correct. Avoid speculative checks, recovery logic, temporary files, and abstractions unless requested or needed for a demonstrated problem. Report failures clearly, and warn the user of specific risks when leaving out relevant checks; recoverable risks such as overwriting version-controlled package lists may be acceptable.
+- **Minimal changes:** If a one-line change solves the request, use it. Preserve existing names and structure; do not bundle unrelated cleanup. Prefer straightforward scripts and assume the configured environment is correct. Avoid speculative checks, recovery logic, temporary files, and abstractions unless requested or needed for a demonstrated problem. Report failures clearly, and warn the user of specific risks when leaving out relevant checks; recoverable risks such as overwriting version-controlled package lists may be acceptable.
 - **Shell dialect:** Scripts are POSIX `sh` unless explicitly marked otherwise (e.g., `#!/bin/bash`). Avoid bashisms in shared scripts.
 - **Privilege escalation:** `sudo` on Artix and FreeBSD, `doas` on OpenBSD.
 - **Hardcoded path:** Many scripts assume the repo lives at `~/repos/dotfiles`. When editing commands or docs, keep this path in sync. If refactoring to use a different path, update all installer scripts and tests.

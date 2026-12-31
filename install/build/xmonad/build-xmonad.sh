@@ -11,12 +11,12 @@ set -e
 XMONAD_VER="0.18.1"
 XMONAD_CONTRIB_VER="0.18.2"
 
-ENV_DIR=~/.config/xmonad
+ENV_DIR=~/repos/dotfiles/config/xmonad/.config/xmonad
 BUILD_DIR=~/repos/dotfiles/install/build/xmonad
 BIN_DIR="$BUILD_DIR/bin"
 
 if [ ! -f "$ENV_DIR/xmonad.hs" ]; then
-    echo "Error: $ENV_DIR/xmonad.hs not found - stow the xmonad package first"
+    echo "Error: $ENV_DIR/xmonad.hs not found" >&2
     exit 1
 fi
 if command -v ghc >/dev/null 2>&1; then
