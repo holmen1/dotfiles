@@ -6,7 +6,7 @@ Workstation setup for Linux, BSD, and macOS — dotfiles, installation guides, a
 
 Copilot instructions for models and humans: [.github/copilot-instructions.md](.github/copilot-instructions.md)
 Open work index: [TODO.md](TODO.md)
-Structured docs index: [docs/INDEX.md](docs/INDEX.md)
+Documentation: [guides and reference](#documentation)
 
 - Menus and monitoring handled by dmenu and simple shell scripts
 - [Build](install/build) scripts included for source-built components:
@@ -67,9 +67,29 @@ NB: Not everything in `config/` is stowed; some files are used directly.
 ~/repos/dotfiles/install/configure-build-install-link.sh
 ```
 
-See the [documentation](docs/INDEX.md) for host profiles,
+See the [documentation](#documentation) for host profiles,
 build requirements, and package export.
 ---
+
+## Documentation
+
+### Installation
+
+- [Artix installation](docs/artix-install.md)
+- [Artix checklist](docs/checklists/artix-checklist.md)
+- [Artix post-installation](docs/artix-post-install.md)
+- [FreeBSD installation](docs/freebsd-install.md)
+- [OpenBSD installation](docs/openbsd-install.md)
+- [macOS setup](docs/macos-install.md)
+
+### Guides and reference
+
+- [Builds](docs/build.md)
+- [Hardware](docs/hardware.md)
+- [Neovim](docs/nvim.md)
+- [Service management](docs/service-management.md)
+- [Shell commands](docs/shell.md)
+- [X11](docs/x11.md)
 
 ## Structure
 
@@ -77,89 +97,26 @@ build requirements, and package export.
 dotfiles/
 ├── .github/
 │   └── copilot-instructions.md
-├── .gitignore
 ├── config/                  # Dotfiles and scripts
-│   ├── artixkeys
-│   ├── bash
-│   ├── browsers             # Bookmarks
-│   ├── freebsdkeys
-│   ├── colors
-│   ├── common/              # Shared configuration and commands
-│   │   └── .scripts/
-│   ├── dmenu                # Menu scripts used directly from the repo
-│   ├── gdb
-│   ├── kitty
-│   ├── ksh
-│   ├── lf
-│   ├── macbookkeys
-│   ├── nvim
-│   ├── vscode
-│   ├── wallpapers
-│   ├── x                    # X session startup
-│   ├── xkb
-│   ├── xmonad
-│   └── zsh
-├── docs/
-│   ├── INDEX.md             # Documentation index
-│   ├── checklists/
-│   ├── artix-install.md
-│   ├── artix-post-install.md
-│   ├── build.md
-│   ├── freebsd-install.md
-│   ├── hardware.md
-│   ├── macos-install.md
-│   ├── nvim.md
-│   ├── openbsd-install.md
-│   ├── service-management.md
-│   ├── shell.md
-│   └── x11.md
+│   ├── common/
+│   ├── dmenu/
+│   ├── x/                   # X session startup
+│   └── ...
+├── docs/                    # Guides and reference
 ├── install/
 │   ├── build/               # Source-built components
-│   │   ├── README.md
-│   │   ├── dwm
-│   │   ├── ghc
-│   │   ├── neovim
-│   │   ├── st
-│   │   ├── xkb
-│   │   ├── xlibre
-│   │   └── xmonad
-│   ├── *.sh                 # Shared host setup
+│   ├── host-profile.sh      # Print a selected host path
+│   ├── *.sh                 # Shared setup scripts
 │   └── hosts/
 │       ├── Darwin/          # macOS profile and Homebrew setup
 │       ├── FreeBSD/         # FreeBSD profiles, lists and scripts
-│       ├── Linux/           # Artix profiles, lists and scripts
+│       ├── Linux/           # Artix
+│       │   ├── <hostname>.conf
+│       │   ├── packages/
+│       │   └── scripts/
 │       └── OpenBSD/         # OpenBSD profiles, lists and scripts
 ├── README.md
 └── TODO.md
-```
-
-Host setup follows this layout (not every OS has every file):
-
-```text
-install/
-├── host-profile.sh                       # Print a selected host path
-├── sanity-pre-check.sh
-├── configure-build-install-link.sh
-├── install-packages.sh
-├── export-packages.sh
-├── enable-services.sh
-├── link_config.sh
-├── link-system-commands.sh
-├── sanity-check.sh
-└── hosts/
-    └── <OS>/                             # Darwin, Linux, OpenBSD or FreeBSD
-        ├── <hostname>.conf               # Host settings and Stow packages
-        ├── Brewfile                      # Darwin packages
-        ├── packages/                     # Non-Darwin package lists
-        │   ├── <hostname>-pre.list
-        │   ├── <hostname>-post.list
-        │   └── <hostname>-foreign.list
-        └── scripts/                      # Helpers for this OS
-            ├── install-<package_manager>.sh
-            ├── export-<package_manager>.sh
-            ├── enable-service.sh
-            ├── monitor-battery.sh
-            └── monitor-wifi.sh
 ```
 
 The host profile selects `pacman`, `pkg`, or `brew`. OpenBSD's package helpers

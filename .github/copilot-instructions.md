@@ -5,7 +5,7 @@
 - `config/` holds user configuration organized by tool/component; host profiles select Stow packages, while some scripts are used directly from the repo.
 - `install/` holds shared setup scripts; `install/hosts/` holds OS- and hostname-specific configuration and per-OS scripts. `install/hosts/Darwin/mac02.conf` selects the Mac Stow packages and `brew` package manager.
 - `install/build/` holds build scripts for source-compiled components (xmonad, dwm, st, xkb, neovim, ghc, xlibre).
-- `docs/` holds structured long-form documentation (`docs/INDEX.md` is the index).
+- `docs/` holds structured long-form documentation (indexed in `README.md`).
 - The stack is X11-centric. Artix and OpenBSD use **xmonad**; FreeBSD is a simpler backup using **dwm**, without GHC. All use `st` and `xkb`; X server choice is host-specific.
 
 ### Reference implementations
@@ -82,7 +82,7 @@ Artix, OpenBSD and FreeBSD are set up with manual steps using the sub-scripts; m
 
 ### Documentation
 
-- `docs/INDEX.md` is the documentation index — register any new doc there.
+- `README.md` is the documentation index — register any new doc there.
 - Durable, repeatable knowledge belongs in `docs/` topic guides: `x11.md` (session/TTY/debugging/input), `artix-install.md`, `artix-post-install.md`, `freebsd-install.md`, `openbsd-install.md`, `macos-install.md`, `hardware.md`, `build.md`, `shell.md` (reusable one-liners and the `.bashrc` shortcut index), and `nvim.md`.
 - `LESSONS_LEARNED.md` files keep incident history and forensics; extract durable rules into `docs/` and cross-link.
 - Keep general installation READMEs concise and link into `docs/`; retain the main README and component documentation in `config/` and `install/build/`.
