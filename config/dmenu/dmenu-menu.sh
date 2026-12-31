@@ -47,9 +47,9 @@ case "$category" in
   "Network")
     net=$(printf "WiFi\nVPN" | dmenu -i -p "Net:" $DMENU_COLORS -fn "$FONT")
     case "$net" in
-      "WiFi") "$SCRIPTS"/dmenu-wifi.sh ;;
-      "VPN")  "$SCRIPTS"/dmenu-vpn.sh ;;
+      "WiFi") "$CONF_DIR"/dmenu/dmenu-wifi.sh ;;
+      "VPN")  "$CONF_DIR"/dmenu/dmenu-vpn.sh ;;
     esac ;;
   "Exit")
-    "$SCRIPTS"/dmenu-logout.sh ;;
+    "$CONF_DIR"/dmenu/dmenu-logout.sh ;;
 esac
