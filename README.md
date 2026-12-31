@@ -62,7 +62,7 @@ uses its [Homebrew `Brewfile`](install/hosts/macOS/Brewfile).
 2. **Build and link the rest.** Run `startx`, then from `st`:
 
 ```sh
-~/repos/dotfiles/install/hosts/scripts/configure-build-install-link.sh
+~/repos/dotfiles/install/configure-build-install-link.sh
 ```
 
 See the [documentation](docs/INDEX.md) for host profiles,
@@ -159,7 +159,7 @@ install/hosts/
 
 The host profile selects `pacman`, `pkg`, or `brew`. OpenBSD's package helpers
 use `pkg_add` and `pkg_info`. The shared installer and exporter in
-`install/hosts/scripts/` dispatch to the OS-specific helpers. Linux, OpenBSD and
+`install/` dispatch to the OS-specific helpers. Linux, OpenBSD and
 FreeBSD use staged package lists; macOS uses the native `Brewfile`.
 
 ## Project Scope

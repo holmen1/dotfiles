@@ -19,7 +19,7 @@ Living index of TODOs found in code and documentation.
 
 ## Build / install scripts
 
-- [install/hosts/scripts/link_config.sh:12](install/hosts/scripts/link_config.sh#L12) — improve handling of multiple packages writing to `.scripts`.
+- [install/link_config.sh:12](install/link_config.sh#L12) — improve handling of multiple packages writing to `.scripts`.
 
 ## Neovim
 

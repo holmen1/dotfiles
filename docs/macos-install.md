@@ -51,7 +51,7 @@ remains manual.
 Link the Mac profile to install `~/.scripts/export-packages.sh`:
 
 ```sh
-./install/hosts/scripts/link_config.sh install/hosts/macOS/mac02.conf
+./install/link_config.sh install/hosts/macOS/mac02.conf
 ```
 
 The Mac host profile selects `brew`, so the shared exporter dispatches to the
@@ -65,7 +65,7 @@ Export replaces the tracked `Brewfile`; review its diff before committing.
 Install the Brewfile through the shared package installer:
 
 ```sh
-./install/hosts/scripts/install-packages.sh --post
+./install/install-packages.sh --post
 ```
 
 Homebrew uses one Brewfile, so `--pre` and `--foreign` do not apply.

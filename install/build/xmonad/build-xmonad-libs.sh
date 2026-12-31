@@ -3,15 +3,22 @@
 # Build/install xmonad + xmonad-contrib libraries using Cabal
 #
 # Prerequisites:
-#   - GHC + cabal-install, check that versions are tested
+#   - GHC + cabal-install
 #   - System C libraries: libX11, libXrandr, libXext, libXinerama, libXScrnSaver
 #     Artix/Arch: pacman -S libx11 libxrandr libxext libxinerama libxss
 #   - autoconf (for the X11 Haskell package)
 
 set -e
 
-. "$HOME/repos/dotfiles/install/build/xmonad/versions.sh"
-check_ghc_version
+XMONAD_VER="0.18.1"
+XMONAD_CONTRIB_VER="0.18.2"
+
+if command -v ghc >/dev/null 2>&1; then
+    echo "Using $(ghc --version)"
+else
+    echo "Error: no ghc found on PATH"
+    exit 1
+fi
 
 if command -v cabal >/dev/null 2>&1; then
     echo "and cabal-install version $(cabal --numeric-version)"
@@ -25,13 +32,12 @@ echo "=== Updating Cabal package index ==="
 cabal update
 
 echo ""
-echo "=== Installing libraries into ~/.cabal/store ==="
+echo "=== Installing libraries into ~/.local/state/cabal/store ==="
 # base ships as a boot/wired-in package with GHC itself
 # no need separate install, and doing so can conflict with the compiler's install
 cabal install \
     --force-reinstalls \
     --lib \
-    --with-compiler="$GHC_PATH" \
     xmonad-"${XMONAD_VER}" \
     xmonad-contrib-"${XMONAD_CONTRIB_VER}"
 

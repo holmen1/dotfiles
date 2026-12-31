@@ -210,12 +210,12 @@ Also see the [X11 guide](x11.md).
 Check the host profile and GitHub SSH access:
 ```sh
 cd ~/repos/dotfiles
-./install/hosts/scripts/sanity-pre-check.sh
+./install/sanity-pre-check.sh
 ```
 
 Install the host's package pre-list:
 ```sh
-./install/hosts/scripts/install-packages.sh --pre
+./install/install-packages.sh --pre
 ```
 
 Build and install `st`:
@@ -234,7 +234,7 @@ Install GHC (use the profile's `ghc_version`), then build and install XMonad.
 
 Run `startx`, then from `st` link dotfiles, build and install wm etc:
 ```sh
-./install/hosts/scripts/configure-build-install-link.sh
+./install/configure-build-install-link.sh
 ```
 
 ## Package management

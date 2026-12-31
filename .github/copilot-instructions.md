@@ -16,9 +16,9 @@ Artix, OpenBSD and FreeBSD are set up with manual steps using the sub-scripts; m
 
 ### Host setup
 
-- **Artix, OpenBSD and FreeBSD:** Follow the OS guide (`docs/artix-post-install.md`, `docs/openbsd-install.md`, `docs/freebsd-install.md`): `sanity-pre-check.sh` (host profile and GitHub SSH key), `install-packages.sh`, component builds, `link_config.sh`, `link-system-commands.sh`, then `sanity-check.sh`. The sub-scripts live in `install/hosts/scripts/`.
-- `./install/hosts/scripts/configure-build-install-link.sh` optionally runs the later steps with prompts.
-- **macOS packages:** Use `./install/hosts/scripts/install-packages.sh --post`; it dispatches to Homebrew's `Brewfile`. After linking the Mac profile, export with `~/.scripts/export-packages.sh`. The rest of Mac setup remains manual.
+- **Artix, OpenBSD and FreeBSD:** Follow the OS guide (`docs/artix-post-install.md`, `docs/openbsd-install.md`, `docs/freebsd-install.md`): `sanity-pre-check.sh` (host profile and GitHub SSH key), `install-packages.sh`, component builds, `link_config.sh`, `link-system-commands.sh`, then `sanity-check.sh`. The sub-scripts live in `install/`.
+- `./install/configure-build-install-link.sh` optionally runs the later steps with prompts.
+- **macOS packages:** Use `./install/install-packages.sh --post`; it dispatches to Homebrew's `Brewfile`. After linking the Mac profile, export with `~/.scripts/export-packages.sh`. The rest of Mac setup remains manual.
 
 ### Component builds
 
@@ -36,7 +36,7 @@ Artix, OpenBSD and FreeBSD are set up with manual steps using the sub-scripts; m
 
 ## Test and verification commands
 
-- **General sanity check:** `./install/hosts/scripts/sanity-check.sh`
+- **General sanity check:** `./install/sanity-check.sh`
 - **XLibre smoke test:** `./install/build/xlibre/test.sh`
 - **XMonad build chain:** `build-xmonad-libs.sh` (deps), then `build-xmonad.sh` (binary), then `install-xmonad.sh` (deploy) — all three are required; `xmonad --recompile && xmonad --restart` alone does **not** deploy a new binary on this machine (see Architecture below).
 
@@ -44,7 +44,7 @@ Artix, OpenBSD and FreeBSD are set up with manual steps using the sub-scripts; m
 
 - **Reproducible multi-OS setup:** Artix, OpenBSD and FreeBSD share the host scripts; macOS is handled separately.
 - **Hostname-based profiles:** `install/hosts/<OS>/<hostname>.conf` defines host settings, package manager, Stow packages and components. Linux profiles additionally identify the distribution. Linux, OpenBSD and FreeBSD package lists are separate `.list` files; macOS uses a Homebrew `Brewfile`.
-- **Central link configuration:** The host profile's `packages` variable selects stow packages from `config/`. The linker (`install/hosts/scripts/link_config.sh`) backs up conflicting real files as `*.bak`.
+- **Central link configuration:** The host profile's `packages` variable selects stow packages from `config/`. The linker (`install/link_config.sh`) backs up conflicting real files as `*.bak`.
 - **Standalone build factories:** Source-built components in `install/build/` are self-contained. XMonad binaries are staged to `install/build/xmonad/bin/`, then installed to `/opt/xmonad/` and symlinked at `/usr/local/bin/xmonad`. GHC is installed directly to `/usr/local`.
 - **XMonad build chain:** `build-xmonad-libs.sh` uses Cabal only to install pinned `xmonad`/`xmonad-contrib` libraries into the shared Cabal store (rerun only when bumping versions). `build-xmonad.sh` then compiles/links `xmonad.hs` directly with plain GHC — no per-project cabal file. Details: `install/build/xmonad/README.md`; history: `install/build/xmonad/LESSONS_LEARNED.md`.
 - **`xmonad --recompile` is hijacked, and `--recompile && --restart` never deploys:** `config/xmonad/.config/xmonad/build` symlinks to the build script, which writes a fresh `-rc-<timestamp>` binary under `install/build/xmonad/bin/`, never to XMonad's cache path. `--restart` only re-execs `/usr/local/bin/xmonad`, so `install-xmonad.sh` must be run manually to promote a build. See `install/build/xmonad/LESSONS_LEARNED.md`.
@@ -69,7 +69,7 @@ Artix, OpenBSD and FreeBSD are set up with manual steps using the sub-scripts; m
 ### Adding a new distro or computer profile
 
 1. Copy an existing `install/hosts/<OS>/<hostname>.conf` and set the host identity, components and stow packages. Create the host's separate pre, post and foreign package lists under `install/hosts/<OS>/packages/`.
-2. Follow the manual setup steps in the OS guide on the host, ending with `install/hosts/scripts/sanity-check.sh`. A new OS or Linux distribution also requires explicit support in the general scripts.
+2. Follow the manual setup steps in the OS guide on the host, ending with `install/sanity-check.sh`. A new OS or Linux distribution also requires explicit support in the general scripts.
 
 ### Modifying or adding a dotfile
 
@@ -77,7 +77,7 @@ Artix, OpenBSD and FreeBSD are set up with manual steps using the sub-scripts; m
 2. Ensure the directory is listed in the appropriate host profile for systems that should use it.
 3. If the change is tool-specific, edit only that stow package.
 4. If distro-specific, create or modify the distro-specific package (e.g., `config/artixinstall/` vs `config/bsdinstall/`).
-5. Re-link if the repo is already installed: `bash install/hosts/scripts/link_config.sh <profile_links_config>`.
+5. Re-link if the repo is already installed: `bash install/link_config.sh <profile_links_config>`.
 
 ### Documentation
 

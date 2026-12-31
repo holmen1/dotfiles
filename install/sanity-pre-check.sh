@@ -2,7 +2,7 @@
 
 set -e
 
-. "$HOME/repos/dotfiles/install/hosts/scripts/host-profile.sh"
+. "$HOME/repos/dotfiles/install/host-profile.sh"
 SSH_DIR=$HOME/.ssh
 PRIVATE_KEY=$SSH_DIR/id_ed25519
 PUBLIC_KEY=$PRIVATE_KEY.pub
@@ -25,11 +25,6 @@ load_host_profile
 if [ -z "${terminal-}" ] || [ -z "${window_manager-}" ] || [ -z "${xkb_layout-}" ] ||
    [ -z "${packages-}" ]; then
     fail "invalid host configuration '$HOST_CONFIG'"
-fi
-if [ "$window_manager" = xmonad ] &&
-   { [ -z "${ghc_version-}" ] || [ -z "${xmonad_version-}" ] ||
-     [ -z "${xmonad_contrib_version-}" ]; }; then
-    fail "XMonad versions missing from '$HOST_CONFIG'"
 fi
 echo "[ok] Host profile $HOST_CONFIG"
 
