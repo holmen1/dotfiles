@@ -2,7 +2,9 @@
 
 set -e
 
-. "$HOME/repos/dotfiles/install/host-profile.sh"
+HOST_PROFILE=$HOME/repos/dotfiles/install/host-profile.sh
+HOST_CONFIG=$("$HOST_PROFILE" config)
+OS=$(uname -s)
 SSH_DIR=$HOME/.ssh
 PRIVATE_KEY=$SSH_DIR/id_ed25519
 PUBLIC_KEY=$PRIVATE_KEY.pub
@@ -20,8 +22,7 @@ file_mode() {
     esac
 }
 
-select_host || fail "setup is not supported on this OS or distribution"
-load_host_profile
+. "$HOST_CONFIG"
 if [ -z "${terminal-}" ] || [ -z "${window_manager-}" ] || [ -z "${xkb_layout-}" ] ||
    [ -z "${packages-}" ]; then
     fail "invalid host configuration '$HOST_CONFIG'"
