@@ -8,5 +8,5 @@ OUTPUT_DIR=$1
 HOSTNAME=$2
 
 pacman -Qqen > "${OUTPUT_DIR}/${HOSTNAME}-post.list"
-pacman -Qqem > "${OUTPUT_DIR}/${HOSTNAME}-foreign.list"
+#pacman -Qqem > "${OUTPUT_DIR}/${HOSTNAME}-foreign.list"
 
