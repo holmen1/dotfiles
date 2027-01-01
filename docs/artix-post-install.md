@@ -273,7 +273,7 @@ Per-host package lists are stored in
 
 Synchronize repository databases and update packages 
 ```sh
-pacman -Syu string1 string2
+pacman -Syu
 ```
 
 Search package databases
