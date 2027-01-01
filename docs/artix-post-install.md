@@ -14,7 +14,7 @@ exit
 umount -R /mnt
 reboot
 ```
-See [recover root](artix-install.md#recover-the-luks-+-lvm-root) when LUKS + LVM
+See [recover root](artix-install.md#recover-the-luks-lvm-root) when LUKS + LVM
 
 ## Post-installation
 

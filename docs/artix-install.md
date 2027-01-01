@@ -332,7 +332,7 @@ Remove the ISO/USB when the machine powers off.
 
 ## Troubleshooting
 
-### Recover the LUKS + LVM root
+### Recover the LUKS LVM root
 
 Boot from the Artix ISO and identify the encrypted partition with `lsblk -f`  
 Unlock it and activate the LVM volume group:
