@@ -51,9 +51,7 @@ need_command() {
 }
 
 need_link() {
-    if [ ! -L "$1" ] || [ ! -e "$1" ]; then
-        bad "$1 is not a valid symlink"
-    fi
+    [ -L "$1" ] && [ -e "$1" ] || bad "$1 is not a valid symlink"
 }
 
 need_file() {
@@ -80,7 +78,8 @@ file_mode() {
     esac
 }
 
-printf 'Sanity check: %s (%s)\n' $(hostname -s) $(uname -s)
+OS=$(uname -s)
+printf 'Sanity check: %s (%s)\n' $(hostname -s) $OS
 
 # Host profile
 if [ -z "${terminal-}" ] || [ -z "${window_manager-}" ] || [ -z "${xkb_layout-}" ] ||
@@ -97,9 +96,11 @@ need_command startx
 need_command Xorg
 need_link "$HOME/.xinitrc"
 report "startx Xorg .xinitrc"
-need_command xbindkeys
-need_link "$HOME/.xbindkeysrc"
-report "xbindkeys"
+[ $OS = OpenBSD ] || {
+    need_command xbindkeys
+    need_link "$HOME/.xbindkeysrc"
+    report "xbindkeys"
+}
 check_command dmenu-menu
 
 # Services named in the host profile
@@ -145,10 +146,9 @@ fi
 
 # Git and SSH
 need_command git
-if ! git config --global user.name >/dev/null 2>&1 ||
-    ! git config --global user.email >/dev/null 2>&1; then
+git config --global user.name >/dev/null 2>&1 &&
+    git config --global user.email >/dev/null 2>&1 ||
     soft "identity not configured"
-fi
 report "git"
 
 [ -d "$SSH_DIR" ] || bad "$SSH_DIR not found"
