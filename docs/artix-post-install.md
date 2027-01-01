@@ -223,7 +223,7 @@ Also see the [X11 guide](x11.md).
 Check the host profile and GitHub SSH access:
 ```sh
 cd ~/repos/dotfiles
-./install/sanity-pre-check.sh
+./install/sanity-check.sh
 ```
 
 Install the host's package pre-list:

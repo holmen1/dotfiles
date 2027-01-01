@@ -3,12 +3,12 @@
 DOTFILES_DIR=$HOME/repos/dotfiles
 HOST_PROFILE=$DOTFILES_DIR/install/host-profile.sh
 HOST_CONFIG=$("$HOST_PROFILE" config)
-. "$HOST_CONFIG"
-if [ -z "${terminal-}" ] || [ -z "${window_manager-}" ] || [ -z "${xkb_layout-}" ] ||
-   [ -z "${packages-}" ]; then
-    echo "Error: invalid host configuration '$HOST_CONFIG'" >&2
-    exit 1
+if [ -r "$HOST_CONFIG" ]; then
+    . "$HOST_CONFIG"
 fi
+SSH_DIR=$HOME/.ssh
+PRIVATE_KEY=$SSH_DIR/id_ed25519
+PUBLIC_KEY=$PRIVATE_KEY.pub
 
 passed=0
 failed=0
@@ -49,45 +49,44 @@ check_link() {
     fi
 }
 
+file_mode() {
+    case "$(uname -s)" in
+        OpenBSD|FreeBSD|Darwin) stat -f '%Lp' "$1" ;;
+        Linux) stat -c '%a' "$1" ;;
+        *) return 1 ;;
+    esac
+}
+
 printf 'Sanity check: %s (%s)\n' "$HOSTNAME" "$OS"
-check_command "$terminal"
-check_command "$window_manager"
 
-if linked common; then
-    check_link "$HOME/.xinitrc"
-    check_command git
-    check_command ssh
-    check_command dmenu-menu
-    if git config --global user.name >/dev/null 2>&1 &&
-       git config --global user.email >/dev/null 2>&1; then
-        ok "Git identity configured"
+# Host profile
+if [ -z "${terminal-}" ] || [ -z "${window_manager-}" ] || [ -z "${xkb_layout-}" ] ||
+   [ -z "${packages-}" ]; then
+    fail "invalid host configuration '$HOST_CONFIG'"
+else
+    ok "$HOST_CONFIG"
+fi
+[ -n "$terminal" ] && check_command "$terminal"
+[ -n "$window_manager" ] && check_command "$window_manager"
+
+# X session
+check_command startx
+check_command Xorg
+check_link "$HOME/.xinitrc"
+check_command xbindkeys
+check_link "$HOME/.xbindkeysrc"
+check_command dmenu-menu
+
+# Services named in the host profile
+for service in ${services-}; do
+    if rc-service "$service" status >/dev/null 2>&1; then
+        ok "$service running"
     else
-        warn "Git identity not configured"
+        warn "$service not running"
     fi
-    if [ -f "$HOME/.ssh/id_ed25519" ] && [ -f "$HOME/.ssh/id_ed25519.pub" ]; then
-        ok "SSH key exists"
-    else
-        warn "SSH key not found"
-    fi
-fi
+done
 
-if linked bsdinstall || linked artixinstall || linked articmacinstall; then
-    check_command startx
-    check_command xbindkeys
-    check_link "$HOME/.xbindkeysrc"
-fi
-
-if linked artixinstall || linked articmacinstall; then
-    check_command Xorg
-    for service in iwd dbus elogind; do
-        if rc-service "$service" status >/dev/null 2>&1; then
-            ok "$service running"
-        else
-            warn "$service not running"
-        fi
-    done
-fi
-
+# Stow packages selected by the host profile
 if linked xmonad; then
     check_file "$HOME/.config/xmonad/xmonad.hs"
 fi
@@ -114,6 +113,59 @@ fi
 if linked lf; then
     check_command lf
     check_file "$HOME/.config/lf/lfrc"
+fi
+
+# Git and SSH
+check_command git
+if git config --global user.name >/dev/null 2>&1 &&
+    git config --global user.email >/dev/null 2>&1; then
+    ok "Git identity configured"
+else
+    warn "Git identity not configured"
+fi
+
+if [ -d "$SSH_DIR" ]; then
+    ok "$SSH_DIR"
+else
+    fail "$SSH_DIR not found"
+fi
+check_file "$PRIVATE_KEY"
+check_file "$PUBLIC_KEY"
+
+if [ -d "$SSH_DIR" ]; then
+    ssh_dir_mode=$(file_mode "$SSH_DIR") || ssh_dir_mode=
+    ssh_dir_mode=${ssh_dir_mode#0}
+    if [ "$ssh_dir_mode" = 700 ]; then
+        ok "$SSH_DIR permissions"
+    else
+        fail "$SSH_DIR permissions are ${ssh_dir_mode:-unknown}; expected 700"
+    fi
+fi
+
+if [ -f "$PRIVATE_KEY" ]; then
+    key_mode=$(file_mode "$PRIVATE_KEY") || key_mode=
+    key_mode=${key_mode#0}
+    case "$key_mode" in
+        400|600) ok "$PRIVATE_KEY permissions" ;;
+        *) fail "$PRIVATE_KEY permissions are ${key_mode:-unknown}; expected 400 or 600" ;;
+    esac
+fi
+
+check_command ssh
+if command -v ssh >/dev/null 2>&1 && [ -f "$PRIVATE_KEY" ]; then
+    github_response=$(ssh -T -o BatchMode=yes -o ConnectTimeout=10 \
+        -o IdentitiesOnly=yes -i "$PRIVATE_KEY" git@github.com 2>&1) || true
+    case "$github_response" in
+        *"successfully authenticated"*)
+            ok "SSH key is recognized by GitHub"
+            ;;
+        *)
+            detail=$(printf '%s\n' "$github_response" | head -n 1)
+            fail "GitHub did not authenticate $PRIVATE_KEY${detail:+: $detail}"
+            ;;
+    esac
+else
+    fail "GitHub did not authenticate $PRIVATE_KEY"
 fi
 
 printf '\nPassed: %s  Failed: %s  Warnings: %s\n' "$passed" "$failed" "$warnings"

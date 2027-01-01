@@ -16,7 +16,7 @@ Artix, OpenBSD and FreeBSD are set up with manual steps using the sub-scripts; m
 
 ### Host setup
 
-- **Artix, OpenBSD and FreeBSD:** Follow the OS guide (`docs/artix-post-install.md`, `docs/openbsd-install.md`, `docs/freebsd-install.md`): `sanity-pre-check.sh` (host profile and GitHub SSH key), `install-packages.sh`, component builds, `link_config.sh`, `link-system-commands.sh`, then `sanity-check.sh`. The sub-scripts live in `install/`.
+- **Artix, OpenBSD and FreeBSD:** Follow the OS guide (`docs/artix-post-install.md`, `docs/openbsd-install.md`, `docs/freebsd-install.md`): `sanity-check.sh` (host profile and GitHub SSH key), `install-packages.sh`, component builds, `link_config.sh`, `link-system-commands.sh`, then `sanity-check.sh` again. The sub-scripts live in `install/`.
 - `./install/configure-build-install-link.sh` optionally runs the later steps with prompts.
 - **macOS packages:** Use `./install/install-packages.sh --post`; it dispatches to Homebrew's `Brewfile`. Export with `./install/export-packages.sh`. The rest of Mac setup remains manual.
 

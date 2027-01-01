@@ -167,7 +167,7 @@ cd ~/repos/dotfiles
 
 Check the host profile and GitHub SSH access:
 ```sh
-./install/sanity-pre-check.sh
+./install/sanity-check.sh
 ```
 
 Install the host's package list:
