@@ -13,6 +13,8 @@ PUBLIC_KEY=$PRIVATE_KEY.pub
 passed=0
 failed=0
 warnings=0
+fails=
+warns=
 
 ok()   { printf '[ok] %s\n' "$1"; passed=$((passed + 1)); }
 fail() { printf '[FAIL] %s\n' "$1"; failed=$((failed + 1)); }
@@ -41,12 +43,33 @@ check_file() {
     fi
 }
 
-check_link() {
-    if [ -L "$1" ] && [ -e "$1" ]; then
-        ok "$1"
-    else
-        fail "$1 is not a valid symlink"
+bad() { fails="${fails:+$fails; }$1"; }
+soft() { warns="${warns:+$warns; }$1"; }
+
+need_command() {
+    command -v "$1" >/dev/null 2>&1 || bad "$1 not found"
+}
+
+need_link() {
+    if [ ! -L "$1" ] || [ ! -e "$1" ]; then
+        bad "$1 is not a valid symlink"
     fi
+}
+
+need_file() {
+    [ -f "$1" ] || bad "$1 not found"
+}
+
+report() {
+    if [ -n "$fails" ]; then
+        fail "$1: $fails"
+    elif [ -n "$warns" ]; then
+        warn "$1: $warns"
+    else
+        ok "$1"
+    fi
+    fails=
+    warns=
 }
 
 file_mode() {
@@ -70,11 +93,13 @@ fi
 [ -n "$window_manager" ] && check_command "$window_manager"
 
 # X session
-check_command startx
-check_command Xorg
-check_link "$HOME/.xinitrc"
-check_command xbindkeys
-check_link "$HOME/.xbindkeysrc"
+need_command startx
+need_command Xorg
+need_link "$HOME/.xinitrc"
+report "startx Xorg .xinitrc"
+need_command xbindkeys
+need_link "$HOME/.xbindkeysrc"
+report "xbindkeys"
 check_command dmenu-menu
 
 # Services named in the host profile
@@ -92,13 +117,15 @@ if linked xmonad; then
 fi
 
 if linked bash; then
-    check_command bash
-    check_link "$HOME/.bashrc"
+    need_command bash
+    need_link "$HOME/.bashrc"
+    report "bash"
 fi
 
 if linked nvim; then
-    check_command nvim
-    check_file "$HOME/.config/nvim/init.lua"
+    need_command nvim
+    need_file "$HOME/.config/nvim/init.lua"
+    report "nvim"
 fi
 
 if linked xkb; then
@@ -111,34 +138,28 @@ if linked xkb; then
 fi
 
 if linked lf; then
-    check_command lf
-    check_file "$HOME/.config/lf/lfrc"
+    need_command lf
+    need_file "$HOME/.config/lf/lfrc"
+    report "lf"
 fi
 
 # Git and SSH
-check_command git
-if git config --global user.name >/dev/null 2>&1 &&
-    git config --global user.email >/dev/null 2>&1; then
-    ok "Git identity configured"
-else
-    warn "Git identity not configured"
+need_command git
+if ! git config --global user.name >/dev/null 2>&1 ||
+    ! git config --global user.email >/dev/null 2>&1; then
+    soft "identity not configured"
 fi
+report "git"
 
-if [ -d "$SSH_DIR" ]; then
-    ok "$SSH_DIR"
-else
-    fail "$SSH_DIR not found"
-fi
-check_file "$PRIVATE_KEY"
-check_file "$PUBLIC_KEY"
+[ -d "$SSH_DIR" ] || bad "$SSH_DIR not found"
+need_file "$PRIVATE_KEY"
+need_file "$PUBLIC_KEY"
 
 if [ -d "$SSH_DIR" ]; then
     ssh_dir_mode=$(file_mode "$SSH_DIR") || ssh_dir_mode=
     ssh_dir_mode=${ssh_dir_mode#0}
-    if [ "$ssh_dir_mode" = 700 ]; then
-        ok "$SSH_DIR permissions"
-    else
-        fail "$SSH_DIR permissions are ${ssh_dir_mode:-unknown}; expected 700"
+    if [ "$ssh_dir_mode" != 700 ]; then
+        bad "$SSH_DIR permissions are ${ssh_dir_mode:-unknown}; expected 700"
     fi
 fi
 
@@ -146,27 +167,26 @@ if [ -f "$PRIVATE_KEY" ]; then
     key_mode=$(file_mode "$PRIVATE_KEY") || key_mode=
     key_mode=${key_mode#0}
     case "$key_mode" in
-        400|600) ok "$PRIVATE_KEY permissions" ;;
-        *) fail "$PRIVATE_KEY permissions are ${key_mode:-unknown}; expected 400 or 600" ;;
+        400|600) ;;
+        *) bad "$PRIVATE_KEY permissions are ${key_mode:-unknown}; expected 400 or 600" ;;
     esac
 fi
 
-check_command ssh
+need_command ssh
 if command -v ssh >/dev/null 2>&1 && [ -f "$PRIVATE_KEY" ]; then
     github_response=$(ssh -T -o BatchMode=yes -o ConnectTimeout=10 \
         -o IdentitiesOnly=yes -i "$PRIVATE_KEY" git@github.com 2>&1) || true
     case "$github_response" in
-        *"successfully authenticated"*)
-            ok "SSH key is recognized by GitHub"
-            ;;
+        *"successfully authenticated"*) ;;
         *)
             detail=$(printf '%s\n' "$github_response" | head -n 1)
-            fail "GitHub did not authenticate $PRIVATE_KEY${detail:+: $detail}"
+            bad "GitHub did not authenticate $PRIVATE_KEY${detail:+: $detail}"
             ;;
     esac
 else
-    fail "GitHub did not authenticate $PRIVATE_KEY"
+    bad "GitHub did not authenticate $PRIVATE_KEY"
 fi
+report "ssh"
 
 printf '\nPassed: %s  Failed: %s  Warnings: %s\n' "$passed" "$failed" "$warnings"
 [ "$failed" -eq 0 ]
