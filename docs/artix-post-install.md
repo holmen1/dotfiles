@@ -3,6 +3,19 @@
 Post-install setup, Artix-specific notes, and package-management reference for
 the [base installation guide](artix-install.md).
 
+### ISO rescue path (if the boot path fails)
+
+Boot from Artix ISO and identify partition `lsblk -f`  
+```sh
+mount /dev/nvme0n1p2 /mnt
+artix-chroot /mnt /bin/bash
+# repair stuff...
+exit
+umount -R /mnt
+reboot
+```
+See [recover root](artix-install.md#recover-the-luks-+-lvm-root) when LUKS + LVM
+
 ## Post-installation
 
 ### Sudo without password
@@ -241,7 +254,6 @@ Run `startx`, then from `st` link dotfiles, build and install wm etc:
 
 Artix has its own set of official repositories which must take precedence over any other 3rd party ones
 
-See the [x1 host profile](../install/hosts/Linux/x1.conf) for an example.
 
 All Arch repositories are disabled by default.
 To enable them install artix-archlinux-support from the galaxy repository,
@@ -254,93 +266,46 @@ Include = /etc/pacman.d/mirrorlist-arch
 ### Package lists
 
 Per-host package lists are stored in
-[`install/hosts/Linux/packages/`](../install/hosts/Linux/packages/), separate
-from the [host profiles](../install/hosts/Linux/).
+[`install/hosts/Linux/packages/`](../install/hosts/Linux/packages/)
 
-### Export installed packages
 
+### Pacman
+
+Synchronize repository databases and update packages 
 ```sh
-~/repos/dotfiles/install/export-packages.sh
+pacman -Syu string1 string2
 ```
 
-## Artix-specific notes
-
-### Artix vs Arch tooling
-
-- No guided installer (no `archinstall` equivalent) — manual `basestrap`.
-- `basestrap` instead of `pacstrap`, `fstabgen` instead of `genfstab`,
-  `artix-chroot` instead of `arch-chroot`.
-- Set hostname in **both** `/etc/hostname` and `/etc/conf.d/hostname`
-  (OpenRC needs the latter).
-- Init is OpenRC — replace systemd service packages with `-openrc` variants
-
-### ISO rescue path (if the boot path fails)
-
-Boot from the Artix ISO, then:
-
-```sh
-cryptsetup open /dev/nvme0n1p2 cryptlvm
-vgchange -ay lvmSystem
-mount /dev/lvmSystem/volRoot /mnt
-mount /dev/nvme0n1p1 /mnt/boot
-fstabgen -U /mnt > /mnt/etc/fstab
-artix-chroot /mnt /bin/bash
-mkinitcpio -p linux-hardened
-grub-install --target=x86_64-efi --efi-directory=/boot --bootloader-id=grub
-grub-mkconfig -o /boot/grub/grub.cfg
-exit
-umount -R /mnt
-reboot
-```
-
-Adjust device names to the actual layout (`cryptsetup luksOpen` on newer
-versions).
-
-### Package strategy
-
-- Start with just enough to get an X server running (`xorg-server`,
-  `xorg-xinit`, and `xterm` for `besk`).
-- Verify `startx` launches xterm before installing the full per-host
-  post-package list (e.g. `install/hosts/Linux/packages/gadsden-post.list`).
-- XLibre-specific issues:
-  [install/build/xlibre/README.md](../install/build/xlibre/README.md).
-
-### Package queries
-
-Search the synchronized package databases:
-
+Search package databases
 ```sh
 pacman -Ss string1 string2
 ```
 
-List explicitly installed packages that are not dependencies:
+Install packages, including dependencies
+```sh
+pacman -S package1 package2
+```
 
+Remove package and dependencies not required by other installed packages
+```sh
+sudo pacman -R[n]s package_name
+```
+`-n` (`--nosave`) avoid saving changed configuration (`.pacsave`) files
+
+List explicitly installed packages that are not dependencies:
 ```sh
 pacman -Qet
 ```
 
 View a package's dependency tree:
-
 ```sh
 pactree package_name
 ```
 
 List packages from a repository with `paclist`:
-
 ```sh
 paclist extra
 ```
-
-### Remove packages
-
-Remove a package and dependencies not required by other installed packages:
-
-```sh
-sudo pacman -Rs package_name
-```
-
-Add `-n` (`--nosave`) to avoid saving changed configuration files as
-`.pacsave` files.
 
 ### Downgrade packages
 

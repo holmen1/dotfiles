@@ -7,6 +7,12 @@ Printable step-by-step checklist: [Artix checklist](checklists/artix-checklist.m
 Alternative simple setup without LVM or swap,
 [Unencrypted installation](#simple-unencrypted-installation-without-lvm-or-swap).
 
+### Artix vs Arch tooling
+
+- `basestrap` instead of `pacstrap`, `fstabgen` instead of `genfstab`,
+  `artix-chroot` instead of `arch-chroot`.
+- OpenRC replace systemd
+
 ## Pre-installation
 
 Boot latest ISO (OpenRC variant)
