@@ -80,7 +80,7 @@ file_mode() {
     esac
 }
 
-printf 'Sanity check: %s (%s)\n' "$HOSTNAME" "$OS"
+printf 'Sanity check: %s (%s)\n' $(hostname -s) $(uname -s)
 
 # Host profile
 if [ -z "${terminal-}" ] || [ -z "${window_manager-}" ] || [ -z "${xkb_layout-}" ] ||

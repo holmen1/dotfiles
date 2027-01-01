@@ -65,6 +65,35 @@ NB: Not everything in `config/` is stowed; some files are used directly.
 
 ```sh
 ~/repos/dotfiles/install/configure-build-install-link.sh
+
+dotfiles $ ./install/configure-build-install-link.sh
+/home/holmen1/repos/dotfiles/install/hosts/Linux/besk.conf
+Install package list? [y/N]
+Install foreign packages? [y/N]
+Link dotfiles? [y/N]
+Build xmonad? [y/N]
+Install xmonad? [y/N]
+Build xkb keymap? [y/N]
+Link menu and xkbtoggle? [y/N]
+Enable services? [y/N]
+Run tests? [Y/n]
+Sanity check: besk (Linux)
+[ok] /home/holmen1/repos/dotfiles/install/hosts/Linux/besk.conf
+[ok] st
+[ok] xmonad
+[ok] startx Xorg .xinitrc
+[ok] xbindkeys
+[ok] dmenu-menu
+[ok] iwd running
+[ok] dbus running
+[ok] elogind running
+[ok] bash
+[ok] nvim
+[ok] lf
+[ok] git
+[ok] ssh
+
+Passed: 14  Failed: 0  Warnings: 0
 ```
 
 Failed steps warn and leave later prompts available; the script exits nonzero
