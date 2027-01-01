@@ -1,7 +1,0 @@
-sysutils/fastfetch
-devel/gmake
-graphics/drm-kmod
-sysutils/tree
-editors/vim
-x11/xorg
-x11-drivers/xlibre-xf86-video-intel

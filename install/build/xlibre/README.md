@@ -4,15 +4,6 @@ Shared build conventions: [docs/build.md](../../../docs/build.md)
 
 ## Build and installation Procedure
 
-### Artix
-
-XLibre is available as a binary in the Artix **world** repo — use `pacman`, not AUR/yay:
-```
-sudo pacman -S xlibre-xserver xlibre-input-libinput
-```
-- check there are no more xorg packages that need to be replaced:
-   pacman -Q | grep 'xorg-server\|xf86-'
-
 ### FreeBSD
 ```
 sudo pkg install xlibre [xlibre-xf86-video-intel]
@@ -63,19 +54,6 @@ rm -f /tmp/.X*-lock /tmp/.X11-unix/X*
 - `sx` — not in Artix repos
 - Multiple stale X lock/socket removals — symptom of repeated failed startx attempts, not a cause
 
-**Status: UNSOLVED (paused)**
-
-Core symptom: cursor does NOT move despite all input devices registered in XINPUT with `paused 0` (active). X log is clean. Video, fonts, input enumeration all correct. Mouse/keyboard unresponsive in X.
-
-**Most likely remaining cause:**
-`startx` from a TTY shell on Artix OpenRC + elogind does not properly transfer device seat ownership. Elogind shows it handed fds to X (`paused 0`), but events never flow. This is a known OpenRC + elogind + startx interaction issue.
-
-**Leads to investigate next session:**
-1. Does bare `X :1 vt2 -keeptty` (not startx) give a movable cursor?
-2. Install xmonad and run full WM — does input work there?
-3. Check `loginctl show-session self` before vs after startx — does `Active` stay `yes`?
-4. Try `ly` or `emptty` display manager as the proper fix for elogind session activation
-
 ---
 
 ###  First startx run fail (FreeBSD) 2026-8 
@@ -90,8 +68,6 @@ Installed: drm-kmod and xlibre-xf86-video-intel
 [10-device.conf](10-device.conf)
 
 If `/etc/X11` is empty, that is fine on FreeBSD. XLibre still reads system snippets from `/usr/local/share/X11/xorg.conf.d/` and local overrides from `/usr/local/etc/X11/xorg.conf.d/`. If there are any `.conf` files under `/usr/local/share/X11/xorg.conf.d/` that mention GPU drivers, remove or rename the conflicting ones first; those are part of the active config search path and can override your intent.
-
-If you found NVIDIA snippets there but the logs never mention `nvidia`, they are probably not in play for this machine. The current logs only show Intel/modesetting/scfb/vesa, so those NVIDIA files are likely harmless leftovers rather than the cause.
 
 
 fastfetch:
