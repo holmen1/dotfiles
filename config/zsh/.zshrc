@@ -45,21 +45,13 @@ alias ls='ls -G'
 alias ll='ls -lah'
 alias v='nvim'
 
-# Git Aliases
+# Git aliases
+if [ -f "$HOME/.config/dotfiles-shell/git-aliases.sh" ]; then
+    . "$HOME/.config/dotfiles-shell/git-aliases.sh"
+fi
+# Preserve previous zsh behavior for aliases that differ; pending a shared choice.
 alias gs='git status'
-alias ga='git add'
-alias gaa='git add --all'
-alias gcm='git commit -m'
-alias gp='git push'
-alias gl='git log --oneline --graph --decorate'
-alias gco='git checkout'
-alias gcb='git checkout -b'
-alias gd='git diff'
-alias gds='git diff --staged'
-alias gpo='git pull origin'
-alias gcl='git clone'
 alias gsta='git stash'
-alias gstp='git stash pop'
 
 # Path settings
 export PATH="/opt/homebrew/bin:$PATH"

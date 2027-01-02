@@ -14,17 +14,16 @@ export COLOR_PATH='\[\e[38;5;180m\]'        # tan — readable, humble
 export COLOR_GIT='\[\e[38;5;137m\]'         # warm ochre — branch
 export COLOR_PROMPT='\[\e[38;5;179m\]'      # gold amber — $
 
-export LS_COLORS='di=38;5;179:ln=38;5;185:ex=38;5;173:fi=38;5;187:or=31;01:*.sh=38;5;173:*.hs=38;5;179:*.c=38;5;185:*.h=38;5;185'
-export GREP_COLORS='ms=38;5;214:fn=38;5;180:ln=38;5;137'
-
 ## Default (plain/unstyled) text tint via OSC 10
 # printf '\e]10;#d9b382\a'	# Amber-on-dark the standard on monochrome CRT terminals (DEC VT100/220, IBM 5151)
 printf '\e]10;#e8cfa8\a'	# softer
 # printf '\e]110;\a'		# To reset the default foreground back to st's config.h value:
 
-## Used in dmenu scripts
-export DMENU_COLORS="-nb #1c1c1c -nf #d9a441 -sb #d9a441 -sf #1c1c1c"
-export DMENU_HELP_COLORS="-nb #1c1c1c -nf #d9a441 -sb #1c1c1c -sf #d9a441"
+## Terminal colors and colors used in dmenu scripts
+if [ -f "$HOME/.config/dotfiles-shell/colors.sh" ]; then
+    # shellcheck disable=SC1091
+    . "$HOME/.config/dotfiles-shell/colors.sh"
+fi
 
 # Auto cd
 shopt -s autocd
@@ -91,27 +90,10 @@ alias s='sudo ' # Allow alias expansion after sudo
 alias pp='ping -c 4'
 alias tt='tree -aL 2'
 
-# BEGIN dmenu git
-# Git Aliases
-alias gs='git status --short'
-alias ga='git add'
-alias gaa='git add --all'
-alias gcm='git commit -m'
-alias gp='git push'
-alias gl='git log --oneline --graph --decorate'
-alias gco='git checkout'
-alias gcb='git checkout -b'
-alias gd='git diff'
-alias gds='git diff --staged'
-alias gpo='git pull origin'
-alias gpr='git pull --rebase' # When behind remote
-alias gr='git restore'
-alias gcl='git clone'
-alias gsta='git stash -u'
-alias gstp='git stash pop'
-gat() { git tag -a "$1" -m "$2" ; } # Annotated tag
-# Then: git push origin vX.X
-# END dmenu git
+if [ -f "$HOME/.config/dotfiles-shell/git-aliases.sh" ]; then
+    # shellcheck disable=SC1091
+    . "$HOME/.config/dotfiles-shell/git-aliases.sh"
+fi
 
 ### Prompt
 # source git-prompt if available (tries common locations)

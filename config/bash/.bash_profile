@@ -10,23 +10,8 @@ echo -n ""
 if [[ -z $DISPLAY ]] && { [[ $(tty) = /dev/tty1 ]] ||
 	                  [[ $(tty) = /dev/ttyv0 ]] ||
                           [[ $(tty) = /dev/ttyC0 ]]; }; then
-    clear
-    echo ""
-    fastfetch --logo "none"
-    echo ""
-
-    for i in {6..1}; do
-        # Force output flush and overwrite the same line
-        printf "\rStarting X in %s... Press Ctrl+C to abort" "$i"
-        sleep 1
-    done
-
-    # Clear the countdown line and show final message
-    printf "\rStarting X now...                          \n"
-    sleep 0.5
-    
-    # Clear terminal completely before starting X to prevent artifacts
-    clear
-    # XLibre on FreeBSD needs a kept tty so libseat stays active on first start.
-    exec startx -- -keeptty
+    if [ -f "$HOME/.config/dotfiles-shell/startx.sh" ]; then
+        # shellcheck disable=SC1091
+        . "$HOME/.config/dotfiles-shell/startx.sh"
+    fi
 fi

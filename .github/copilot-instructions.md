@@ -48,7 +48,7 @@ Artix, OpenBSD and FreeBSD are set up with manual steps using the sub-scripts; m
 - **Standalone build factories:** Source-built components in `install/build/` are self-contained. XMonad binaries are staged to `install/build/xmonad/bin/`, then installed to `/opt/xmonad/` and symlinked at `/usr/local/bin/xmonad`. GHC is installed directly to `/usr/local`.
 - **XMonad build chain:** `build-xmonad-libs.sh` uses Cabal only to install pinned `xmonad`/`xmonad-contrib` libraries into the shared Cabal store (rerun only when bumping versions). `build-xmonad.sh` then compiles/links `xmonad.hs` directly with plain GHC — no per-project cabal file. Details: `install/build/xmonad/README.md`; history: `install/build/xmonad/LESSONS_LEARNED.md`.
 - **XMonad deployment:** `build-xmonad.sh` writes a fresh binary under `install/build/xmonad/bin/`; run `install-xmonad.sh` to deploy it.
-- **Centralized color scheme:** `config/bash/.bashrc` is the single source of truth for terminal colors (`LS_COLORS`, `DMENU_*`, `OSC 10`); dmenu scripts and `lf` consume those exports. See `config/colors/README.md`.
+- **Centralized color scheme:** `config/common/.config/dotfiles-shell/colors.sh` holds colors shared by Bash and ksh; `config/bash/.bashrc` holds Bash-specific prompt colors and OSC 10; dmenu scripts and `lf` consume those exports. See `config/colors/README.md`.
 - **X11 session setup:** `config/x/.xinitrc` reads the active host profile for the window manager, terminal, and layout; `xkb-toggle` applies the custom keymap. All X11 session/TTY/debugging topics are collected in `docs/x11.md`.
 
 ## Conventions

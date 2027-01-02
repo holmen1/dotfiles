@@ -21,7 +21,7 @@ Notes shared by all schemes:
 - **dmenu** uses only two colors (background + accent), selection inverted —
   exactly as the current config.
 - **lf** inherits `LS_COLORS` from `.bashrc`. `LF_COLORS` and
-  `~/.config/lf/colors` override it, so leave both unset when `.bashrc` is
+  `~/.config/lf/colors` override it, so leave both unset when the shared color file is
   the source of truth.
 - **Prompt**: `user@host` cool gray, path tan, git branch warm, and a `$`
   terminator that turns **red on a non-zero exit status**.
@@ -30,14 +30,16 @@ Notes shared by all schemes:
 
 ## How to apply
 
-All color settings live in `config/bash/.bashrc` (linked as `~/.bashrc`).
-Paste the chosen scheme's bash block there, replacing the existing
-`COLOR_*`, `LS_COLORS`, `GREP_COLORS`, `OSC 10`, `DMENU_COLORS`,
-`DMENU_HELP_COLORS`, and `PS1` settings. dmenu consumes the exported
-`DMENU_*` values and lf consumes the exported `LS_COLORS` value.
-On OpenBSD, the ksh package sets the corresponding environment colors in
-`config/ksh/.profile` and its prompt and terminal tint in `config/ksh/.kshrc`;
-the Bash blocks below are not directly usable in ksh.
+The shared `LS_COLORS`, `GREP_COLORS`, `DMENU_COLORS`, and `DMENU_HELP_COLORS`
+settings live in `config/common/.config/dotfiles-shell/colors.sh`.
+Bash-specific color settings live in `config/bash/.bashrc` (linked as `~/.bashrc`).
+For the chosen scheme, copy `LS_COLORS`, `GREP_COLORS`, `DMENU_COLORS`, and
+`DMENU_HELP_COLORS` to the shared file, and the remaining `COLOR_*`, OSC 10,
+and `PS1` settings to `.bashrc`. dmenu consumes the exported `DMENU_*` values
+and lf consumes the exported `LS_COLORS` value.
+On OpenBSD, `config/ksh/.profile` sources the same shared colors and overrides
+`DMENU_HELP_COLORS`; its prompt and terminal tint are in `config/ksh/.kshrc`.
+The Bash blocks below are not directly usable in ksh.
 
 ### Prompt exit-status snippet (shared by all schemes)
 
@@ -174,6 +176,6 @@ for i in 179 173 185 187 130 174 137 73 67 109 251 103 108 166 124 132; do
 done
 ```
 
-Restart lf after changing `LS_COLORS` in `.bashrc`.
+Restart lf after changing `LS_COLORS` in the shared color file.
 `.bashrc` changes apply in new shells or after `source ~/.bashrc` (the
 `OSC 10/11` lines re-tint the running terminal immediately).

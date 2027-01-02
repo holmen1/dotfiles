@@ -69,6 +69,14 @@ setfont -R                                              # reset
 ```
 List installed terminfo: `toe [-a]`
 
+## Shared shell configuration
+
+The 'common' Stow package links shared shell files into ~/.config/dotfiles-shell/:
+
+- git-aliases.sh: Git aliases used by Bash, ksh, and zsh, and shown by dmenu's Git help.
+- colors.sh: terminal and dmenu colors shared by Bash and ksh.
+- startx.sh: countdown before Bash or ksh starts X; each login profile keeps its own startup conditions.
+
 ## Directory navigation
 
 ```sh
