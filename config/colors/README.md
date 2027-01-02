@@ -43,21 +43,23 @@ format from `master`.
 | git branch | 172 | deep orange |
 | prompt `$` / `%` after success | 214 | vivid amber |
 | prompt after failure; dirty marker | 167 | rust red |
-| ls directories | 130 | rust |
+| ls directories | 172 | deep orange |
 | ls executables / `*.sh` | 214 | yellow-amber |
 | archives | 94 | dim brown |
 | default text | `#e8cfa8` | OSC 10 |
 
-`LS_COLORS`: directories bold 130, symlinks 222, executables 214, archives
+`LS_COLORS`: directories bold 172, symlinks 222, executables 214, archives
 94, broken links 167, `*.sh` 214. Plain files have no `fi` entry and keep
 the default text tint.
 
 `GREP_COLORS`: match bold 214, filename 222, line number 94.
 
-BSD/macOS `ls -G` uses `CLICOLOR=1` and `LSCOLORS=Bxdxcxdxdxegedabagacad`
-(directories bold red, executables brown/yellow within the 8-color limit).
-The eleven pairs are directory, symlink, socket, pipe, executable, block,
-character, setuid, setgid, sticky other-writable directory, and
+macOS BSD `ls -G` cannot show 256 colors. Install GNU ls with
+`brew install coreutils`; Zsh then uses `gls --color=auto` when `gls` is
+present. The BSD fallback is `CLICOLOR=1` and
+`LSCOLORS=Dxdxcxdxdxegedabagacad` (directories bold yellow, executables
+yellow). The eleven pairs are directory, symlink, socket, pipe, executable,
+block, character, setuid, setgid, sticky other-writable directory, and
 other-writable directory.
 
 ## Shared role → color map
@@ -71,7 +73,7 @@ unused alternatives.
 | Background      | `#1c1c1c` / 234    | `#1c1c1c` / 234    | `#1c1c1c` / 234    |
 | Foreground      | `#e8cfa8`          | `#c6c6c6` / 251    | `#e8cfa8` / 187    |
 | Accent          | 214                | `#5f9ea0` / 73     | `#e0913a` / 173    |
-| Directory       | 130                | `#5f9ea0` / 73     | `#e0913a` / 173    |
+| Directory       | 172                | `#5f9ea0` / 73     | `#e0913a` / 173    |
 | Symlink (ln)    | 222                | `#87afaf` / 109    | `#d7b060` / 179    |
 | Executable (ex) | 214                | `#5f87af` / 67     | `#c0562e` / 166    |
 | Orphan (or)     | 167                | red `31;01`        | red `31;01`        |
@@ -109,12 +111,11 @@ export AMBER_DIR=222
 export AMBER_GIT=172
 export AMBER_OK=214
 export AMBER_ERR=167
-export AMBER_RUST=130
 
-export LS_COLORS='di=1;38;5;130:ln=38;5;222:ex=38;5;214:or=38;5;167:*.sh=38;5;214:*.tar=38;5;94:*.gz=38;5;94:*.tgz=38;5;94:*.xz=38;5;94:*.zst=38;5;94:*.bz2=38;5;94:*.zip=38;5;94:*.7z=38;5;94'
+export LS_COLORS='di=1;38;5;172:ln=38;5;222:ex=38;5;214:or=38;5;167:*.sh=38;5;214:*.tar=38;5;94:*.gz=38;5;94:*.tgz=38;5;94:*.xz=38;5;94:*.zst=38;5;94:*.bz2=38;5;94:*.zip=38;5;94:*.7z=38;5;94'
 export GREP_COLORS='ms=1;38;5;214:fn=38;5;222:ln=38;5;94'
 export CLICOLOR=1
-export LSCOLORS=Bxdxcxdxdxegedabagacad
+export LSCOLORS=Dxdxcxdxdxegedabagacad
 
 printf '\033]10;#e8cfa8\007'
 
@@ -179,7 +180,7 @@ export PS1="${COLOR_USER}\u@\h ${COLOR_PATH}\W${COLOR_GIT}\$(__git_ps1 ' (%s)')\
 ## Verifying colors
 
 ```sh
-for i in 94 222 172 214 167 130; do
+for i in 94 222 172 214 167; do
   printf '\e[38;5;%dm %3d ██\e[0m\n' "$i" "$i"
 done
 ```

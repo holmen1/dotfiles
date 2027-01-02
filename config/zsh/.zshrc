@@ -43,7 +43,7 @@ zstyle ':vcs_info:git:*' actionformats " %F{${AMBER_GIT}}(%b|%a%F{${AMBER_ERR}}%
 setopt PROMPT_SUBST  # Enable variable substitution in prompts
 
 ## Aliases
-alias ls='ls -G'
+command -v gls >/dev/null 2>&1 && alias ls='gls --color=auto' || alias ls='ls -G'
 alias ll='ls -lah'
 alias v='nvim'
 

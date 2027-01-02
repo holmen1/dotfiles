@@ -138,7 +138,7 @@ Preview 256-color values used by the palette
 ([colors README](../config/colors/README.md)):
 
 ```sh
-for i in 94 222 172 214 167 130; do printf '\e[38;5;%dm %3d ██\e[0m\n' "$i" "$i"; done
+for i in 94 222 172 214 167; do printf '\e[38;5;%dm %3d ██\e[0m\n' "$i" "$i"; done
 ```
 
 ## See also
