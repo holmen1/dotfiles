@@ -39,22 +39,26 @@ format from `master`.
 | Role | Code | Use |
 |------|------|-----|
 | user@host (Bash) | 94 | dim amber |
-| directory | 222 | pale bright amber |
+| prompt path | 222 | pale bright amber |
 | git branch | 172 | deep orange |
 | prompt `$` / `%` after success | 214 | vivid amber |
 | prompt after failure; dirty marker | 167 | rust red |
-| archives | 130 | dark amber |
+| ls directories | 130 | rust |
+| ls executables / `*.sh` | 214 | yellow-amber |
+| archives | 94 | dim brown |
 | default text | `#e8cfa8` | OSC 10 |
 
-`LS_COLORS`: directories bold 214, symlinks 222, executables 172, archives
-130, broken links 167, `*.sh` 172. Plain files have no `fi` entry and keep
+`LS_COLORS`: directories bold 130, symlinks 222, executables 214, archives
+94, broken links 167, `*.sh` 214. Plain files have no `fi` entry and keep
 the default text tint.
 
 `GREP_COLORS`: match bold 214, filename 222, line number 94.
 
-BSD/macOS `ls -G` uses `CLICOLOR=1` and `LSCOLORS=Dxdxcxdxdxegedabagacad`
-(directories bold yellow, links and executables brown/yellow within the
-8-color limit).
+BSD/macOS `ls -G` uses `CLICOLOR=1` and `LSCOLORS=Bxdxcxdxdxegedabagacad`
+(directories bold red, executables brown/yellow within the 8-color limit).
+The eleven pairs are directory, symlink, socket, pipe, executable, block,
+character, setuid, setgid, sticky other-writable directory, and
+other-writable directory.
 
 ## Shared role → color map
 
@@ -67,9 +71,9 @@ unused alternatives.
 | Background      | `#1c1c1c` / 234    | `#1c1c1c` / 234    | `#1c1c1c` / 234    |
 | Foreground      | `#e8cfa8`          | `#c6c6c6` / 251    | `#e8cfa8` / 187    |
 | Accent          | 214                | `#5f9ea0` / 73     | `#e0913a` / 173    |
-| Directory       | 222                | `#5f9ea0` / 73     | `#e0913a` / 173    |
+| Directory       | 130                | `#5f9ea0` / 73     | `#e0913a` / 173    |
 | Symlink (ln)    | 222                | `#87afaf` / 109    | `#d7b060` / 179    |
-| Executable (ex) | 172                | `#5f87af` / 67     | `#c0562e` / 166    |
+| Executable (ex) | 214                | `#5f87af` / 67     | `#c0562e` / 166    |
 | Orphan (or)     | 167                | red `31;01`        | red `31;01`        |
 | Prompt OK       | 214                | `#5f9ea0` / 73     | `#e0913a` / 173    |
 | Prompt ERR      | 167                | `#af5f5f` / 131    | `#a23b2a` / 124    |
@@ -105,12 +109,12 @@ export AMBER_DIR=222
 export AMBER_GIT=172
 export AMBER_OK=214
 export AMBER_ERR=167
-export AMBER_ARCHIVE=130
+export AMBER_RUST=130
 
-export LS_COLORS='di=1;38;5;214:ln=38;5;222:ex=38;5;172:or=38;5;167:*.sh=38;5;172:*.tar=38;5;130:*.gz=38;5;130:*.tgz=38;5;130:*.xz=38;5;130:*.zst=38;5;130:*.bz2=38;5;130:*.zip=38;5;130:*.7z=38;5;130'
+export LS_COLORS='di=1;38;5;130:ln=38;5;222:ex=38;5;214:or=38;5;167:*.sh=38;5;214:*.tar=38;5;94:*.gz=38;5;94:*.tgz=38;5;94:*.xz=38;5;94:*.zst=38;5;94:*.bz2=38;5;94:*.zip=38;5;94:*.7z=38;5;94'
 export GREP_COLORS='ms=1;38;5;214:fn=38;5;222:ln=38;5;94'
 export CLICOLOR=1
-export LSCOLORS=Dxdxcxdxdxegedabagacad
+export LSCOLORS=Bxdxcxdxdxegedabagacad
 
 printf '\033]10;#e8cfa8\007'
 
