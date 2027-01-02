@@ -25,10 +25,8 @@ autoload -Uz compinit
 compinit
 
 ## Colors
-if [ -f "$HOME/repos/dotfiles/config/colors/shell-colors.sh" ]; then
-    # shellcheck disable=SC1091
-    . "$HOME/repos/dotfiles/config/colors/shell-colors.sh"
-fi
+# shellcheck disable=SC1091
+[ -f "$HOME/repos/dotfiles/config/colors/shell-colors.sh" ] && . "$HOME/repos/dotfiles/config/colors/shell-colors.sh"
 
 ## Prompt
 autoload -Uz colors && colors

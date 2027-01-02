@@ -21,10 +21,7 @@ if [ -z "$packages" ]; then
 fi
 
 for package in $packages; do
-  if [ ! -d "$STOW_DIR/$package" ]; then
-    echo "Error: Stow package '$package' not found in '$STOW_DIR'." >&2
-    exit 1
-  fi
+  [ -d "$STOW_DIR/$package" ] || { echo "Error: Stow package '$package' not found in '$STOW_DIR'." >&2; exit 1; }
 done
 
 mkdir -p "$TARGET/.scripts" || exit 1 # Keep ~/.scripts a real directory, not a stow-folded symlink into the repo: several packages stow here, and with one package Stow folds it into a symlink so hand-made files land in the repo.
@@ -34,11 +31,11 @@ echo ""
 failed=0
 for package in $packages; do
     # Dry run to find intended link targets, --adopt needed here to prevent escape
-    if ! dry=$(stow -n -v -R --adopt --ignore='.*\.md' -d "$STOW_DIR" -t "$TARGET" "$package" 2>&1); then
+    dry=$(stow -n -v -R --adopt --ignore='.*\.md' -d "$STOW_DIR" -t "$TARGET" "$package" 2>&1) || {
         printf '%s\n' "$dry" >&2
         echo "Error: stow dry run failed for '$package'." >&2
         exit 1
-    fi
+    }
     # Back up any real files that would conflict
     if ! printf '%s\n' "$dry" | awk '/^LINK:/{print $2}' | while read -r target; do
         full="$HOME/$target"

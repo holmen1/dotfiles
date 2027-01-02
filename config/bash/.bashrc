@@ -40,10 +40,8 @@ bind '"\e[A": history-search-backward'
 bind '"\e[B": history-search-forward'
 
 ## Colors
-if [ -f "$HOME/repos/dotfiles/config/colors/shell-colors.sh" ]; then
-    # shellcheck disable=SC1091
-    . "$HOME/repos/dotfiles/config/colors/shell-colors.sh"
-fi
+# shellcheck disable=SC1091
+[ -f "$HOME/repos/dotfiles/config/colors/shell-colors.sh" ] && . "$HOME/repos/dotfiles/config/colors/shell-colors.sh"
 
 ## Prompt
 # source git-prompt if available (tries common locations)

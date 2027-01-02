@@ -135,7 +135,5 @@ tee_status=$?
 set -e
 
 build_status=$(cat "$LOG_STATUS_FILE")
-if [ "$build_status" -ne 0 ]; then
-    exit "$build_status"
-fi
+[ "$build_status" -eq 0 ] || exit "$build_status"
 exit "$tee_status"
