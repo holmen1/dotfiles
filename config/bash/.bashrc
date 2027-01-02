@@ -91,6 +91,7 @@ alias s='sudo ' # Allow alias expansion after sudo
 alias pp='ping -c 4'
 alias tt='tree -aL 2'
 
+# BEGIN dmenu git
 # Git Aliases
 alias gs='git status --short'
 alias ga='git add'
@@ -110,6 +111,7 @@ alias gsta='git stash -u'
 alias gstp='git stash pop'
 gat() { git tag -a "$1" -m "$2" ; } # Annotated tag
 # Then: git push origin vX.X
+# END dmenu git
 
 ### Prompt
 # source git-prompt if available (tries common locations)

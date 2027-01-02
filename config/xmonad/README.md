@@ -7,6 +7,7 @@ This repository contains a custom configuration for the [XMonad](https://xmonad.
 
 ## Shortcuts
 
+<!-- BEGIN dmenu xmonad -->
 | Key Combination        | Action                                |
 |------------------------|---------------------------------------|
 | `Mod + Enter`          | Launch terminal                       |
@@ -33,6 +34,8 @@ This repository contains a custom configuration for the [XMonad](https://xmonad.
 | `Mod + M`              | dmenu: Help Network Exit              |
 | `Mod + X`              | XKB: toggle keyboard layout           |
 
+
+<!-- END dmenu xmonad -->
 
 ## Requirements
 
