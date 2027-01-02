@@ -11,8 +11,8 @@ Shared build conventions: [docs/build.md](../../../docs/build.md)
 | Script                     | Purpose |
 |----------------------------|---------|
 | `build-xmonad-libs.sh`     | Install pinned xmonad/xmonad-contrib libraries via Cabal |
-| `build-custom-xmonad.sh`   | Compile and link custom xmonad with GHC |
-| `install-custom-xmonad.sh` | Install custom xmonad |
+| `build-xmonad.sh`   | Compile and link custom xmonad with GHC |
+| `install-xmonad.sh` | Install custom xmonad |
 
 ---
 
@@ -37,7 +37,7 @@ Run `sandbox/smoke-test.sh` to test a simple build
 ## Install
 
 ```bash
-./install-custom-xmonad.sh
+./install-xmonad.sh
 ```
 Selects the newest release candidate from `bin/`, copies it to
 `/opt/xmonad/xmonad-X.Y.Z-YYYYMMDD_HHMMSS` (without the `-rc-` marker), and
@@ -66,6 +66,6 @@ See [LESSONS_LEARNED.md](LESSONS_LEARNED.md) for lessons learned.
 - [x] GHC build custom xmonad
 - [x] ~~`xmonad --recompile && --restart` as deploy path~~ — intentionally not a
   deploy path; `--recompile` writes a fresh binary under `bin/` and `--restart`
-  only re-execs `/usr/local/bin/xmonad`. Run `install-custom-xmonad.sh` to deploy.
+  only re-execs `/usr/local/bin/xmonad`. Run `install-xmonad.sh` to deploy.
   See [LESSONS_LEARNED.md](LESSONS_LEARNED.md).
 - [ ] Configure LSP

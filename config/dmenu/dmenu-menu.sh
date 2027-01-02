@@ -10,6 +10,23 @@ XKB_STATE=$HOME/.cache/xkb-layout
 FONT="Liberation Mono-18"
 # NB ignore globbing warning, breaks dmenu if using
 
+# Print the section between matching help markers, excluding the markers and blank lines.
+help_section() {
+    awk -v name="$1" '
+        $0 == "# BEGIN dmenu " name || $0 == "<!-- BEGIN dmenu " name " -->" { show=1; next }
+        $0 == "# END dmenu " name || $0 == "<!-- END dmenu " name " -->" { show=0; exit }
+        show && NF { print }
+    ' "$2"
+}
+
+# Show a help section in dmenu, sized to its line count so no line falls off screen.
+help_menu() {
+    text=$(help_section "$1" "$2")
+    lines=$(printf '%s\n' "$text" | wc -l | tr -d ' ')
+    # shellcheck disable=SC2086 # DMENU color variables intentionally split into separate arguments.
+    printf '%s\n' "$text" | timeout 12s dmenu -l "$lines" -i -p "$3" $DMENU_HELP_COLORS -fn "$FONT"
+}
+
 current_xkb=$(cat "$XKB_STATE" 2>/dev/null || echo "se")
 battery_level=$("$SCRIPTS"/monitor-battery.sh --get-level)
 ssid=$("$SCRIPTS"/monitor-wifi.sh --get-ssid)
@@ -17,34 +34,35 @@ vpn=$("$SCRIPTS"/monitor-vpn.sh --get-location)
 
 # Tray: keyboard, wifi, vpn and battery status
 # Main menu: Exit, Wifi or Help
+# shellcheck disable=SC2086 # DMENU color variables intentionally split into separate arguments.
 category=$(printf "Exit\nNetwork\nHelp" | timeout 4s dmenu -i -p "x[$current_xkb] w[$ssid] v[$vpn] b[$battery_level%]" \
 $DMENU_COLORS \
 -fn "$FONT")
 
 case "$category" in
   "Help")
+    # shellcheck disable=SC2086 # DMENU color variables intentionally split into separate arguments.
     app=$(printf "XKB\nlf\nXmonad\nwifi\nbash\nnvim" | dmenu -i -p "App:" $DMENU_COLORS -fn "$FONT")
     case "$app" in
       "XKB")
-        sed -n 9,37p "$CONF_DIR/xkb/README.md" | timeout 12s dmenu -l 29 -p "XKB Help" \
-		$DMENU_HELP_COLORS -fn "$FONT" ;;
+        help_menu xkb "$CONF_DIR/xkb/README.md" "XKB Help" ;;
       "Xmonad")
-        sed -n 12,41p "$CONF_DIR/xmonad/README.md" | timeout 12s dmenu -l 25 -i -p "XMonad Help" \
-		$DMENU_HELP_COLORS -fn "$FONT" ;;
+        help_menu xmonad "$CONF_DIR/xmonad/README.md" "XMonad Help" ;;
       "lf")
-        sed -n 14,41p "$CONF_DIR/lf/README.md" | timeout 12s dmenu -l 24 -i -p "lf Help" \
-		$DMENU_HELP_COLORS -fn "$FONT" ;;
+        help_menu lf "$CONF_DIR/lf/README.md" "lf Help" ;;
       "wifi")
+        # shellcheck disable=SC2086 # DMENU color variables intentionally split into separate arguments.
         "$SCRIPTS"/monitor-wifi.sh --help | timeout 12s dmenu -l 7 -p "wifi Help" \
 		$DMENU_HELP_COLORS -fn "$FONT" ;;
       "bash")
-        sed -n 51,74p "$CONF_DIR/bash/.bashrc" | timeout 12s dmenu -l 25 -p "git Help" \
-		$DMENU_HELP_COLORS -fn "$FONT" ;;
+        help_menu git "$CONF_DIR/bash/.bashrc" "git Help" ;;
       "nvim")
+        # shellcheck disable=SC2086 # DMENU color variables intentionally split into separate arguments.
         echo "<leader>sk" | timeout 2s dmenu -l 7 -p "Search Keymaps" \
 		$DMENU_HELP_COLORS -fn "$FONT" ;;
     esac ;;
   "Network")
+    # shellcheck disable=SC2086 # DMENU color variables intentionally split into separate arguments.
     net=$(printf "WiFi\nVPN" | dmenu -i -p "Net:" $DMENU_COLORS -fn "$FONT")
     case "$net" in
       "WiFi") "$CONF_DIR"/dmenu/dmenu-wifi.sh ;;

@@ -2,6 +2,7 @@
 
 X11 keyboard customisation using **XKB** and **xcape**.
 
+<!-- BEGIN dmenu xkb -->
 ## Key behaviour
 
 | Key      | Tap     | Hold        |
@@ -35,6 +36,7 @@ X11 keyboard customisation using **XKB** and **xcape**.
 | ,   | ,   | <   | 2   | na |
 | .   | .   | >   | 3   | na |
 | -   | /   | ?   | $   | na |
+<!-- END dmenu xkb -->
 
 ## Custom symbol mappings: US layout
 

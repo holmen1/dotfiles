@@ -7,6 +7,7 @@
 
 ## Keymaps
 
+<!-- BEGIN dmenu lf -->
 ### Default Keymaps
 | Command | Description |
 |---------|-------------|
@@ -41,6 +42,7 @@ it is unavailable. lf waits for the editor to exit before accepting more input.
 
 `gt` opens `$TERMINAL` with `$SHELL` in the selected directory, or the current
 directory when a file is selected. It starts a normal shell, not a login shell.
+<!-- END dmenu lf -->
 
 ## Image Preview
 

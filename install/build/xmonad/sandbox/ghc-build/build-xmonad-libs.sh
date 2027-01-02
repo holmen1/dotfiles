@@ -16,9 +16,7 @@ BUILD_DIR=~/repos/dotfiles/install/build/xmonad/sandbox/ghc-build
 WORK_DIR=$BUILD_DIR/_ghc_build
 LOG_FILE="$WORK_DIR/build-xmonad-libs-$(date +%Y%m%d_%H%M%S).log"
 
-# Log all output to file and stdout
-exec 1> >(tee -a "$LOG_FILE")
-exec 2>&1
+main() {
 
 echo "=== XMonad build started at $(date) ===" 
 echo "Log: $LOG_FILE"
@@ -119,3 +117,23 @@ echo ""
 echo "=== Build complete at $(date) ==="
 echo "Log saved to: $LOG_FILE"
 
+}
+
+# Log all output to file and stdout, preserving the build's exit status.
+LOG_TMP_DIR=$(mktemp -d "${TMPDIR:-/tmp}/xmonad-libs.XXXXXXXX")
+LOG_STATUS_FILE="$LOG_TMP_DIR/status"
+trap 'rm -f "$LOG_STATUS_FILE"; rmdir "$LOG_TMP_DIR"' EXIT
+
+set +e
+(
+    set -e
+    # Record the exit status on success, explicit exit, and failures under set -e.
+    trap 'echo "$?" > "$LOG_STATUS_FILE"' EXIT
+    main "$@"
+) 2>&1 | tee -a "$LOG_FILE"
+tee_status=$?
+set -e
+
+build_status=$(cat "$LOG_STATUS_FILE")
+[ "$build_status" -eq 0 ] || exit "$build_status"
+exit "$tee_status"

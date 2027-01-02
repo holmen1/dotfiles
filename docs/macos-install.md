@@ -4,6 +4,10 @@ The `mac02.conf` file selects this host's Stow packages and `brew` manager.
 Package install/export uses the shared dispatch; the rest of macOS setup
 remains manual.
 
+mac02 uses Zsh (`config/zsh/.zshrc`) and Kitty. It does not use `startx` or the
+common scripts. Linux and BSD use Bash, which starts X from
+`config/bash/.bash_profile`. See the [shell profile layout](shell.md#shell-profile-layout).
+
 ## Basic Homebrew Commands
 
 - **Install a package:**

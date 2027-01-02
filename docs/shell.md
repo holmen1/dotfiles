@@ -69,6 +69,29 @@ setfont -R                                              # reset
 ```
 List installed terminfo: `toe [-a]`
 
+## Shell profile layout
+
+Bash is the shell for Linux and BSD. Zsh is the macOS shell for mac02, which
+uses neither X nor the common scripts. Each has its own self-contained
+configuration:
+
+| Shell | Login file | Interactive file |
+|---|---|---|
+| Bash (Linux/BSD) | `config/bash/.bash_profile` | `config/bash/.bashrc` |
+| Zsh (macOS, mac02) | — | `config/zsh/.zshrc` |
+
+Both interactive files use this order: environment and PATH, history, options,
+colors, prompt, aliases, and functions. `config/bash/.bash_profile` sources
+`~/.bashrc` and defines the startup countdown for X, which runs only on the
+local consoles listed there. Zsh reads `~/.zshrc` automatically, including in
+login shells, and does not start X.
+
+Both interactive files source `~/repos/dotfiles/config/colors/shell-colors.sh`
+directly from the repository if it exists. This color file is not stowed.
+
+The minimal ksh profile in [config/ksh](../config/ksh/README.md) is for root
+and must be copied manually.
+
 ## Directory navigation
 
 ```sh
@@ -99,16 +122,9 @@ commands that start with a space) and vi-mode (`set -o vi`):
 | k / j | Previous / next command |
 | Up / Down | History search backward / forward |
 
-OpenBSD's `.kshrc` uses vi mode and stores history in `~/.ksh_history`.
-`HISTCONTROL=ignoredups:ignorespace` ignores consecutive duplicates and
-commands beginning with a space; it does not erase older duplicates. Tab
-completion and history navigation follow ksh's vi bindings rather than Bash
-readline's bindings.
-
-The ksh shortcuts use `doas` instead of `sudo`. OpenBSD's base `ls`, `grep`,
-and `diff` do not use the Bash GNU color flags. The ksh `ee` function reads
-exported environment variables; Bash's version also reads shell variables.
-The Bash-specific `ss` shortcut is not included in ksh.
+The manual root ksh profile sets a plain `# ` prompt, a fixed system PATH,
+and a few aliases. It does not start X or source the user's color file.
+See [config/ksh](../config/ksh/README.md) for manual setup.
 
 ## Search
 

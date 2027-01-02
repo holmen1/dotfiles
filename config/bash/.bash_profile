@@ -1,9 +1,9 @@
-#
-# ~/.bash_profile
-#
+# ~/.bash_profile - login Bash
 
+## Interactive configuration
 [[ -f ~/.bashrc ]] && . ~/.bashrc
 
+## Startup
 echo -n ""
 
 # Auto-startx on first tty (tty1 on Linux, ttyv0 on FreeBSD)
@@ -24,7 +24,7 @@ if [[ -z $DISPLAY ]] && { [[ $(tty) = /dev/tty1 ]] ||
     # Clear the countdown line and show final message
     printf "\rStarting X now...                          \n"
     sleep 0.5
-    
+
     # Clear terminal completely before starting X to prevent artifacts
     clear
     # XLibre on FreeBSD needs a kept tty so libseat stays active on first start.
