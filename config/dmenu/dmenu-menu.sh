@@ -54,7 +54,7 @@ case "$category" in
 		$DMENU_HELP_COLORS -fn "$FONT" ;;
       "bash")
         # shellcheck disable=SC2086 # DMENU color variables intentionally split into separate arguments.
-        help_section git "$CONF_DIR/common/.config/dotfiles-shell/git-aliases.sh" | timeout 12s dmenu -l 25 -p "git Help" \
+        help_section git "$CONF_DIR/bash/.bashrc" | timeout 12s dmenu -l 25 -p "git Help" \
 		$DMENU_HELP_COLORS -fn "$FONT" ;;
       "nvim")
         # shellcheck disable=SC2086 # DMENU color variables intentionally split into separate arguments.

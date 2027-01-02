@@ -1,15 +1,20 @@
-# Minimal Zsh configuration
+# ~/.zshrc - interactive Zsh
+# Standardized order: environment/PATH, history, options, colors, prompt, aliases, functions.
 
 # NB: macOS-specific - uses scutil which is not available on Linux
 # NB: macOS-specific - Linux uses --color=auto instead of -G
 # NB: macOS-specific - Homebrew path for Apple Silicon Macs
 
-# History configuration
+## Environment and PATH
+export PATH="/opt/homebrew/bin:$PATH"
+export PATH="$HOME/.cargo/bin:$PATH"
+
+## History
 HISTFILE=~/.zsh_history
 HISTSIZE=10000
 SAVEHIST=10000
 
-# Basic Zsh options
+## Options
 setopt AUTO_CD              # 'dir' instead of 'cd dir'
 setopt EXTENDED_HISTORY     # Save timestamp and duration
 setopt APPEND_HISTORY       # Append rather than overwrite history
@@ -23,7 +28,13 @@ setopt HIST_REDUCE_BLANKS   # Remove blank lines from history
 autoload -Uz compinit
 compinit
 
-# Simple but informative prompt
+## Colors
+if [ -f "$HOME/repos/dotfiles/config/colors/shell-colors.sh" ]; then
+    # shellcheck disable=SC1091
+    . "$HOME/repos/dotfiles/config/colors/shell-colors.sh"
+fi
+
+## Prompt
 autoload -Uz colors && colors
 PROMPT='%F{blue}%n%f@%F{green}$(scutil --get LocalHostName)%f %F{yellow}%~%f %# '
 
@@ -40,20 +51,29 @@ zstyle ':vcs_info:git:*' actionformats '%F{red}(%b|%a%u%c)%f'
 setopt PROMPT_SUBST  # Enable variable substitution in prompts
 RPROMPT='${vcs_info_msg_0_}'
 
-# Essential aliases
+## Aliases
 alias ls='ls -G'
 alias ll='ls -lah'
 alias v='nvim'
 
-# Git aliases
-if [ -f "$HOME/.config/dotfiles-shell/git-aliases.sh" ]; then
-    . "$HOME/.config/dotfiles-shell/git-aliases.sh"
-fi
-# Preserve previous zsh behavior for aliases that differ; pending a shared choice.
+# Git Aliases
 alias gs='git status'
+alias ga='git add'
+alias gaa='git add --all'
+alias gcm='git commit -m'
+alias gp='git push'
+alias gl='git log --oneline --graph --decorate'
+alias gco='git checkout'
+alias gcb='git checkout -b'
+alias gd='git diff'
+alias gds='git diff --staged'
+alias gpo='git pull origin'
+alias gcl='git clone'
 alias gsta='git stash'
+alias gstp='git stash pop'
+alias gpr='git pull --rebase' # When behind remote
+alias gr='git restore'
 
-# Path settings
-export PATH="/opt/homebrew/bin:$PATH"
-export PATH="$HOME/.cargo/bin:$PATH"
-
+## Functions
+gat() { git tag -a "$1" -m "$2" ; } # Annotated tag
+# Then: git push origin vX.X

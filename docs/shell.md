@@ -69,13 +69,25 @@ setfont -R                                              # reset
 ```
 List installed terminfo: `toe [-a]`
 
-## Shared shell configuration
+## Shell profile layout
 
-The 'common' Stow package links shared shell files into ~/.config/dotfiles-shell/:
+Bash and Zsh each have their own self-contained configuration:
 
-- git-aliases.sh: Git aliases used by Bash, ksh, and zsh, and shown by dmenu's Git help.
-- colors.sh: terminal and dmenu colors shared by Bash and ksh.
-- startx.sh: countdown before Bash or ksh starts X; each login profile keeps its own startup conditions.
+| Shell | Login file | Interactive file |
+|---|---|---|
+| Bash | `config/bash/.bash_profile` | `config/bash/.bashrc` |
+| Zsh | `config/zsh/.zprofile` | `config/zsh/.zshrc` |
+
+Both interactive files use this order: environment and PATH, history, options,
+colors, prompt, aliases, and functions. Both login files then define the
+startup countdown for X, which runs only on the local consoles listed there.
+Bash login shells source `~/.bashrc`; Zsh reads `~/.zshrc` automatically.
+
+Both interactive files source `~/repos/dotfiles/config/colors/shell-colors.sh`
+directly from the repository if it exists. This color file is not stowed.
+
+The minimal ksh profile in [config/ksh](../config/ksh/README.md) is for root
+and must be copied manually.
 
 ## Directory navigation
 
@@ -107,16 +119,9 @@ commands that start with a space) and vi-mode (`set -o vi`):
 | k / j | Previous / next command |
 | Up / Down | History search backward / forward |
 
-OpenBSD's `.kshrc` uses vi mode and stores history in `~/.ksh_history`.
-`HISTCONTROL=ignoredups:ignorespace` ignores consecutive duplicates and
-commands beginning with a space; it does not erase older duplicates. Tab
-completion and history navigation follow ksh's vi bindings rather than Bash
-readline's bindings.
-
-The ksh shortcuts use `doas` instead of `sudo`. OpenBSD's base `ls`, `grep`,
-and `diff` do not use the Bash GNU color flags. The ksh `ee` function reads
-exported environment variables; Bash's version also reads shell variables.
-The Bash-specific `ss` shortcut is not included in ksh.
+The manual root ksh profile sets a plain `# ` prompt, a fixed system PATH,
+and a few aliases. It does not start X or source the user's color file.
+See [config/ksh](../config/ksh/README.md) for manual setup.
 
 ## Search
 

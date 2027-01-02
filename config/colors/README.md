@@ -30,16 +30,16 @@ Notes shared by all schemes:
 
 ## How to apply
 
-The shared `LS_COLORS`, `GREP_COLORS`, `DMENU_COLORS`, and `DMENU_HELP_COLORS`
-settings live in `config/common/.config/dotfiles-shell/colors.sh`.
-Bash-specific color settings live in `config/bash/.bashrc` (linked as `~/.bashrc`).
-For the chosen scheme, copy `LS_COLORS`, `GREP_COLORS`, `DMENU_COLORS`, and
-`DMENU_HELP_COLORS` to the shared file, and the remaining `COLOR_*`, OSC 10,
-and `PS1` settings to `.bashrc`. dmenu consumes the exported `DMENU_*` values
-and lf consumes the exported `LS_COLORS` value.
-On OpenBSD, `config/ksh/.profile` sources the same shared colors and overrides
-`DMENU_HELP_COLORS`; its prompt and terminal tint are in `config/ksh/.kshrc`.
-The Bash blocks below are not directly usable in ksh.
+Shell color settings live in [shell-colors.sh](shell-colors.sh). Bash and Zsh
+source `~/repos/dotfiles/config/colors/shell-colors.sh` directly from the
+repository; do not stow this file. Prompts remain in `config/bash/.bashrc` and
+`config/zsh/.zshrc`.
+Copy the chosen scheme's `COLOR_*`, `LS_COLORS`, `GREP_COLORS`, OSC 10,
+`DMENU_COLORS`, and `DMENU_HELP_COLORS` settings to the shared file, and update
+the prompt in the relevant shell file if needed. Keep the shared file POSIX
+compatible. dmenu consumes the exported `DMENU_*` values and lf consumes the
+exported `LS_COLORS` value.
+The manual root ksh profile does not source this file.
 
 ### Prompt exit-status snippet (shared by all schemes)
 
