@@ -29,7 +29,7 @@ compinit
 [ -f "$HOME/repos/dotfiles/config/colors/shell-colors.sh" ] && . "$HOME/repos/dotfiles/config/colors/shell-colors.sh"
 
 ## Prompt
-PROMPT="%F{${AMBER_DIM}}%n@%m%f %F{${AMBER_DIR}}%1~%f"'${vcs_info_msg_0_}'" %(?.%F{${AMBER_OK}}.%F{${AMBER_ERR}})%#%f "
+PROMPT="%F{${AMBER_DIR}}%~%f"'${vcs_info_msg_0_}'" %(?.%F{${AMBER_OK}}.%F{${AMBER_ERR}})%#%f "
 
 autoload -Uz vcs_info
 precmd() { vcs_info }
