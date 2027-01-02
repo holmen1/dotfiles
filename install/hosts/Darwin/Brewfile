@@ -5,6 +5,8 @@ brew "arm-none-eabi-gcc"
 brew "arm-none-eabi-gdb"
 # Language server for NASM/GAS/GO Assembly
 brew "asm-lsp"
+# GNU File, Shell, and Text utilities
+brew "coreutils"
 # Simple, fast and user-friendly alternative to find
 brew "fd"
 # GNU debugger
