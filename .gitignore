@@ -4,3 +4,12 @@
 *.gz
 *.wants/
 .DS_Store
+*.swp
+*~
+*.rej
+*.orig
+*.log
+*.err
+.env
+install/build/dwm/dwm-patched/dwm
+install/build/st/st-patched/st

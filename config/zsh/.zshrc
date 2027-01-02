@@ -29,24 +29,21 @@ compinit
 [ -f "$HOME/repos/dotfiles/config/colors/shell-colors.sh" ] && . "$HOME/repos/dotfiles/config/colors/shell-colors.sh"
 
 ## Prompt
-autoload -Uz colors && colors
-PROMPT='%F{blue}%n%f@%F{green}$(scutil --get LocalHostName)%f %F{yellow}%~%f %# '
+PROMPT="%F{${AMBER_DIR}}%~%f"'${vcs_info_msg_0_}'" %(?.%F{${AMBER_OK}}.%F{${AMBER_ERR}})%#%f "
 
-# Git status in right prompt (minimal)
 autoload -Uz vcs_info
 precmd() { vcs_info }
 
 zstyle ':vcs_info:*' check-for-changes true
-zstyle ':vcs_info:*' stagedstr ' +'    # Symbol for staged changes
-zstyle ':vcs_info:*' unstagedstr ' *'  # Symbol for unstaged changes
-zstyle ':vcs_info:git:*' formats '%F{red}(%b%u%c)%f'
-zstyle ':vcs_info:git:*' actionformats '%F{red}(%b|%a%u%c)%f'
+zstyle ':vcs_info:*' stagedstr '+'     # Symbol for staged changes
+zstyle ':vcs_info:*' unstagedstr '*'   # Symbol for unstaged changes
+zstyle ':vcs_info:git:*' formats " %F{${AMBER_GIT}}(%b%F{${AMBER_ERR}}%u%c%F{${AMBER_GIT}})%f"
+zstyle ':vcs_info:git:*' actionformats " %F{${AMBER_GIT}}(%b|%a%F{${AMBER_ERR}}%u%c%F{${AMBER_GIT}})%f"
 
 setopt PROMPT_SUBST  # Enable variable substitution in prompts
-RPROMPT='${vcs_info_msg_0_}'
 
 ## Aliases
-alias ls='ls -G'
+command -v gls >/dev/null 2>&1 && alias ls='gls --color=auto' || alias ls='ls -G'
 alias ll='ls -lah'
 alias v='nvim'
 

@@ -1,13 +1,16 @@
-# Terminal Color Schemes — st · dmenu · lf · bash
+# Terminal colors — st · dmenu · lf · bash · zsh
 
-Three coordinated, comfortable schemes for an ascetic Linux workstation
-(**st** terminal, **lf** file manager, **dmenu**, **bash**). No `st`
-`config.h` edits required — everything is driven with 256-color / truecolor
-escapes plus `OSC 10`, which `st` renders directly.
+Amber palette for **st**, **lf**, **dmenu**, Bash (Linux/BSD), and Zsh
+(macOS, mac02). One amber hue family, distinguished by brightness, with rust
+red as the only contrast color. No `st` `config.h` edits: 256-color escapes
+plus `OSC 10`.
 
-Each scheme shares **one palette** across bash, dmenu, and lf. lf inherits
-the `LS_COLORS` value exported by bash, so a role (e.g. "directory") looks
-identical everywhere it appears.
+lf inherits `LS_COLORS` from the shared color file. dmenu uses the exported
+`DMENU_*` values. Keep the OSC 10 default foreground `#e8cfa8` and the dmenu
+colors as they are.
+
+Ash and Ember below are unused alternatives kept for later; the active scheme
+is Amber.
 
 ## Schemes at a glance
 
@@ -17,99 +20,113 @@ identical everywhere it appears.
 | **Ash**   | Cool neutral gray/teal            | `#5f9ea0`   | `#1c1c1c`  |
 | **Ember** | Warm amber + deep red             | `#e0913a`   | `#1c1c1c`  |
 
-Notes shared by all schemes:
-- **dmenu** uses only two colors (background + accent), selection inverted —
-  exactly as the current config.
-- **lf** inherits `LS_COLORS` from the shared color file.
-- **Prompt**: `user@host` cool gray, path tan, git branch warm, and a `$`
-  terminator that turns **red on a non-zero exit status**.
-
----
-
 ## How to apply
 
-Shell color settings live in [shell-colors.sh](shell-colors.sh). Bash (Linux/BSD) and Zsh (macOS, mac02) source
-`~/repos/dotfiles/config/colors/shell-colors.sh` directly from the
-repository; do not stow this file. Prompts remain in `config/bash/.bashrc` and
-`config/zsh/.zshrc`.
-Copy the chosen scheme's `COLOR_*`, `LS_COLORS`, `GREP_COLORS`, OSC 10,
-`DMENU_COLORS`, and `DMENU_HELP_COLORS` settings to the shared file, and update
-the prompt in the relevant shell file if needed. Keep the shared file POSIX
-compatible. dmenu consumes the exported `DMENU_*` values and lf consumes the
-exported `LS_COLORS` value.
-The manual root ksh profile does not source this file.
+Shell color settings live in [shell-colors.sh](shell-colors.sh). Bash and Zsh
+source `~/repos/dotfiles/config/colors/shell-colors.sh` directly from the
+repository; do not stow this file. The shared file holds numeric codes,
+`LS_COLORS`, `GREP_COLORS`, `CLICOLOR`/`LSCOLORS`, dmenu colors, and OSC 10.
+Prompts remain in `config/bash/.bashrc` and `config/zsh/.zshrc`. Keep the
+shared file POSIX compatible. The manual root ksh profile does not source
+this file.
 
-### Prompt exit-status snippet (shared by all schemes)
+To try Ash or Ember later, copy that scheme's values into the shared file and
+update the prompts to match. Their code blocks keep the older `COLOR_*`
+format from `master`.
 
-`PS1` cannot read `$?` reliably inline, so snapshot it first:
+## Palette
 
-```bash
-# Put this ONCE, above the PS1 line. It preserves any existing $? for the prompt.
-__prompt_ec() { __ec=$?; }
-PROMPT_COMMAND="__prompt_ec${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
-```
+| Role | Code | Use |
+|------|------|-----|
+| user@host (Bash) | 94 | dim amber |
+| prompt path | 222 | pale bright amber |
+| git branch | 172 | deep orange |
+| prompt `$` / `%` after success | 214 | vivid amber |
+| prompt after failure; dirty marker | 167 | rust red |
+| ls directories | 172 | deep orange |
+| ls executables / `*.sh` | 214 | yellow-amber |
+| archives | 94 | dim brown |
+| default text | `#e8cfa8` | OSC 10 |
 
-Then each scheme's `PS1` chooses the `$` color from `$__ec` (see per-scheme
-`COLOR_PROMPT_OK` / `COLOR_PROMPT_ERR`).
+`LS_COLORS`: directories bold 172, symlinks 222, executables 214, archives
+94, broken links 167, `*.sh` 214. Plain files have no `fi` entry and keep
+the default text tint.
 
----
+`GREP_COLORS`: match bold 214, filename 222, line number 94.
+
+macOS BSD `ls -G` cannot show 256 colors. Install GNU ls with
+`brew install coreutils`; Zsh then uses `gls --color=auto` when `gls` is
+present. The BSD fallback is `CLICOLOR=1` and
+`LSCOLORS=Dxdxcxdxdxegedabagacad` (directories bold yellow, executables
+yellow). The eleven pairs are directory, symlink, socket, pipe, executable,
+block, character, setuid, setgid, sticky other-writable directory, and
+other-writable directory.
 
 ## Shared role → color map
 
 The same role uses the same value in terminal output, lf, and (where the two
-dmenu slots apply) the menu.
+dmenu slots apply) the menu. Amber is the active scheme; Ash and Ember are
+unused alternatives.
 
 | Role            | Amber              | Ash                | Ember              |
 |-----------------|--------------------|--------------------|--------------------|
 | Background      | `#1c1c1c` / 234    | `#1c1c1c` / 234    | `#1c1c1c` / 234    |
-| Foreground      | `#e8cfa8` / 187    | `#c6c6c6` / 251    | `#e8cfa8` / 187    |
-| Accent          | `#d9a441` / 179    | `#5f9ea0` / 73     | `#e0913a` / 173    |
-| Directory       | `#d9a441` / 179    | `#5f9ea0` / 73     | `#e0913a` / 173    |
-| Symlink (ln)    | `#e0c060` / 185    | `#87afaf` / 109    | `#d7b060` / 179    |
-| Executable (ex) | `#cc7a33` / 173    | `#5f87af` / 67     | `#c0562e` / 166    |
-| Orphan (or)     | red `31;01`        | red `31;01`        | red `31;01`        |
-| Prompt `$` OK   | `#d9a441` / 179    | `#5f9ea0` / 73     | `#e0913a` / 173    |
-| Prompt `$` ERR  | `#b0503a` / 130    | `#af5f5f` / 131    | `#a23b2a` / 124    |
+| Foreground      | `#e8cfa8`          | `#c6c6c6` / 251    | `#e8cfa8` / 187    |
+| Accent          | 214                | `#5f9ea0` / 73     | `#e0913a` / 173    |
+| Directory       | 172                | `#5f9ea0` / 73     | `#e0913a` / 173    |
+| Symlink (ln)    | 222                | `#87afaf` / 109    | `#d7b060` / 179    |
+| Executable (ex) | 214                | `#5f87af` / 67     | `#c0562e` / 166    |
+| Orphan (or)     | 167                | red `31;01`        | red `31;01`        |
+| Prompt OK       | 214                | `#5f9ea0` / 73     | `#e0913a` / 173    |
+| Prompt ERR      | 167                | `#af5f5f` / 131    | `#a23b2a` / 124    |
 
----
+## Prompt
 
-# 1 · Amber
+Bash layout: `user@host dir (branch*)$ `
 
-Retro warm CRT feel — but *not* monochrome. Distinction comes from a purely
-warm red↔yellow spread (no green): gold dirs, burnt-orange executables, pale
-amber links, deep-red archives, dusty-rose media, muted-ochre audio.
+Zsh layout: `~/full/path (branch*)% `
 
-### bash
+`PS1` cannot read `$?` reliably inline, so snapshot it first and prepend
+that function to `PROMPT_COMMAND`:
 
 ```bash
-# Color definitions (prompt uses \[...\] zero-width escapes for readline)
-export COLOR_RESET='\[\e[0m\]'
-export COLOR_USER='\[\e[38;5;243m\]'        # cool gray — user@host recedes
-export COLOR_PATH='\[\e[38;5;180m\]'        # tan — readable, humble
-export COLOR_GIT='\[\e[38;5;137m\]'         # warm ochre — branch
-export COLOR_PROMPT_OK='\[\e[38;5;179m\]'   # gold amber — $ when last exit 0
-export COLOR_PROMPT_ERR='\[\e[38;5;130m\]'  # deep red — $ when last exit != 0
+__prompt_ec() { __ec=$?; }
+PROMPT_COMMAND="__prompt_ec; __set_prompt${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
+```
 
-export LS_COLORS='di=38;5;179:ln=38;5;185:ex=38;5;173:fi=38;5;187:or=31;01:*.sh=38;5;173:*.py=38;5;179:*.js=38;5;185'
-export GREP_COLORS='ms=38;5;179:fn=38;5;180:ln=38;5;137'
+Bash builds prompt colors with `\[\e[38;5;Nm\]` from the shared codes. The
+`$` is 214 when `__ec` is 0, otherwise 167. Git dirty state stays enabled
+(`GIT_PS1_SHOWDIRTYSTATE`); the branch and markers stay 172 because
+`git-prompt` color hints use stock red/green.
 
-# Default (unstyled) text tint via OSC 10 — soft amber-on-dark, CRT-like
-printf '\e]10;#e8cfa8\a'
-printf '\e]11;#1c1c1c\a'   # background (optional; harmless if st ignores)
+Zsh shows `%~` in 222, with no user@host and no `RPROMPT`. `vcs_info` colors
+the branch 172 and unstaged/staged markers 167. The prompt symbol is
+`%(?.%F{214}.%F{167})%#%f`.
+
+## Shared file
+
+```sh
+export AMBER_DIM=94
+export AMBER_DIR=222
+export AMBER_GIT=172
+export AMBER_OK=214
+export AMBER_ERR=167
+
+export LS_COLORS='di=1;38;5;172:ln=38;5;222:ex=38;5;214:or=38;5;167:*.sh=38;5;214:*.tar=38;5;94:*.gz=38;5;94:*.tgz=38;5;94:*.xz=38;5;94:*.zst=38;5;94:*.bz2=38;5;94:*.zip=38;5;94:*.7z=38;5;94'
+export GREP_COLORS='ms=1;38;5;214:fn=38;5;222:ln=38;5;94'
+export CLICOLOR=1
+export LSCOLORS=Dxdxcxdxdxegedabagacad
+
+printf '\033]10;#e8cfa8\007'
 
 export DMENU_COLORS="-nb #1c1c1c -nf #d9a441 -sb #d9a441 -sf #1c1c1c"
 export DMENU_HELP_COLORS="-nb #1c1c1c -nf #d9a441 -sb #1c1c1c -sf #d9a441"
-
-# Exit-aware $ prompt (needs the shared __prompt_ec snippet above)
-export PS1="${COLOR_USER}\u@\h ${COLOR_PATH}\W${COLOR_GIT}\$(__git_ps1 ' (%s)')\[\e[38;5;\$([ \"\$__ec\" = 0 ] && echo 179 || echo 130)m\]\$ ${COLOR_RESET}"
 ```
 
----
+## Ash
 
-# 2 · Ash
-
-Cool neutral gray with a teal accent — calm, low-fatigue, good for long
-sessions. Same structure, cool hues.
+Unused alternative. Cool neutral gray with a teal accent — calm, low-fatigue,
+good for long sessions. Same structure, cool hues.
 
 ### bash
 
@@ -133,12 +150,10 @@ export DMENU_HELP_COLORS="-nb #1c1c1c -nf #5f9ea0 -sb #1c1c1c -sf #5f9ea0"
 export PS1="${COLOR_USER}\u@\h ${COLOR_PATH}\W${COLOR_GIT}\$(__git_ps1 ' (%s)')\[\e[38;5;\$([ \"\$__ec\" = 0 ] && echo 73 || echo 131)m\]\$ ${COLOR_RESET}"
 ```
 
----
+## Ember
 
-# 3 · Ember
-
-Warmest of the three — amber accent with deep-red weight. A touch more
-saturated than Amber, still no green.
+Unused alternative. Warmest of the three — amber accent with deep-red weight.
+A touch more saturated than Amber, still no green.
 
 ### bash
 
@@ -162,18 +177,14 @@ export DMENU_HELP_COLORS="-nb #1c1c1c -nf #e0913a -sb #1c1c1c -sf #e0913a"
 export PS1="${COLOR_USER}\u@\h ${COLOR_PATH}\W${COLOR_GIT}\$(__git_ps1 ' (%s)')\[\e[38;5;\$([ \"\$__ec\" = 0 ] && echo 173 || echo 124)m\]\$ ${COLOR_RESET}"
 ```
 
----
-
 ## Verifying colors
 
-Quick 256-color reference to eyeball any code `N`:
-
 ```sh
-for i in 179 173 185 187 130 174 137 73 67 109 251 103 108 166 124 132; do
+for i in 94 222 172 214 167; do
   printf '\e[38;5;%dm %3d ██\e[0m\n' "$i" "$i"
 done
 ```
 
 Restart lf after changing `LS_COLORS` in the shared color file.
-`.bashrc` changes apply in new shells or after `source ~/.bashrc` (the
-`OSC 10/11` lines re-tint the running terminal immediately).
+`.bashrc` / `.zshrc` changes apply in new shells or after sourcing the file
+(the OSC 10 line re-tints the running terminal immediately).

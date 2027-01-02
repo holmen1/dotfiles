@@ -146,10 +146,11 @@ locations tried in a fixed order, first hit wins, no explicit flag.
 `detectCompile` (`Core.hs`) checks, in order: executable `build` script →
 `stack.yaml` → `flake.nix` → `default.nix` → a lone `*.cabal` file →
 fall back to plain `ghc`. First match wins - not merged, not layered.
-Because `config/xmonad/.config/xmonad/build` is a symlink to
-`build-custom-xmonad.sh`, XMonad's *own* built-in GHC invocation
-(the `CompileGhc` case below) never runs on this machine anymore. Every
-recompile, forced or not, goes through our script.
+At the time of this incident, `config/xmonad/.config/xmonad/build` was a
+symlink to `build-custom-xmonad.sh`, so XMonad's *own* built-in GHC
+invocation (the `CompileGhc` case below) never ran on this machine. Every
+recompile, forced or not, went through that script. The symlink was later
+removed; deploy with `build-xmonad.sh` and `install-xmonad.sh`.
 
 ### `--recompile` only builds; it never touches the running process
 
