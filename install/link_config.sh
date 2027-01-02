@@ -27,7 +27,7 @@ for package in $packages; do
   fi
 done
 
-mkdir -p "$TARGET/.scripts" || exit 1 # multiple packages stow here
+mkdir -p "$TARGET/.scripts" || exit 1 # Keep ~/.scripts a real directory, not a stow-folded symlink into the repo: several packages stow here, and with one package Stow folds it into a symlink so hand-made files land in the repo.
 
 echo "Using config file: $CONFIG_FILE"
 echo ""
