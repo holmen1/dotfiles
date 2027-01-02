@@ -19,6 +19,14 @@ help_section() {
     ' "$2"
 }
 
+# Show a help section in dmenu, sized to its line count so no line falls off screen.
+help_menu() {
+    text=$(help_section "$1" "$2")
+    lines=$(printf '%s\n' "$text" | wc -l | tr -d ' ')
+    # shellcheck disable=SC2086 # DMENU color variables intentionally split into separate arguments.
+    printf '%s\n' "$text" | timeout 12s dmenu -l "$lines" -i -p "$3" $DMENU_HELP_COLORS -fn "$FONT"
+}
+
 current_xkb=$(cat "$XKB_STATE" 2>/dev/null || echo "se")
 battery_level=$("$SCRIPTS"/monitor-battery.sh --get-level)
 ssid=$("$SCRIPTS"/monitor-wifi.sh --get-ssid)
@@ -37,25 +45,17 @@ case "$category" in
     app=$(printf "XKB\nlf\nXmonad\nwifi\nbash\nnvim" | dmenu -i -p "App:" $DMENU_COLORS -fn "$FONT")
     case "$app" in
       "XKB")
-        # shellcheck disable=SC2086 # DMENU color variables intentionally split into separate arguments.
-        help_section xkb "$CONF_DIR/xkb/README.md" | timeout 12s dmenu -l 29 -p "XKB Help" \
-		$DMENU_HELP_COLORS -fn "$FONT" ;;
+        help_menu xkb "$CONF_DIR/xkb/README.md" "XKB Help" ;;
       "Xmonad")
-        # shellcheck disable=SC2086 # DMENU color variables intentionally split into separate arguments.
-        help_section xmonad "$CONF_DIR/xmonad/README.md" | timeout 12s dmenu -l 25 -i -p "XMonad Help" \
-		$DMENU_HELP_COLORS -fn "$FONT" ;;
+        help_menu xmonad "$CONF_DIR/xmonad/README.md" "XMonad Help" ;;
       "lf")
-        # shellcheck disable=SC2086 # DMENU color variables intentionally split into separate arguments.
-        help_section lf "$CONF_DIR/lf/README.md" | timeout 12s dmenu -l 24 -i -p "lf Help" \
-		$DMENU_HELP_COLORS -fn "$FONT" ;;
+        help_menu lf "$CONF_DIR/lf/README.md" "lf Help" ;;
       "wifi")
         # shellcheck disable=SC2086 # DMENU color variables intentionally split into separate arguments.
         "$SCRIPTS"/monitor-wifi.sh --help | timeout 12s dmenu -l 7 -p "wifi Help" \
 		$DMENU_HELP_COLORS -fn "$FONT" ;;
       "bash")
-        # shellcheck disable=SC2086 # DMENU color variables intentionally split into separate arguments.
-        help_section git "$CONF_DIR/bash/.bashrc" | timeout 12s dmenu -l 25 -p "git Help" \
-		$DMENU_HELP_COLORS -fn "$FONT" ;;
+        help_menu git "$CONF_DIR/bash/.bashrc" "git Help" ;;
       "nvim")
         # shellcheck disable=SC2086 # DMENU color variables intentionally split into separate arguments.
         echo "<leader>sk" | timeout 2s dmenu -l 7 -p "Search Keymaps" \
