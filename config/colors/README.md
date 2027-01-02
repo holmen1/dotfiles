@@ -20,9 +20,7 @@ identical everywhere it appears.
 Notes shared by all schemes:
 - **dmenu** uses only two colors (background + accent), selection inverted —
   exactly as the current config.
-- **lf** inherits `LS_COLORS` from `.bashrc`. `LF_COLORS` and
-  `~/.config/lf/colors` override it, so leave both unset when the shared color file is
-  the source of truth.
+- **lf** inherits `LS_COLORS` from the shared color file.
 - **Prompt**: `user@host` cool gray, path tan, git branch warm, and a `$`
   terminator that turns **red on a non-zero exit status**.
 
