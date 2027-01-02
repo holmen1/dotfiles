@@ -59,6 +59,9 @@ __set_prompt() {
 PROMPT_COMMAND="__prompt_ec; __set_prompt${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
 __set_prompt
 
+# GNU ls (coreutils) reads LS_COLORS; OpenBSD had no color
+command -v gls >/dev/null 2>&1 && alias ls='gls --color=auto'
+
 ## Aliases
 alias ll='ls -lath'
 alias gg='grep --color=auto'

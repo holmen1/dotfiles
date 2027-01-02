@@ -2,6 +2,7 @@ bash--
 bear--
 cabal-install--
 clang-tools-extra--
+coreutils--
 dmenu--
 dunst--
 fastfetch--
