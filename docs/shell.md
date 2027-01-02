@@ -71,17 +71,20 @@ List installed terminfo: `toe [-a]`
 
 ## Shell profile layout
 
-Bash and Zsh each have their own self-contained configuration:
+Bash is the shell for Linux and BSD. Zsh is the macOS shell for mac02, which
+uses neither X nor the common scripts. Each has its own self-contained
+configuration:
 
 | Shell | Login file | Interactive file |
 |---|---|---|
-| Bash | `config/bash/.bash_profile` | `config/bash/.bashrc` |
-| Zsh | `config/zsh/.zprofile` | `config/zsh/.zshrc` |
+| Bash (Linux/BSD) | `config/bash/.bash_profile` | `config/bash/.bashrc` |
+| Zsh (macOS, mac02) | — | `config/zsh/.zshrc` |
 
 Both interactive files use this order: environment and PATH, history, options,
-colors, prompt, aliases, and functions. Both login files then define the
-startup countdown for X, which runs only on the local consoles listed there.
-Bash login shells source `~/.bashrc`; Zsh reads `~/.zshrc` automatically.
+colors, prompt, aliases, and functions. `config/bash/.bash_profile` sources
+`~/.bashrc` and defines the startup countdown for X, which runs only on the
+local consoles listed there. Zsh reads `~/.zshrc` automatically, including in
+login shells, and does not start X.
 
 Both interactive files source `~/repos/dotfiles/config/colors/shell-colors.sh`
 directly from the repository if it exists. This color file is not stowed.

@@ -1,9 +1,5 @@
-# ~/.zshrc - interactive Zsh
+# ~/.zshrc - interactive Zsh for macOS (mac02)
 # Standardized order: environment/PATH, history, options, colors, prompt, aliases, functions.
-
-# NB: macOS-specific - uses scutil which is not available on Linux
-# NB: macOS-specific - Linux uses --color=auto instead of -G
-# NB: macOS-specific - Homebrew path for Apple Silicon Macs
 
 ## Environment and PATH
 export PATH="/opt/homebrew/bin:$PATH"

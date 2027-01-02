@@ -30,8 +30,8 @@ Notes shared by all schemes:
 
 ## How to apply
 
-Shell color settings live in [shell-colors.sh](shell-colors.sh). Bash and Zsh
-source `~/repos/dotfiles/config/colors/shell-colors.sh` directly from the
+Shell color settings live in [shell-colors.sh](shell-colors.sh). Bash (Linux/BSD) and Zsh (macOS, mac02) source
+`~/repos/dotfiles/config/colors/shell-colors.sh` directly from the
 repository; do not stow this file. Prompts remain in `config/bash/.bashrc` and
 `config/zsh/.zshrc`.
 Copy the chosen scheme's `COLOR_*`, `LS_COLORS`, `GREP_COLORS`, OSC 10,

@@ -49,7 +49,7 @@ Artix, OpenBSD and FreeBSD are set up with manual steps using the sub-scripts; m
 - **XMonad build chain:** `build-xmonad-libs.sh` uses Cabal only to install pinned `xmonad`/`xmonad-contrib` libraries into the shared Cabal store (rerun only when bumping versions). `build-xmonad.sh` then compiles/links `xmonad.hs` directly with plain GHC — no per-project cabal file. Details: `install/build/xmonad/README.md`; history: `install/build/xmonad/LESSONS_LEARNED.md`.
 - **XMonad deployment:** `build-xmonad.sh` writes a fresh binary under `install/build/xmonad/bin/`; run `install-xmonad.sh` to deploy it.
 - **Centralized color scheme:** `config/colors/shell-colors.sh` holds shell colors and the terminal foreground setting; Bash and Zsh source it directly from the repository without stowing it. dmenu scripts and `lf` consume those exports. See `config/colors/README.md`.
-- **Shell profile layout:** Bash and Zsh have separate, self-contained login (`.bash_profile`, `.zprofile`) and interactive (`.bashrc`, `.zshrc`) files with the same section order; see `docs/shell.md`. `config/ksh/` is a manual root profile and must not be stowed.
+- **Shell profile layout:** Bash is the Linux/BSD shell: `.bash_profile` loads `.bashrc` and starts X on local consoles. Zsh is the macOS shell for mac02 and uses only `.zshrc`, without `startx` or common scripts. Both interactive files are self-contained and use the same section order; see `docs/shell.md`. `config/ksh/` is a manual root profile and must not be stowed.
 - **X11 session setup:** `config/x/.xinitrc` reads the active host profile for the window manager, terminal, and layout; `xkb-toggle` applies the custom keymap. All X11 session/TTY/debugging topics are collected in `docs/x11.md`.
 
 ## Conventions

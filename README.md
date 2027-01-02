@@ -165,3 +165,5 @@ Minimal "desktop" across multiple operating systems. Designed for low-spec hardw
 [stale](https://github.com/holmen1/dotfiles/tree/stale) branch, with older extras like Hyprland and xmobar kept there for reference)
 - BSD: OpenBSD, with FreeBSD as a simpler backup
 - macOS: Some config (zsh, nvim, kitty)
+
+Linux and BSD use Bash, which runs `startx` from `.bash_profile` on local consoles. mac02 on macOS uses Zsh and Kitty, without `startx` or the common scripts. See the [shell profile layout](docs/shell.md#shell-profile-layout).
