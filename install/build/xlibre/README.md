@@ -90,10 +90,6 @@ Battery (LNV-00HW043): 35% (1 hour, 19 mins remaining) [Discharging]
 Locale: C.UTF-8
 ```
 
-Logs:
-[Xorg.0.first.log](Xorg.0.first.log)
-[Xorg.0.second.log](Xorg.0.second.log)
-
 **Why `-keeptty` matters here:** the first launch starts XLibre, but without keeping the controlling tty FreeBSD can leave libseat inactive during that session, so input does not arrive until a second `startx`. Passing `startx -- -keeptty` keeps the tty attached and lets XLibre claim the seat on the first try.
 
 **How this showed up in the logs:** the first log stops right after XLibre initializes, then shows `seat-libseat: libseat integration requires -keeptty`, followed by a GPU re-probe and a segfault while udev is still reshuffling `/dev/dri/card0`. The second log is the “already warmed up” path: X gets through device setup cleanly and stays up long enough to hand control to the session.

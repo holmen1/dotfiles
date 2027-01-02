@@ -19,10 +19,8 @@ dd if=FreeBSD-{rel-latest}-RELEASE-amd64-memstick.img of=/dev/da0 bs=1M conv=syn
 
 ## Guided installation
 
-Once the system boots from the installation media, 
-a text-based installation program named `bsdinstall` starts, chose defaults, use ethernet
-
-otherwise my choice, see the [archived bsdinstall log](archive/bsdinstall_log.txt).
+Once the system boots from the installation media,
+a text-based installation program named `bsdinstall` starts. Choose the defaults and use ethernet.
 
 ## Disaster recovery
 
