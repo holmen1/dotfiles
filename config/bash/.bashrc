@@ -15,9 +15,7 @@ export COLOR_GIT='\[\e[38;5;137m\]'         # warm ochre — branch
 export COLOR_PROMPT='\[\e[38;5;179m\]'      # gold amber — $
 
 ## Default (plain/unstyled) text tint via OSC 10
-# printf '\e]10;#d9b382\a'	# Amber-on-dark the standard on monochrome CRT terminals (DEC VT100/220, IBM 5151)
 printf '\e]10;#e8cfa8\a'	# softer
-# printf '\e]110;\a'		# To reset the default foreground back to st's config.h value:
 
 ## Terminal colors and colors used in dmenu scripts
 if [ -f "$HOME/.config/dotfiles-shell/colors.sh" ]; then
