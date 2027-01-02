@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/usr/bin/env bash
 #
 # Build xmonad + xmonad-contrib using only GHC (no cabal-install).
 # Uses runhaskell Setup.hs with GHC's built-in Cabal library.

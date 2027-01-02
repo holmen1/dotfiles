@@ -1,6 +1,6 @@
 #!/bin/sh
 
-BUILD_DIR=~/repos/dotfiles/install/build/xmonad/ghc-build
+BUILD_DIR=~/repos/dotfiles/install/build/xmonad/sandbox/ghc-build
 BIN_DIR=$BUILD_DIR/bin
 
 sudo mkdir -p /opt/xmonad
