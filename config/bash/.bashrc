@@ -49,7 +49,15 @@ for p in $HOME/.scripts/git-prompt.sh /usr/share/git/completion/git-prompt.sh /e
   [ -f "$p" ] && source "$p" && break
 done
 export GIT_PS1_SHOWDIRTYSTATE=1 # Show Git repository dirty state in prompt
-export PS1="${COLOR_USER}\u@\h ${COLOR_PATH}\W${COLOR_GIT}\$(__git_ps1 ' (%s)')${COLOR_PROMPT}\$ ${COLOR_RESET}"
+# Snapshot $? before anything else in PROMPT_COMMAND
+__prompt_ec() { __ec=$?; }
+__set_prompt() {
+	local pc=${AMBER_OK}
+	[ "${__ec:-0}" -eq 0 ] || pc=${AMBER_ERR}
+	PS1="\[\e[38;5;${AMBER_DIM}m\]\u@\h \[\e[38;5;${AMBER_DIR}m\]\W\[\e[38;5;${AMBER_GIT}m\]\$(__git_ps1 ' (%s)') \[\e[38;5;${pc}m\]\$ \[\e[0m\]"
+}
+PROMPT_COMMAND="__prompt_ec; __set_prompt${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
+__set_prompt
 
 ## Aliases
 alias ll='ls -lath'
