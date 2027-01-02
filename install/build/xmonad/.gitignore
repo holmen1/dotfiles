@@ -10,8 +10,9 @@ _ghc_build/
 _cabal_build/
 
 # Cabal refused link
-cabal-build/xmonad.hs
-default-build/*.hs
+sandbox/cabal-build/xmonad.hs
+sandbox/default-build/*.hs
+!sandbox/default-build/xmonad-default.hs
 
 # Ignore binary files
 bin/
