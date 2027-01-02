@@ -33,11 +33,12 @@ brew "tree-sitter-cli"
 brew "riscv-software-src/riscv/riscv-tools"
 # Web browser focusing on privacy
 cask "brave-browser"
-# C and C++ IDE
-cask "clion"
 # Brings the power of Copilot coding agent directly to your terminal
 cask "copilot-cli"
+# JetBrains Mono patched with Nerd Fonts developer icons
 cask "font-jetbrains-mono-nerd-font"
+# AI teammates that work across your apps and tools
+cask "grok-bot"
 # GPU-based terminal emulator
 cask "kitty"
 # VPN client
@@ -50,4 +51,5 @@ vscode "arm.virtual-hardware"
 vscode "eclipse-cdt.memory-inspector"
 vscode "eclipse-cdt.peripheral-inspector"
 vscode "eclipse-cdt.serial-monitor"
+vscode "llvm-vs-code-extensions.vscode-clangd"
 vscode "redhat.vscode-yaml"
