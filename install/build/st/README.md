@@ -35,7 +35,7 @@ patch -p1 < ../patches/st-xyz-n.n.n.diff
 Some patches may fail if the source has changed, then review any .rej files and manually adjust the patch or source as needed.
 
 ### Custom Patches
-- **st-scrollback-vim-G-holmen1.diff** - Adds `Shift+G` keybinding to jump to bottom of scrollback (Vim-like behavior)
+- **st-scrollback-end-holmen1.diff** - Adds `End` keybinding to jump to bottom of scrollback
 
 
 
@@ -66,21 +66,8 @@ If you experience weird font rendering (e.g., letters spaced incorrectly or miss
 
 If you still have issues, check the [st FAQ](https://st.suckless.org/faq/) or your distro's font packaging.
 
-After building, install the binary to a system location:
-
-```bash
-# Create system directory
-sudo mkdir -p /opt/st
-
-# Copy binary to system location
-sudo cp bin/st-0.9.2 /opt/st/
-
-# Make it executable
-sudo chmod +x /opt/st/st-0.9.2
-
-# Create symlink in system PATH
-sudo ln -sf /opt/st/st-0.9.2 /usr/local/bin/st
-```
+After building, deploy with `./install-st.sh`. It copies the staged binary
+from `bin/` to `/opt/st` and updates `/usr/local/bin/st`.
 
 ## st Keybindings
 
@@ -96,7 +83,7 @@ sudo ln -sf /opt/st/st-0.9.2 /usr/local/bin/st
 | **Scrollback** |  |
 | Scroll up | `Shift+Page Up` |
 | Scroll down | `Shift+Page Down` |
-| Jump to bottom | `Shift+G` |
+| Jump to bottom | `End` |
 | **Special** |  |
 | Break (send SIGINT) | `Ctrl+C` |
 | Suspend process | `Ctrl+Z` |
