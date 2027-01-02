@@ -41,32 +41,38 @@ case "$ans" in
     [Yy]*) run "$HOST_SCRIPTS_DIR/link_config.sh" "$HOST_CONFIG" || : ;;
 esac
 
-prompt "Build $window_manager? [y/N] "
-case "$ans" in
-    [Yy]*)
-        run "$BUILD_DIR/$window_manager/build-$window_manager.sh" || : ;;
-esac
+if [ -n "${window_manager-}" ]; then
+    prompt "Build $window_manager? [y/N] "
+    case "$ans" in
+        [Yy]*)
+            run "$BUILD_DIR/$window_manager/build-$window_manager.sh" || : ;;
+    esac
 
-prompt "Install $window_manager? [y/N] "
-case "$ans" in
-    [Yy]*)
-        run "$BUILD_DIR/$window_manager/install-$window_manager.sh" || :
-        ;;
-esac
+    prompt "Install $window_manager? [y/N] "
+    case "$ans" in
+        [Yy]*)
+            run "$BUILD_DIR/$window_manager/install-$window_manager.sh" || :
+            ;;
+    esac
+fi
 
-prompt "Build xkb keymap? [y/N] "
-case "$ans" in
-    [Yy]*)
-        if run "$BUILD_DIR/xkb/build-xkb.sh" "$xkb_layout"; then
-            echo "Built xkb keymap"
-        fi
-        ;;
-esac
+if [ -n "${xkb_layout-}" ]; then
+    prompt "Build xkb keymap? [y/N] "
+    case "$ans" in
+        [Yy]*)
+            if run "$BUILD_DIR/xkb/build-xkb.sh" "$xkb_layout"; then
+                echo "Built xkb keymap"
+            fi
+            ;;
+    esac
+fi
 
-prompt "Link menu and xkbtoggle? [y/N] "
-case "$ans" in
-    [Yy]*) run "$HOST_SCRIPTS_DIR/link-system-commands.sh" || : ;;
-esac
+if [ -n "${window_manager-}" ] || [ -n "${xkb_layout-}" ]; then
+    prompt "Link menu and xkbtoggle? [y/N] "
+    case "$ans" in
+        [Yy]*) run "$HOST_SCRIPTS_DIR/link-system-commands.sh" || : ;;
+    esac
+fi
 
 if [ -n "${services-}" ]; then
     prompt "Enable services? [y/N] "

@@ -5,8 +5,8 @@
 INTERVAL=60	# 1 minute
 
 while true; do
-	$HOME/.scripts/monitor-battery.sh
-	$HOME/.scripts/monitor-wifi.sh
+	"$HOME/.scripts/monitor-battery.sh"
+	"$HOME/.scripts/monitor-wifi.sh"
 	sleep $INTERVAL
 done
 

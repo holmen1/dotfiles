@@ -7,6 +7,7 @@ MONITOR_WIFI_SCRIPT="$HOME/.scripts/monitor-wifi.sh"
 FONT="Liberation Mono-18"
 
 # NB ignore globbing warning
+# shellcheck disable=SC2086 # DMENU color variables intentionally split into separate arguments.
 menu() { dmenu -i -p "$1" ${2:+-l "$2"} $DMENU_COLORS -fn "$FONT"; }
 
 action=$(printf "Scan\nManual\nDisconnect\nRestart" | menu "WiFi:")
